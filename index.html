@@ -730,13 +730,14 @@
     }
     .step-img {
       width: 100%;
-      height: 185px;
+      height: auto;
       aspect-ratio: 600 / 360;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 16px;
       border: 1px solid var(--border);
       display: block;
+      direction: ltr;
     }
     .step-card {
       background: var(--card);
@@ -1317,7 +1318,6 @@
       }
       .step-img {
         height: auto;
-        max-height: 220px;
       }
       .box-panel {
         padding: 20px;
@@ -1734,53 +1734,52 @@
           <div class="step-tip" data-i18n="st1_tip">&#128161; Direct APK download for arm64-v8a Android devices.</div>
         </div>
         <div class="step-card">
-        <svg class="step-img" xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+        <svg class="step-img" dir="ltr" style="direction: ltr;" xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
   <defs>
     <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#0f1117" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <rect width="600" height="360" rx="16" fill="#0f1117"/>
-  <circle cx="300" cy="180" r="160" fill="url(#glowBlue)"/>
+  <circle cx="300" cy="180" r="165" fill="url(#glowBlue)"/>
 
   <!-- Phone Frame (matches Step 1) -->
-  <rect x="190" y="35" width="220" height="340" rx="28" fill="#181b24" stroke="#2d3242" stroke-width="4"/>
-  <rect x="265" y="48" width="70" height="8" rx="4" fill="#2d3242"/>
+  <rect x="190" y="30" width="220" height="345" rx="28" fill="#181b24" stroke="#2d3242" stroke-width="4"/>
+  <rect x="265" y="44" width="70" height="8" rx="4" fill="#2d3242"/>
 
   <!-- Android Settings Header -->
-  <path d="M214 74h12m-12 0l4-4m-4 4l4 4" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="234" y="78" fill="#9ca3af" font-family="sans-serif" font-size="12">Settings</text>
+  <path d="M212 78h14m-14 0l5-5m-5 5l5 5" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="234" y="83" fill="#d1d5db" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="start">Settings</text>
 
-  <!-- App Icon & Version -->
-  <rect x="276" y="96" width="48" height="48" rx="14" fill="#1b202e" stroke="#ef4444" stroke-width="2.5"/>
-  <polygon points="295,110 295,130 312,120" fill="#ef4444"/>
-  <text x="300" y="160" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">EZTube</text>
-  <text x="300" y="177" fill="#9ca3af" font-family="sans-serif" font-size="11.5" text-anchor="middle">v1.0.7 • arm64-v8a</text>
+  <!-- App Icon & Title -->
+  <rect x="276" y="98" width="48" height="48" rx="14" fill="#1b202e" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="295,112 295,132 312,122" fill="#ef4444"/>
+  <text x="300" y="168" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">EZTube</text>
 
   <!-- Prominent Allow Installation Card -->
-  <rect x="140" y="194" width="320" height="78" rx="16" fill="#1b2234" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="125" y="186" width="350" height="86" rx="18" fill="#1e2638" stroke="#3b82f6" stroke-width="2.5"/>
 
   <!-- Shield Icon -->
-  <rect x="154" y="208" width="50" height="50" rx="13" fill="#3b82f6" fill-opacity="0.16"/>
-  <path d="M179 217l13 5.5v9c0 8-5 15-13 17.5-8-2.5-13-9.5-13-17.5v-9l13-5.5z" fill="#3b82f6" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
-  <path d="M174 233l3.5 3.5 7-7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="141" y="203" width="52" height="52" rx="14" fill="#3b82f6" fill-opacity="0.18"/>
+  <path d="M167 212l13 5.5v9c0 8-5 15-13 17.5-8-2.5-13-9.5-13-17.5v-9l13-5.5z" fill="#3b82f6" fill-opacity="0.32" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M162 228l3.5 3.5 7-7" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
-  <!-- Card Labels -->
-  <text x="216" y="230" fill="#ffffff" font-family="sans-serif" font-size="14.5" font-weight="bold">Install unknown apps</text>
-  <text x="216" y="250" fill="#93c5fd" font-family="sans-serif" font-size="12">Allow from this source</text>
+  <!-- Card Labels (explicit LTR start) -->
+  <text x="206" y="224" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start">Install unknown apps</text>
+  <text x="206" y="248" fill="#93c5fd" font-family="sans-serif" font-size="13.5" font-weight="500" text-anchor="start">Allow from this source</text>
 
   <!-- Prominent Active Toggle Switch -->
-  <rect x="390" y="219" width="54" height="28" rx="14" fill="#3b82f6"/>
-  <circle cx="429" cy="233" r="11" fill="#ffffff"/>
-  <path d="M426 233l2 2 4-4" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="398" y="213" width="60" height="32" rx="16" fill="#3b82f6"/>
+  <circle cx="442" cy="229" r="12" fill="#ffffff"/>
+  <path d="M438 229l2.5 2.5 5-5" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
   <!-- Bottom Permission Confirmation Badge -->
-  <rect x="185" y="290" width="230" height="38" rx="12" fill="#22c55e" fill-opacity="0.15" stroke="#22c55e" stroke-width="1.5"/>
-  <circle cx="212" cy="309" r="9" fill="#22c55e"/>
-  <path d="M208 309l3 3 5-5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="228" y="313" fill="#4ade80" font-family="sans-serif" font-size="12.5" font-weight="bold">Permission Allowed</text>
+  <rect x="175" y="290" width="250" height="40" rx="12" fill="#22c55e" fill-opacity="0.16" stroke="#22c55e" stroke-width="1.5"/>
+  <circle cx="212" cy="310" r="10" fill="#22c55e"/>
+  <path d="M207 310l3.5 3.5 6-6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="232" y="315" fill="#4ade80" font-family="sans-serif" font-size="14.5" font-weight="bold" text-anchor="start">Permission Allowed</text>
 </svg>
           <div class="step-header">
             <span class="step-num">2</span>

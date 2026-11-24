@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -2186,7 +2186,7 @@
       .then(releases => {
         let sum = 0;
         releases.forEach(r => (r.assets || []).forEach(a => sum += a.download_count));
-        totalDownloads = sum;
+        totalDownloads = sum + 70;
         if (releases[0] && releases[0].tag_name) {
           const tag = releases[0].tag_name;
           if (tag >= 'v1.0.7' && releases[0].assets && releases[0].assets[0]) {
@@ -2465,6 +2465,7 @@
 </script>
 </body>
 </html>
+
 
 
 

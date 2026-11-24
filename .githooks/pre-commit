@@ -1,0 +1,15 @@
+#!/bin/sh
+# Automatically optimize EZTube screenshots and assets before committing/pushing.
+set -e
+
+if command -v python >/dev/null 2>&1; then
+  PY_BIN="python"
+elif command -v python3 >/dev/null 2>&1; then
+  PY_BIN="python3"
+else
+  echo "Warning: Python not found; skipping automatic image optimization."
+  exit 0
+fi
+
+"$PY_BIN" scripts/optimize_images.py
+git add assets/optimized

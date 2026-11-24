@@ -1735,16 +1735,52 @@
         </div>
         <div class="step-card">
         <svg class="step-img" xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0f1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
   <rect width="600" height="360" rx="16" fill="#0f1117"/>
+  <circle cx="300" cy="180" r="160" fill="url(#glowBlue)"/>
+
+  <!-- Phone Frame (matches Step 1) -->
   <rect x="190" y="35" width="220" height="340" rx="28" fill="#181b24" stroke="#2d3242" stroke-width="4"/>
-  <text x="220" y="88" fill="#9ca3af" font-family="sans-serif" font-size="13">&#8592;  Android settings</text>
-  <rect x="135" y="135" width="330" height="86" rx="16" fill="#1e2433" stroke="#3b82f6" stroke-width="1.5"/>
-  <path d="M175 162l16 7v11c0 11-7 20-16 23-9-3-16-12-16-23v-11l16-7z" fill="#3b82f6" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
-  <path d="M169 178l4 4 8-8" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="210" y="173" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold">Install unknown apps</text>
-  <text x="210" y="194" fill="#9ca3af" font-family="sans-serif" font-size="12">Allow from this source</text>
-  <rect x="395" y="165" width="48" height="26" rx="13" fill="#3b82f6"/>
-  <circle cx="430" cy="178" r="10" fill="#ffffff"/>
+  <rect x="265" y="48" width="70" height="8" rx="4" fill="#2d3242"/>
+
+  <!-- Android Settings Header -->
+  <path d="M214 74h12m-12 0l4-4m-4 4l4 4" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="234" y="78" fill="#9ca3af" font-family="sans-serif" font-size="12">Settings</text>
+
+  <!-- App Icon & Version -->
+  <rect x="276" y="96" width="48" height="48" rx="14" fill="#1b202e" stroke="#ef4444" stroke-width="2.5"/>
+  <polygon points="295,110 295,130 312,120" fill="#ef4444"/>
+  <text x="300" y="160" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">EZTube</text>
+  <text x="300" y="177" fill="#9ca3af" font-family="sans-serif" font-size="11.5" text-anchor="middle">v1.0.7 • arm64-v8a</text>
+
+  <!-- Prominent Allow Installation Card -->
+  <rect x="140" y="194" width="320" height="78" rx="16" fill="#1b2234" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- Shield Icon -->
+  <rect x="154" y="208" width="50" height="50" rx="13" fill="#3b82f6" fill-opacity="0.16"/>
+  <path d="M179 217l13 5.5v9c0 8-5 15-13 17.5-8-2.5-13-9.5-13-17.5v-9l13-5.5z" fill="#3b82f6" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M174 233l3.5 3.5 7-7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Card Labels -->
+  <text x="216" y="230" fill="#ffffff" font-family="sans-serif" font-size="14.5" font-weight="bold">Install unknown apps</text>
+  <text x="216" y="250" fill="#93c5fd" font-family="sans-serif" font-size="12">Allow from this source</text>
+
+  <!-- Prominent Active Toggle Switch -->
+  <rect x="390" y="219" width="54" height="28" rx="14" fill="#3b82f6"/>
+  <circle cx="429" cy="233" r="11" fill="#ffffff"/>
+  <path d="M426 233l2 2 4-4" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Bottom Permission Confirmation Badge -->
+  <rect x="185" y="290" width="230" height="38" rx="12" fill="#22c55e" fill-opacity="0.15" stroke="#22c55e" stroke-width="1.5"/>
+  <circle cx="212" cy="309" r="9" fill="#22c55e"/>
+  <path d="M208 309l3 3 5-5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="228" y="313" fill="#4ade80" font-family="sans-serif" font-size="12.5" font-weight="bold">Permission Allowed</text>
 </svg>
           <div class="step-header">
             <span class="step-num">2</span>

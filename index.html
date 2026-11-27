@@ -2204,7 +2204,7 @@
       .then(releases => {
         let sum = 0;
         releases.forEach(r => (r.assets || []).forEach(a => sum += a.download_count));
-        totalDownloads = Math.max(122, sum + 85);
+        totalDownloads = 135 + sum;
             applyLanguage(currentLang);
         if (releases[0] && releases[0].tag_name) {
           const tag = releases[0].tag_name;

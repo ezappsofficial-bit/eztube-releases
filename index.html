@@ -1568,7 +1568,7 @@
           <option value="de">Deutsch</option>
           <option value="es">Español</option>
         </select>
-        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/EZTube/releases/latest" class="nav-btn">Download v1.0.8</a>
+        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest" class="nav-btn">Download v1.0.8</a>
       </div>
     </div>
   </nav>
@@ -1580,7 +1580,7 @@
         <h1 data-i18n="hero_title">Watch <span>Ad-Free</span> &amp; Save Videos in Ultra HD</h1>
         <p data-i18n="hero_desc">Enjoy uninterrupted, ad-free video streaming, background playback, subscriptions sync, and one-tap 4K video &amp; MP3 downloads in one lightweight app.</p>
         <div class="cta-group">
-          <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/EZTube/releases/latest">
+          <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest">
             <span class="btn-main-text">&#8681; Direct Download (v1.0.8)</span>
             <span class="btn-subtext">arm64-v8a • Android 7.0+ • Free APK</span>
           </a>
@@ -2199,7 +2199,7 @@
     const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
     applyLanguage(translations[browserLang] ? browserLang : 'en');
 
-    fetch('https://api.github.com/repos/ezappsofficial-bit/EZTube/releases')
+    fetch('https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases')
       .then(res => res.json())
       .then(releases => {
         let sum = 0;
@@ -2232,7 +2232,7 @@
           <span class="sticky-sub">arm64-v8a • Ad-Free 4K</span>
         </div>
       </div>
-      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/EZTube/releases/latest" class="sticky-btn" data-i18n="sticky_dl">
+      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest" class="sticky-btn" data-i18n="sticky_dl">
         &#8681; Direct Download
       </a>
     </div>
@@ -2307,7 +2307,7 @@
     };
     applyLanguage(currentLang);
 
-    fetch('https://api.github.com/repos/ezappsofficial-bit/EZTube/releases/latest')
+    fetch('https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases/latest')
       .then(r => r.json())
       .then(rel => {
         if (rel && rel.assets && rel.assets[0]) {

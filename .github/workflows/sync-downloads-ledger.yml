@@ -1,0 +1,39 @@
+name: Sync EZTube Downloads Ledger
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  release:
+    types: [published, edited, deleted, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-downloads-ledger
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync GitHub Releases download counts into ledger
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_downloads_ledger.py
+
+      - name: Commit updated ledger if changed
+        run: |
+          if git diff --quiet downloads-ledger.json; then
+            echo "No changes to downloads-ledger.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads-ledger.json
+          git commit -m "chore: sync downloads ledger"
+          git push

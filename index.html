@@ -1066,6 +1066,261 @@
       font-size: 1.05rem;
     }
 
+    /* Download for Mobile & TV */
+    .section--devices {
+      border-top: 1px solid var(--border);
+    }
+
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .device-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease;
+    }
+
+    .device-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .device-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .device-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .device-icon--downloader {
+      background: linear-gradient(145deg, #ff7a18 0%, #ea580c 100%);
+      border-color: rgba(255, 138, 43, 0.55);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+    }
+
+    .device-card-title {
+      min-width: 0;
+    }
+
+    .device-card-title h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .device-card-title span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .device-action-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .device-dl-btn {
+      width: 100%;
+    }
+
+    .downloader-code-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .downloader-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .downloader-code-val {
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #fb923c;
+      line-height: 1.1;
+    }
+
+    html.light-mode .downloader-code-val {
+      color: #c2410c;
+    }
+
+    .btn-copy-code {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      background: rgba(249, 115, 22, 0.14);
+      color: #fdba74;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-copy-code:hover {
+      background: rgba(249, 115, 22, 0.24);
+      border-color: #fb923c;
+      color: #ffffff;
+    }
+
+    html.light-mode .btn-copy-code {
+      background: rgba(234, 88, 12, 0.1);
+      border-color: rgba(234, 88, 12, 0.4);
+      color: #9a3412;
+    }
+
+    html.light-mode .btn-copy-code:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+
+    .downloader-url-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .downloader-url-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .downloader-url-meta > span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .downloader-short-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 1px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .downloader-short-link:hover {
+      color: #fb923c;
+      border-color: #fb923c;
+    }
+
+    html.light-mode .downloader-short-link:hover {
+      color: #c2410c;
+      border-color: #c2410c;
+    }
+
+    .btn-copy-mini {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-copy-mini:hover {
+      background: var(--card-elevated);
+      border-color: var(--text-secondary);
+      color: var(--text);
+    }
+
+    .btn-copy-code.is-copied,
+    .btn-copy-mini.is-copied {
+      border-color: var(--ok);
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--ok);
+    }
+
+    .device-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .device-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    .device-step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
     /* Install Steps */
     .steps-grid {
       display: grid;
@@ -1604,9 +1859,18 @@
       .features-grid,
       .screens-grid,
       .steps-grid,
+      .devices-grid,
       .two-col {
         grid-template-columns: 1fr;
         gap: 16px;
+      }
+
+      .device-card {
+        padding: 20px 16px;
+      }
+
+      .downloader-code-val {
+        font-size: 1.5rem;
       }
 
       .tutorial-card {
@@ -2089,6 +2353,103 @@
       </div>
     </section>
 
+    <!-- Download for Mobile & TV -->
+    <section id="download-devices" class="section section--devices">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="dev_eyebrow">Mobile &amp; TV</span>
+          <h2 data-i18n="dev_heading">Download for Mobile &amp; TV</h2>
+          <p data-i18n="dev_sub">Get the latest official EZTube APK directly on Android phones, Android TV, or Fire TV.</p>
+        </div>
+
+        <div class="devices-grid">
+          <!-- Card 1: Android Mobile (Direct Download) -->
+          <div class="device-card">
+            <div class="device-card-head">
+              <div class="device-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="device-card-title">
+                <h3 data-i18n="dev_mob_title">Download for Android Mobile</h3>
+                <span data-i18n="dev_mob_sub">Direct APK • Always Latest Release</span>
+              </div>
+            </div>
+
+            <div class="device-action-box">
+              <a id="mobile-direct-dl" class="btn-primary device-dl-btn" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk">
+                <span class="btn-primary-main">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="dev_mob_btn">Download Latest APK</span>
+                </span>
+                <span class="btn-primary-sub" data-i18n="dev_mob_btn_sub">Permanent link • <bdi dir="ltr">EZTube.apk</bdi></span>
+              </a>
+            </div>
+
+            <ol class="device-steps">
+              <li>
+                <span class="device-step-badge" aria-hidden="true">1</span>
+                <span data-i18n="dev_mob_s1">Tap <strong>Download</strong> above to save the APK file.</span>
+              </li>
+              <li>
+                <span class="device-step-badge" aria-hidden="true">2</span>
+                <span data-i18n="dev_mob_s2">Open the APK file to install EZTube on your phone.</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Card 2: Android TV / Fire TV (via Downloader App) -->
+          <div class="device-card device-card--tv">
+            <div class="device-card-head">
+              <div class="device-icon device-icon--downloader" aria-hidden="true" title="Downloader by AFTVnews">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 11 12 16 17 11"/><path d="M5 19h14"/></svg>
+              </div>
+              <div class="device-card-title">
+                <h3 data-i18n="dev_tv_title">Install on TV via Downloader App</h3>
+                <span data-i18n="dev_tv_sub">Android TV • Google TV • Fire TV</span>
+              </div>
+            </div>
+
+            <div class="device-action-box">
+              <span class="downloader-code-label" data-i18n="dev_tv_code_lbl">Downloader Code</span>
+              <div class="downloader-code-row">
+                <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">2055286</bdi>
+                <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="2055286" data-copy-default-key="dev_copy_code">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-btn-text" data-i18n="dev_copy_code">Copy Code</span>
+                </button>
+              </div>
+
+              <div class="downloader-url-row">
+                <div class="downloader-url-meta">
+                  <span data-i18n="dev_tv_url_lbl">Short URL:</span>
+                  <a href="https://aftv.news/2055286" target="_blank" rel="noopener noreferrer" class="downloader-short-link"><bdi dir="ltr">aftv.news/2055286</bdi> &#8599;</a>
+                </div>
+                <button type="button" id="copy-tv-url" class="btn-copy-mini" data-copy-text="aftv.news/2055286" data-copy-default-key="dev_copy_url">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <ol class="device-steps">
+              <li>
+                <span class="device-step-badge" aria-hidden="true">1</span>
+                <span data-i18n="dev_tv_s1">Open the <strong>"Downloader"</strong> app on your Android TV or Fire TV.</span>
+              </li>
+              <li>
+                <span class="device-step-badge" aria-hidden="true">2</span>
+                <span data-i18n="dev_tv_s2">Enter code <bdi dir="ltr"><strong>2055286</strong></bdi> in the URL/code box and press <strong>Go</strong>.</span>
+              </li>
+              <li>
+                <span class="device-step-badge" aria-hidden="true">3</span>
+                <span data-i18n="dev_tv_s3">EZTube will download and prompt to install automatically.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="install" class="section section--surface">
       <div class="container">
         <div class="section-head">
@@ -2467,7 +2828,26 @@
           priv_li4: '<strong>الإعلانات:</strong> للحفاظ على التطبيق مجانياً بالكامل، قد تعرض الإصدارات القادمة إعلانات غير متطفلة عبر شبكات إعلانية موثوقة.',
           footer_text: '&copy; 2026 EZApps. جميع الحقوق محفوظة. • EZTube لأجهزة أندرويد',
           sticky_dl: 'تحميل APK',
-          close_preview: 'إغلاق المعاينة'
+          close_preview: 'إغلاق المعاينة',
+          dev_eyebrow: 'للموبايل والتلفزيون',
+          dev_heading: 'التحميل للموبايل والتلفزيون',
+          dev_sub: 'احصل على أحدث نسخة رسمية من EZTube مباشرة لهواتف أندرويد أو أجهزة <bdi dir="ltr">Android TV</bdi> و <bdi dir="ltr">Fire TV</bdi>.',
+          dev_mob_title: 'تحميل لهواتف أندرويد',
+          dev_mob_sub: 'تحميل مباشر • أحدث إصدار دائمًا',
+          dev_mob_btn: 'تحميل أحدث إصدار APK',
+          dev_mob_btn_sub: 'رابط دائم • <bdi dir="ltr">EZTube.apk</bdi>',
+          dev_mob_s1: 'اضغط على زر <strong>التحميل</strong> بالأعلى لحفظ ملف APK.',
+          dev_mob_s2: 'افتح ملف APK لتثبيت EZTube على هاتفك.',
+          dev_tv_title: 'التثبيت على التلفزيون عبر تطبيق Downloader',
+          dev_tv_sub: '<bdi dir="ltr">Android TV • Google TV • Fire TV</bdi>',
+          dev_tv_code_lbl: 'كود Downloader',
+          dev_copy_code: 'نسخ الكود',
+          dev_copied: 'تم النسخ!',
+          dev_tv_url_lbl: 'الرابط المختصر:',
+          dev_copy_url: 'نسخ',
+          dev_tv_s1: 'افتح تطبيق <strong>"Downloader"</strong> على جهاز <bdi dir="ltr">Android TV</bdi> أو <bdi dir="ltr">Fire TV</bdi>.',
+          dev_tv_s2: 'أدخل الكود <bdi dir="ltr"><strong>2055286</strong></bdi> في خانة الرابط/الكود واضغط <strong>Go</strong>.',
+          dev_tv_s3: 'سيتم تحميل EZTube تلقائيًا وتظهر لك نافذة التثبيت مباشرة.'
         },
 
         en: {
@@ -2597,7 +2977,26 @@
           priv_li4: '<strong>Advertising:</strong> To keep EZTube 100% free, future versions may display non-intrusive ads via trusted third-party ad networks.',
           footer_text: '&copy; 2026 EZApps. All rights reserved. • EZTube for Android',
           sticky_dl: 'Download APK',
-          close_preview: 'Close preview'
+          close_preview: 'Close preview',
+          dev_eyebrow: 'Mobile &amp; TV',
+          dev_heading: 'Download for Mobile &amp; TV',
+          dev_sub: 'Get the latest official EZTube APK directly on Android phones, Android TV, or Fire TV.',
+          dev_mob_title: 'Download for Android Mobile',
+          dev_mob_sub: 'Direct APK • Always Latest Release',
+          dev_mob_btn: 'Download Latest APK',
+          dev_mob_btn_sub: 'Permanent link • <bdi dir="ltr">EZTube.apk</bdi>',
+          dev_mob_s1: 'Tap <strong>Download</strong> above to save the APK file.',
+          dev_mob_s2: 'Open the APK file to install EZTube on your phone.',
+          dev_tv_title: 'Install on TV via Downloader App',
+          dev_tv_sub: 'Android TV • Google TV • Fire TV',
+          dev_tv_code_lbl: 'Downloader Code',
+          dev_copy_code: 'Copy Code',
+          dev_copied: 'Copied!',
+          dev_tv_url_lbl: 'Short URL:',
+          dev_copy_url: 'Copy',
+          dev_tv_s1: 'Open the <strong>"Downloader"</strong> app on your Android TV or Fire TV.',
+          dev_tv_s2: 'Enter code <bdi dir="ltr"><strong>2055286</strong></bdi> in the URL/code box and press <strong>Go</strong>.',
+          dev_tv_s3: 'EZTube will download and prompt to install automatically.'
         },
 
         fr: {
@@ -2727,7 +3126,26 @@
           priv_li4: '<strong>Publicité :</strong> Pour garder EZTube 100 % gratuit, les futures versions peuvent afficher des annonces non intrusives.',
           footer_text: '&copy; 2026 EZApps. Tous droits réservés. • EZTube pour Android',
           sticky_dl: 'Télécharger',
-          close_preview: 'Fermer l’aperçu'
+          close_preview: 'Fermer l’aperçu',
+          dev_eyebrow: 'Mobile et TV',
+          dev_heading: 'Télécharger pour Mobile et TV',
+          dev_sub: 'Obtenez le dernier APK officiel d’EZTube directement sur smartphone Android, Android TV ou Fire TV.',
+          dev_mob_title: 'Télécharger pour Mobile Android',
+          dev_mob_sub: 'APK direct • Toujours la dernière version',
+          dev_mob_btn: 'Télécharger le dernier APK',
+          dev_mob_btn_sub: 'Lien permanent • <bdi dir="ltr">EZTube.apk</bdi>',
+          dev_mob_s1: 'Appuyez sur <strong>Télécharger</strong> ci-dessus pour enregistrer l’APK.',
+          dev_mob_s2: 'Ouvrez le fichier APK pour installer EZTube.',
+          dev_tv_title: 'Installer sur TV via l’app Downloader',
+          dev_tv_sub: 'Android TV • Google TV • Fire TV',
+          dev_tv_code_lbl: 'Code Downloader',
+          dev_copy_code: 'Copier le code',
+          dev_copied: 'Copié !',
+          dev_tv_url_lbl: 'Lien court :',
+          dev_copy_url: 'Copier',
+          dev_tv_s1: 'Ouvrez l’application <strong>« Downloader »</strong> sur votre Android TV ou Fire TV.',
+          dev_tv_s2: 'Saisissez le code <bdi dir="ltr"><strong>2055286</strong></bdi> dans le champ URL/code puis appuyez sur <strong>Go</strong>.',
+          dev_tv_s3: 'EZTube se téléchargera et proposera l’installation automatiquement.'
         },
 
         de: {
@@ -2857,7 +3275,26 @@
           priv_li4: '<strong>Werbung:</strong> Um EZTube 100 % kostenlos zu halten, können zukünftige Versionen unaufdringliche Werbung anzeigen.',
           footer_text: '&copy; 2026 EZApps. Alle Rechte vorbehalten. • EZTube für Android',
           sticky_dl: 'Download',
-          close_preview: 'Vorschau schließen'
+          close_preview: 'Vorschau schließen',
+          dev_eyebrow: 'Mobil &amp; TV',
+          dev_heading: 'Download für Mobilgeräte &amp; TV',
+          dev_sub: 'Laden Sie die neueste offizielle EZTube APK direkt auf Android-Smartphones, Android TV oder Fire TV.',
+          dev_mob_title: 'Download für Android-Smartphones',
+          dev_mob_sub: 'Direkte APK • Immer neueste Version',
+          dev_mob_btn: 'Neueste APK herunterladen',
+          dev_mob_btn_sub: 'Dauerhafter Link • <bdi dir="ltr">EZTube.apk</bdi>',
+          dev_mob_s1: 'Tippen Sie oben auf <strong>Download</strong>, um die APK zu speichern.',
+          dev_mob_s2: 'Öffnen Sie die APK-Datei, um EZTube zu installieren.',
+          dev_tv_title: 'Auf TV per Downloader-App installieren',
+          dev_tv_sub: 'Android TV • Google TV • Fire TV',
+          dev_tv_code_lbl: 'Downloader-Code',
+          dev_copy_code: 'Code kopieren',
+          dev_copied: 'Kopiert!',
+          dev_tv_url_lbl: 'Kurz-URL:',
+          dev_copy_url: 'Kopieren',
+          dev_tv_s1: 'Öffnen Sie die <strong>„Downloader“</strong>-App auf Ihrem Android TV oder Fire TV.',
+          dev_tv_s2: 'Geben Sie den Code <bdi dir="ltr"><strong>2055286</strong></bdi> in das URL-/Code-Feld ein und drücken Sie <strong>Go</strong>.',
+          dev_tv_s3: 'EZTube wird automatisch heruntergeladen und zur Installation geöffnet.'
         },
 
         es: {
@@ -2987,7 +3424,26 @@
           priv_li4: '<strong>Publicidad:</strong> Para mantener EZTube 100 % gratis, futuras versiones pueden mostrar anuncios no intrusivos.',
           footer_text: '&copy; 2026 EZApps. Todos los derechos reservados. • EZTube para Android',
           sticky_dl: 'Descargar',
-          close_preview: 'Cerrar vista previa'
+          close_preview: 'Cerrar vista previa',
+          dev_eyebrow: 'Móvil y TV',
+          dev_heading: 'Descargar para Móvil y TV',
+          dev_sub: 'Obtén el último APK oficial de EZTube directamente en teléfonos Android, Android TV o Fire TV.',
+          dev_mob_title: 'Descargar para Móvil Android',
+          dev_mob_sub: 'APK directo • Siempre última versión',
+          dev_mob_btn: 'Descargar último APK',
+          dev_mob_btn_sub: 'Enlace permanente • <bdi dir="ltr">EZTube.apk</bdi>',
+          dev_mob_s1: 'Toca <strong>Descargar</strong> arriba para guardar el archivo APK.',
+          dev_mob_s2: 'Abre el archivo APK para instalar EZTube.',
+          dev_tv_title: 'Instalar en TV con la app Downloader',
+          dev_tv_sub: 'Android TV • Google TV • Fire TV',
+          dev_tv_code_lbl: 'Código de Downloader',
+          dev_copy_code: 'Copiar código',
+          dev_copied: '¡Copiado!',
+          dev_tv_url_lbl: 'URL corta:',
+          dev_copy_url: 'Copiar',
+          dev_tv_s1: 'Abre la app <strong>"Downloader"</strong> en tu Android TV o Fire TV.',
+          dev_tv_s2: 'Ingresa el código <bdi dir="ltr"><strong>2055286</strong></bdi> en el cuadro de URL/código y pulsa <strong>Go</strong>.',
+          dev_tv_s3: 'EZTube se descargará y mostrará la pantalla de instalación automáticamente.'
         }
       };
 
@@ -3321,6 +3777,51 @@
             }
           });
         }
+
+        function copyTextToClipboard(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+          }
+          return Promise.resolve(fallbackCopyText(text));
+        }
+
+        function fallbackCopyText(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+          let resetTimer = null;
+          btn.addEventListener('click', () => {
+            const text = btn.getAttribute('data-copy-text');
+            const defaultKey = btn.getAttribute('data-copy-default-key');
+            const lbl = btn.querySelector('.copy-btn-text');
+            if (!text) return;
+            copyTextToClipboard(text).then(() => {
+              const t = translations[state.lang] || translations.en;
+              btn.classList.add('is-copied');
+              if (lbl) lbl.textContent = t.dev_copied || 'Copied!';
+              if (resetTimer) clearTimeout(resetTimer);
+              resetTimer = setTimeout(() => {
+                btn.classList.remove('is-copied');
+                const cur = translations[state.lang] || translations.en;
+                if (lbl && defaultKey && cur[defaultKey]) {
+                  lbl.textContent = cur[defaultKey];
+                }
+              }, 2000);
+            });
+          });
+        });
 
         fetchReleaseData();
       });

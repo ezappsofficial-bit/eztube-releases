@@ -1995,7 +1995,7 @@
           <option value="es">Español</option>
         </select>
 
-        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest" class="btn-header-dl" data-i18n="nav_dl">Download</a>
+        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk" class="btn-header-dl" data-i18n="nav_dl">Download</a>
       </div>
     </div>
   </header>
@@ -2015,7 +2015,7 @@
             <p class="hero-lead" data-i18n="hero_desc">Enjoy ad-free playback with automatic SponsorBlock segment skipping, background audio with screen off, a floating Picture-in-Picture player, and direct 4K video &amp; MP3 downloads on Android.</p>
 
             <div class="hero-cta-row">
-              <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest">
+              <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk">
                 <span class="btn-primary-main">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span id="hero-dl-label">Direct Download</span>
@@ -2675,7 +2675,7 @@
           <span class="sticky-sub" id="sticky-sub"><bdi dir="ltr">Android 7.0+</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
         </div>
       </div>
-      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest" class="sticky-dl-btn">
+      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk" class="sticky-dl-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="sticky-dl-label">Download</span>
       </a>
@@ -2696,7 +2696,7 @@
       const STORAGE_THEME_KEY = 'ez_ui_theme';
       const RELEASE_ARCH = 'arm64-v8a';
       const FALLBACK_VERSION = 'v1.0.8';
-      const FALLBACK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/latest';
+      const FALLBACK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk';
       const RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases';
       const DOWNLOAD_BASELINE = 135;
 
@@ -3700,9 +3700,8 @@
               if (latest.tag_name) state.latestTag = latest.tag_name;
               if (latest.published_at) state.publishedDate = latest.published_at;
               const apkAsset = (latest.assets || []).find((a) => /\.apk$/i.test(a.name || '')) || (latest.assets || [])[0];
-              if (apkAsset) {
-                if (apkAsset.browser_download_url) state.apkUrl = apkAsset.browser_download_url;
-                if (apkAsset.size) state.apkSizeMb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+              if (apkAsset && apkAsset.size) {
+                state.apkSizeMb = (apkAsset.size / (1024 * 1024)).toFixed(1);
               }
             }
             updateDynamicReleaseUI();

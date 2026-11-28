@@ -13,6 +13,9 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <script>
     (function () {
+      // Single setting to show/hide Android TV & Fire TV UI (set true to restore)
+      window.EZTUBE_SHOW_TV = false;
+      if (!window.EZTUBE_SHOW_TV) document.documentElement.classList.add('hide-tv-feature');
       try {
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
         if (savedTheme === 'light') document.documentElement.classList.add('light-mode');
@@ -632,6 +635,10 @@
 
     .device-panel[hidden] {
       display: none;
+    }
+
+    html.hide-tv-feature [data-tv-feature] {
+      display: none !important;
     }
 
     .hero-tv-card {
@@ -2224,7 +2231,7 @@
 
             <!-- Unified Mobile & TV Download Hub -->
             <div class="hero-dl-hub" id="download-hub">
-              <div class="device-switch-bar">
+              <div class="device-switch-bar" data-tv-feature>
                 <div class="device-tabs" role="tablist" aria-label="Device type">
                   <button type="button" id="tab-mobile" class="device-tab" role="tab" aria-selected="true" aria-controls="panel-mobile" data-device-tab="mobile">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -2266,7 +2273,7 @@
               </div>
 
               <!-- Android TV / Fire TV Panel -->
-              <div id="panel-tv" class="device-panel" role="tabpanel" aria-labelledby="tab-tv" data-device-panel="tv" hidden>
+              <div id="panel-tv" class="device-panel" role="tabpanel" aria-labelledby="tab-tv" data-device-panel="tv" data-tv-feature hidden>
                 <div class="hero-tv-card">
                   <div class="hero-tv-head">
                     <div class="device-icon device-icon--downloader" aria-hidden="true" title="Downloader by AFTVnews">
@@ -4102,8 +4109,12 @@
           });
         }
         deviceTabs.forEach((tab, idx) => {
-          tab.addEventListener('click', () => selectDeviceTab(tab.getAttribute('data-device-tab'), false));
+          tab.addEventListener('click', () => {
+            if (!window.EZTUBE_SHOW_TV && tab.getAttribute('data-device-tab') === 'tv') return;
+            selectDeviceTab(tab.getAttribute('data-device-tab'), false);
+          });
           tab.addEventListener('keydown', (e) => {
+            if (!window.EZTUBE_SHOW_TV) return;
             if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
               e.preventDefault();
               const nextIdx = (idx + 1) % deviceTabs.length;
@@ -4111,6 +4122,19 @@
             }
           });
         });
+
+        const showTvFeature = Boolean(window.EZTUBE_SHOW_TV);
+        document.documentElement.classList.toggle('hide-tv-feature', !showTvFeature);
+        document.querySelectorAll('[data-tv-feature]').forEach((el) => {
+          if (showTvFeature) {
+            el.removeAttribute('aria-hidden');
+          } else {
+            el.setAttribute('aria-hidden', 'true');
+          }
+        });
+        if (!showTvFeature) {
+          selectDeviceTab('mobile', false);
+        }
 
         fetchReleaseData();
       });

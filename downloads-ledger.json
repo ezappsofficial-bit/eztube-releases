@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T12:54:17Z",
+  "updatedAt": "2026-11-30T18:51:52Z",
   "historicalBaseline": 135,
   "historicalNote": "Documented cumulative downloads from legacy repository ezappsofficial-bit/EZTube prior to commit 600c482 (2026-11-27).",
   "assets": {
@@ -15,30 +15,30 @@
     "805923700": {
       "tag": "v1.0.8",
       "name": "EZTube.apk",
-      "count": 44,
+      "count": 46,
       "active": true,
-      "updatedAt": "2026-11-30T12:54:17Z"
+      "updatedAt": "2026-11-30T18:51:52Z"
     },
     "801770842": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-11-30T12:54:17Z"
+      "updatedAt": "2026-11-30T18:51:52Z"
     },
     "801791992": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-11-30T12:54:17Z"
+      "updatedAt": "2026-11-30T18:51:52Z"
     },
     "801800994": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-11-30T12:54:17Z"
+      "updatedAt": "2026-11-30T18:51:52Z"
     }
   }
 }

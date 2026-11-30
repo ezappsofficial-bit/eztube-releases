@@ -779,24 +779,30 @@
       align-items: center;
       gap: 8px;
       max-width: 100%;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.34);
+      cursor: pointer;
+      background: rgba(52, 211, 153, 0.13);
+      border: 1.5px solid rgba(52, 211, 153, 0.48);
       color: #6ee7b7;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.38;
       text-decoration: none;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 2px 14px rgba(52, 211, 153, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .vt-badge:hover {
-      background: rgba(52, 211, 153, 0.15);
-      border-color: rgba(52, 211, 153, 0.6);
-      box-shadow: 0 4px 22px rgba(52, 211, 153, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transform: translateY(-1px);
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.82);
+      color: #a7f3d0;
+      box-shadow: 0 6px 26px rgba(52, 211, 153, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .vt-badge:active {
+      transform: translateY(0);
     }
 
     .vt-badge-icon {
@@ -808,10 +814,24 @@
       overflow-wrap: break-word;
     }
 
+    .vt-badge-cta {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(110, 231, 183, 0.72);
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .vt-badge:hover .vt-badge-cta {
+      text-decoration-color: currentColor;
+    }
+
     .vt-badge-arrow {
-      font-size: 0.88em;
+      font-size: 0.92em;
+      font-weight: 700;
       line-height: 1;
-      opacity: 0.85;
+      opacity: 0.92;
       flex-shrink: 0;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
@@ -826,16 +846,21 @@
     }
 
     html.light-mode .vt-badge {
-      background: rgba(5, 150, 105, 0.08);
-      border-color: rgba(5, 150, 105, 0.32);
+      background: rgba(5, 150, 105, 0.11);
+      border-color: rgba(5, 150, 105, 0.45);
       color: #047857;
-      box-shadow: 0 2px 12px rgba(5, 150, 105, 0.1);
+      box-shadow: 0 2px 12px rgba(5, 150, 105, 0.13);
     }
 
     html.light-mode .vt-badge:hover {
-      background: rgba(5, 150, 105, 0.14);
-      border-color: rgba(5, 150, 105, 0.55);
-      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.18);
+      background: rgba(5, 150, 105, 0.19);
+      border-color: rgba(5, 150, 105, 0.78);
+      color: #065f46;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.26);
+    }
+
+    html.light-mode .vt-badge-cta {
+      text-decoration-color: rgba(4, 120, 87, 0.68);
     }
 
     .hero-utilities {
@@ -2115,7 +2140,10 @@
 
       .vt-badge {
         font-size: 0.82rem;
-        padding: 7px 13px;
+        padding: 8px 14px;
+        border-radius: 16px;
+        justify-content: center;
+        text-align: center;
       }
 
       .qr-card {
@@ -2447,7 +2475,7 @@
               <div class="facts-verify">
                 <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/4c2de94991145443d16abff2a8d336cc50f7c42efc249668b2593cf5d78616d5" target="_blank" rel="noopener noreferrer">
                   <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span class="vt-badge-text" data-i18n="vt_badge_label">Verified Clean on VirusTotal <bdi dir="ltr">(0/64)</bdi></span>
+                  <span class="vt-badge-text" data-i18n="vt_badge_label">Verified Clean <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span></span>
                   <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
                 </a>
               </div>
@@ -3022,7 +3050,7 @@
           fact_size_lbl: 'حجم الملف',
           fact_date_lbl: 'آخر تحديث',
           official_source_note: 'تحميل مباشر من الموقع الرسمي • مجاني بالكامل',
-          vt_badge_label: 'مفحوص وآمن على <bdi dir="ltr">VirusTotal (0/64)</bdi>',
+          vt_badge_label: 'مفحوص وآمن <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">عرض تقرير <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'إجمالي التحميلات:',
           qr_t: 'امسح الكود للتحميل',
           qr_d: 'افتح الصفحة مباشرة على هاتفك الأندرويد',
@@ -3179,7 +3207,7 @@
           fact_size_lbl: 'APK Size',
           fact_date_lbl: 'Updated',
           official_source_note: 'Direct download from the official website • Free',
-          vt_badge_label: 'Verified Clean on VirusTotal <bdi dir="ltr">(0/64)</bdi>',
+          vt_badge_label: 'Verified Clean <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span>',
           dl_label: 'Total Downloads:',
           qr_t: 'Scan to Download',
           qr_d: 'Open directly on your Android phone',
@@ -3336,7 +3364,7 @@
           fact_size_lbl: 'Taille APK',
           fact_date_lbl: 'Mis à jour',
           official_source_note: 'Téléchargement direct depuis le site officiel • Gratuit',
-          vt_badge_label: 'Vérifié sain sur <bdi dir="ltr">VirusTotal (0/64)</bdi>',
+          vt_badge_label: 'Vérifié sain <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">Voir le rapport <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'Téléchargements totaux :',
           qr_t: 'Scanner pour télécharger',
           qr_d: 'Ouvrir directement sur votre téléphone Android',
@@ -3493,7 +3521,7 @@
           fact_size_lbl: 'APK-Größe',
           fact_date_lbl: 'Aktualisiert',
           official_source_note: 'Direkter Download von der offiziellen Website • Kostenlos',
-          vt_badge_label: 'Auf <bdi dir="ltr">VirusTotal</bdi> als sauber geprüft <bdi dir="ltr">(0/64)</bdi>',
+          vt_badge_label: 'Sauber geprüft <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta"><bdi dir="ltr">VirusTotal</bdi>-Bericht ansehen</span>',
           dl_label: 'Downloads gesamt:',
           qr_t: 'Scannen zum Download',
           qr_d: 'Direkt auf Ihrem Android-Gerät öffnen',
@@ -3650,7 +3678,7 @@
           fact_size_lbl: 'Tamaño APK',
           fact_date_lbl: 'Actualizado',
           official_source_note: 'Descarga directa desde el sitio oficial • Gratis',
-          vt_badge_label: 'Verificado limpio en <bdi dir="ltr">VirusTotal (0/64)</bdi>',
+          vt_badge_label: 'Verificado limpio <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">Ver informe de <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'Descargas totales:',
           qr_t: 'Escanea para descargar',
           qr_d: 'Abre directamente en tu teléfono Android',

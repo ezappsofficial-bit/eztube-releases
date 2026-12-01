@@ -14,7 +14,7 @@
   <script>
     (function () {
       // Single setting to show/hide Android TV & Fire TV UI (set true to restore)
-      window.EZTUBE_SHOW_TV = false;
+      window.EZTUBE_SHOW_TV = true;
       if (!window.EZTUBE_SHOW_TV) document.documentElement.classList.add('hide-tv-feature');
       try {
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
@@ -421,6 +421,103 @@
       margin-bottom: 18px;
     }
 
+    .hero-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-cta-stack .btn-primary {
+      width: 100%;
+    }
+
+    .hero-secondary-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-secondary-split .apkpure-btn,
+    .hero-secondary-split .downloader-pill {
+      width: 100%;
+      min-width: 0;
+      min-height: 58px;
+      padding: 8px 10px;
+      justify-content: center;
+    }
+
+    .hero-secondary-split .apkpure-btn {
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .hero-secondary-split .apkpure-logo-badge {
+      height: 24px;
+      padding: 3px 7px;
+    }
+
+    .hero-secondary-split .apkpure-logo-badge img {
+      height: 15px;
+    }
+
+    .hero-secondary-split .apkpure-btn-text {
+      text-align: center;
+    }
+
+    .hero-secondary-split .downloader-pill {
+      gap: 8px;
+    }
+
+    .hero-secondary-split .downloader-pill-logo {
+      width: 44px;
+      height: 25px;
+    }
+
+    .hero-secondary-split .downloader-pill-top {
+      gap: 4px;
+    }
+
+    .hero-secondary-split .downloader-pill-top strong {
+      font-size: 0.86rem;
+    }
+
+    .hero-secondary-split .downloader-ver-tag {
+      font-size: 0.68rem;
+      padding: 1px 5px;
+    }
+
+    .hero-secondary-split .downloader-pill-text small,
+    .hero-secondary-split .apkpure-btn-text small {
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+
+    .hero-watch-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 2px;
+    }
+
+    .hero-watch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 4px 2px;
+      transition: color 0.18s ease;
+    }
+
+    .hero-watch-link:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -553,6 +650,170 @@
 
     html.light-mode .apkpure-btn-text small {
       color: #374151;
+    }
+
+    .apkpure-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 4px 7px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .apkpure-logo-badge img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    .downloader-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      min-height: 56px;
+      padding: 9px 15px;
+      border-radius: 14px;
+      background: #14181f;
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      max-width: 100%;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .downloader-pill:hover {
+      background: #1e1814;
+      border-color: #fb923c;
+      transform: translateY(-1px);
+    }
+
+    .downloader-pill.is-copied {
+      border-color: var(--ok);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .downloader-pill-logo {
+      width: 56px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 138, 43, 0.6);
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3);
+    }
+
+    .hero-tv-head-logo {
+      width: 64px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 138, 43, 0.6);
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.28);
+    }
+
+    .downloader-pill-text {
+      display: flex;
+      flex-direction: column;
+      text-align: start;
+      line-height: 1.25;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .downloader-pill-top {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .downloader-pill-top strong {
+      font-size: 0.9rem;
+      color: #fdba74;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .downloader-ver-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fed7aa;
+    }
+
+    .downloader-edition-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .downloader-pill-text small {
+      font-size: 0.74rem;
+      color: #a6b0c0;
+      font-weight: 500;
+    }
+
+    .downloader-pill.is-copied .downloader-pill-text small {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    html.light-mode .downloader-pill {
+      background: #fff7ed;
+      border-color: rgba(234, 88, 12, 0.45);
+      color: #7c2d12;
+    }
+
+    html.light-mode .downloader-pill:hover {
+      background: #ffedd5;
+      border-color: #ea580c;
+    }
+
+    html.light-mode .downloader-pill-top strong {
+      color: #c2410c;
+    }
+
+    html.light-mode .downloader-ver-tag {
+      background: rgba(234, 88, 12, 0.12);
+      border-color: rgba(234, 88, 12, 0.4);
+      color: #9a3412;
+    }
+
+    html.light-mode .downloader-pill-text small {
+      color: #4b5563;
+    }
+
+    .device-panel .release-facts {
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 641px) {
+      .hero-cta-row--tv {
+        flex-wrap: nowrap;
+      }
+
+      .hero-cta-row--tv .btn-primary {
+        padding: 10px 15px;
+        flex-shrink: 0;
+      }
+
+      .hero-cta-row--tv .downloader-pill {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 9px 13px;
+      }
     }
 
     /* Unified Mobile / TV Download Hub in Hero */
@@ -1062,6 +1323,66 @@
       top: 73%;
     }
 
+    .facade-graphic {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 46px 14px 20px;
+      text-align: center;
+    }
+
+    .facade-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .facade-brand-bar {
+      width: 88px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .facade-brand-ez {
+      color: var(--accent);
+    }
+
+    .facade-title-block strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .facade-title-block span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .facade-play-spacer {
+      height: 64px;
+    }
+
+    .facade-url {
+      font-size: 0.72rem;
+      color: #cbd2de;
+      opacity: 0.9;
+    }
+
     .episode-badge {
       position: absolute;
       top: 12px;
@@ -1143,12 +1464,16 @@
     }
 
     .tutorials-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 20px;
     }
 
     .tutorial-card {
+      flex: 0 1 336px;
+      width: 100%;
+      max-width: 360px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -2016,6 +2341,7 @@
       }
 
       .hero-cta-row,
+      .hero-watch-row,
       .hero-utilities,
       .facts-footer,
       .facts-verify,
@@ -2032,7 +2358,11 @@
         text-align: start;
       }
 
-      .tutorials-grid,
+      .tutorials-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .features-grid,
       .screens-grid,
       .steps-grid {
@@ -2124,10 +2454,48 @@
         align-items: stretch;
       }
 
+      .hero-secondary-split {
+        gap: 8px;
+      }
+
+      .hero-secondary-split .apkpure-btn,
+      .hero-secondary-split .downloader-pill {
+        padding: 8px 6px;
+        gap: 6px;
+      }
+
+      .hero-secondary-split .downloader-pill-logo {
+        width: 36px;
+        height: 21px;
+      }
+
+      .hero-secondary-split .downloader-pill-top strong {
+        font-size: 0.8rem;
+      }
+
+      .hero-secondary-split .downloader-ver-tag {
+        font-size: 0.64rem;
+        padding: 1px 4px;
+      }
+
+      .hero-secondary-split .downloader-pill-text small,
+      .hero-secondary-split .apkpure-btn-text small {
+        font-size: 0.69rem;
+      }
+
+      .hero-watch-row {
+        justify-content: center;
+      }
+
       .btn-primary,
       .btn-secondary,
-      .apkpure-btn {
+      .hero-cta-row .apkpure-btn,
+      .hero-cta-row .downloader-pill {
         width: 100%;
+      }
+
+      .hero-cta-row .downloader-pill {
+        justify-content: center;
       }
 
       .facts-footer {
@@ -2356,13 +2724,13 @@
                 </div>
                 <span class="single-apk-note">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span data-i18n="single_apk_note">One official APK (<bdi dir="ltr">EZTube.apk</bdi>) works on both Mobile &amp; TV</span>
+                  <span data-i18n="single_apk_note">Official APK builds for Mobile &amp; Android TV</span>
                 </span>
               </div>
 
               <!-- Mobile Panel -->
               <div id="panel-mobile" class="device-panel" role="tabpanel" aria-labelledby="tab-mobile" data-device-panel="mobile">
-                <div class="hero-cta-row">
+                <div class="hero-cta-stack">
                   <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.9/EZTube.apk">
                     <span class="btn-primary-main">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2372,15 +2740,69 @@
                     <span class="btn-primary-sub" id="hero-dl-sub">Official APK • <bdi dir="ltr">EZTube.apk</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
                   </a>
 
-                  <a id="apkpure-dl" href="https://apkpure.com/p/com.ezapps.eztube" target="_blank" rel="noopener noreferrer" class="apkpure-btn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#24B47E"/><path d="M7.5 16.5L11.2 7.5H12.8L16.5 16.5H14.6L13.8 14.4H10.2L9.4 16.5H7.5ZM10.8 12.8H13.2L12 9.6L10.8 12.8Z" fill="white"/></svg>
-                    <span class="apkpure-btn-text">
-                      <strong data-i18n="apkpure_title">Available on APKPure</strong>
-                      <small data-i18n="apkpure_ver_note">Currently <bdi dir="ltr">v1.0.7</bdi> • Direct APK is newer</small>
-                    </span>
-                  </a>
+                  <div class="hero-secondary-split">
+                    <a id="apkpure-dl" href="https://apkpure.com/p/com.ezapps.eztube" target="_blank" rel="noopener noreferrer" class="apkpure-btn">
+                      <span class="apkpure-logo-badge">
+                        <img src="assets/optimized/apkpure-logo.webp" width="81" height="18" alt="APKPure" />
+                      </span>
+                      <span class="apkpure-btn-text">
+                        <small data-i18n="apkpure_short_note">Currently <bdi dir="ltr">v1.0.7</bdi></small>
+                      </span>
+                    </a>
 
-                  <a class="btn-secondary" href="#overview-video" data-i18n="hero_watch">Watch Walkthrough</a>
+                    <button type="button" id="mob-downloader-btn" class="downloader-pill" data-copy-text="2055286" data-copy-default-key="tap_to_copy" aria-label="Downloader code 2055286">
+                      <img src="assets/optimized/downloader-logo.webp" class="downloader-pill-logo" width="44" height="25" alt="Downloader" />
+                      <span class="downloader-pill-text">
+                        <span class="downloader-pill-top">
+                          <strong dir="ltr">2055286</strong>
+                          <span class="downloader-ver-tag"><bdi dir="ltr" id="mob-downloader-ver">V1.0.9</bdi></span>
+                        </span>
+                        <small class="copy-btn-text" data-i18n="tap_to_copy">Tap to copy</small>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="hero-watch-row">
+                    <a id="hero-watch-link" class="hero-watch-link" href="#overview-video">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                      <span data-i18n="hero_watch">Watch Walkthrough</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="release-facts" aria-label="Mobile release details">
+                  <div class="facts-grid">
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_android_lbl">Requirements</span>
+                      <span class="fact-value"><bdi dir="ltr">Android 7.0+</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_ver_lbl">Version</span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-version">v1.0.9</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_size_lbl">APK Size</span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-size">78.4 MB</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_date_lbl">Updated</span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-date">30 Nov 2026</bdi></span>
+                    </div>
+                  </div>
+                  <div class="facts-footer">
+                    <span class="facts-source">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span data-i18n="official_source_note">Direct download from the official website • Free</span>
+                    </span>
+                    <span class="facts-downloads" id="dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
+                  </div>
+                  <div class="facts-verify">
+                    <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/4c2de94991145443d16abff2a8d336cc50f7c42efc249668b2593cf5d78616d5" target="_blank" rel="noopener noreferrer">
+                      <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <span class="vt-badge-text" data-i18n="vt_badge_label">Verified Clean <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span></span>
+                      <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -2388,20 +2810,41 @@
               <div id="panel-tv" class="device-panel" role="tabpanel" aria-labelledby="tab-tv" data-device-panel="tv" data-tv-feature hidden>
                 <div class="hero-tv-card">
                   <div class="hero-tv-head">
-                    <div class="device-icon device-icon--downloader" aria-hidden="true" title="Downloader by AFTVnews">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 11 12 16 17 11"/><path d="M5 19h14"/></svg>
-                    </div>
+                    <img src="assets/optimized/downloader-logo.webp" class="hero-tv-head-logo" width="64" height="36" alt="Downloader by AFTVnews" />
                     <div class="hero-tv-head-text">
                       <strong data-i18n="dev_tv_title">Install on TV via Downloader App</strong>
                       <span data-i18n="dev_tv_sub">Android TV • Google TV • Fire TV</span>
                     </div>
                   </div>
 
+                  <div class="hero-cta-row hero-cta-row--tv">
+                    <a id="tv-direct-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.0/EZTube-TV.apk">
+                      <span class="btn-primary-main">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span id="tv-direct-dl-label">Direct Download</span>
+                        <bdi dir="ltr" id="tv-direct-dl-ver">V1.0.0</bdi>
+                      </span>
+                      <span class="btn-primary-sub" id="tv-dl-sub">EZTube TV • <bdi dir="ltr">EZTube-TV.apk</bdi></span>
+                    </a>
+
+                    <button type="button" id="tv-downloader-btn" class="downloader-pill" data-copy-text="3049720" data-copy-default-key="mob_dlr_hint" aria-label="TV Downloader code 3049720">
+                      <img src="assets/optimized/downloader-logo.webp" class="downloader-pill-logo" width="56" height="32" alt="Downloader" />
+                      <span class="downloader-pill-text">
+                        <span class="downloader-pill-top">
+                          <strong dir="ltr">Downloader: 3049720</strong>
+                          <span class="downloader-ver-tag"><bdi dir="ltr" id="tv-downloader-ver">V1.0.0</bdi></span>
+                          <span class="downloader-edition-tag" data-i18n="tv_edition_badge">(EZTube TV)</span>
+                        </span>
+                        <small class="copy-btn-text" data-i18n="mob_dlr_hint">Open Downloader app and enter the code</small>
+                      </span>
+                    </button>
+                  </div>
+
                   <div class="device-action-box">
                     <span class="downloader-code-label" data-i18n="dev_tv_code_lbl">Downloader Code</span>
                     <div class="downloader-code-row">
-                      <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">2055286</bdi>
-                      <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="2055286" data-copy-default-key="dev_copy_code">
+                      <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">3049720</bdi>
+                      <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="3049720" data-copy-default-key="dev_copy_code">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span class="copy-btn-text" data-i18n="dev_copy_code">Copy Code</span>
                       </button>
@@ -2410,9 +2853,9 @@
                     <div class="downloader-url-row">
                       <div class="downloader-url-meta">
                         <span data-i18n="dev_tv_url_lbl">Short URL:</span>
-                        <a href="https://aftv.news/2055286" target="_blank" rel="noopener noreferrer" class="downloader-short-link"><bdi dir="ltr">aftv.news/2055286</bdi> &#8599;</a>
+                        <a href="https://aftv.news/3049720" target="_blank" rel="noopener noreferrer" class="downloader-short-link"><bdi dir="ltr">aftv.news/3049720</bdi> &#8599;</a>
                       </div>
-                      <button type="button" id="copy-tv-url" class="btn-copy-mini" data-copy-text="aftv.news/2055286" data-copy-default-key="dev_copy_url">
+                      <button type="button" id="copy-tv-url" class="btn-copy-mini" data-copy-text="aftv.news/3049720" data-copy-default-key="dev_copy_url">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
                       </button>
@@ -2426,58 +2869,42 @@
                     </li>
                     <li>
                       <span class="device-step-badge" aria-hidden="true">2</span>
-                      <span data-i18n="dev_tv_s2">Enter code <bdi dir="ltr"><strong>2055286</strong></bdi> in the URL/code box and press <strong>Go</strong>.</span>
+                      <span data-i18n="dev_tv_s2">Enter code <bdi dir="ltr"><strong>3049720</strong></bdi> in the URL/code box and press <strong>Go</strong>.</span>
                     </li>
                     <li>
                       <span class="device-step-badge" aria-hidden="true">3</span>
                       <span data-i18n="dev_tv_s3">EZTube will download and prompt to install automatically.</span>
                     </li>
                   </ol>
+                </div>
 
-                  <div class="hero-tv-direct-row">
-                    <span class="single-apk-note" data-i18n="tv_usb_hint">Installing via TV browser or USB?</span>
-                    <a id="tv-direct-dl" class="hero-tv-direct-link" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                      <span id="tv-direct-dl-label">Download EZTube.apk</span>
-                      <bdi dir="ltr" id="tv-direct-dl-ver">v1.0.8</bdi>
-                    </a>
+                <div class="release-facts" id="tv-release-facts" aria-label="EZTube TV release details">
+                  <div class="facts-grid">
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_android_lbl">Requirements</span>
+                      <span class="fact-value"><bdi dir="ltr">Android TV / Fire TV</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_ver_lbl">Version</span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-version">V1.0.0</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_size_lbl">APK Size</span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-size">67.3 MB</bdi></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label" data-i18n="fact_date_lbl">Updated</span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-date">1 Dec 2026</bdi></span>
+                    </div>
+                  </div>
+                  <div class="facts-footer">
+                    <span class="facts-source">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span data-i18n="tv_official_source_note">Official EZTube TV APK • Free</span>
+                    </span>
+                    <span class="facts-downloads" id="tv-dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div class="release-facts" aria-label="Release details">
-              <div class="facts-grid">
-                <div class="fact-item">
-                  <span class="fact-label" data-i18n="fact_android_lbl">Requirements</span>
-                  <span class="fact-value"><bdi dir="ltr">Android 7.0+</bdi></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label" data-i18n="fact_ver_lbl">Version</span>
-                  <span class="fact-value"><bdi dir="ltr" id="fact-version">v1.0.9</bdi></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label" data-i18n="fact_size_lbl">APK Size</span>
-                  <span class="fact-value"><bdi dir="ltr" id="fact-size">78.4 MB</bdi></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label" data-i18n="fact_date_lbl">Updated</span>
-                  <span class="fact-value"><bdi dir="ltr" id="fact-date">30 Nov 2026</bdi></span>
-                </div>
-              </div>
-              <div class="facts-footer">
-                <span class="facts-source">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span data-i18n="official_source_note">Direct download from the official website • Free</span>
-                </span>
-                <span class="facts-downloads" id="dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
-              </div>
-              <div class="facts-verify">
-                <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/4c2de94991145443d16abff2a8d336cc50f7c42efc249668b2593cf5d78616d5" target="_blank" rel="noopener noreferrer">
-                  <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span class="vt-badge-text" data-i18n="vt_badge_label">Verified Clean <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span></span>
-                  <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
-                </a>
               </div>
             </div>
 
@@ -2638,6 +3065,28 @@
                 <div class="tutorial-foot">
                   <span data-i18n="video_lang_mp4">Arabic audio, embedded English captions</span>
                   <span data-i18n="mp4_direct_badge">MP4</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Episode 5 (Custom cover, official TikTok embed loads only on click) -->
+            <article class="tutorial-card">
+              <div class="video-stage video-stage--short">
+                <button type="button" class="video-facade video-facade--text-cover" data-tiktok-id="7713902966775844097" data-video-title="Episode 5: Quick Download" aria-label="Play Episode 5: Quick Download">
+                  <img src="assets/optimized/video_ep5_9x16.webp" width="480" height="853" loading="lazy" decoding="async" alt="Episode 5 cover: Quick download from Share" />
+                  <span class="video-scrim" aria-hidden="true"></span>
+                  <span class="episode-badge" data-i18n="ep5_badge">Episode 5</span>
+                  <span class="play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+                  </span>
+                </button>
+              </div>
+              <div class="tutorial-body">
+                <h3 data-i18n="ep5_title">Quick Download</h3>
+                <p data-i18n="ep5_desc">Download any video without opening EZTube: tap Share, choose Quick Download from EZTube, and it saves in the background.</p>
+                <div class="tutorial-foot">
+                  <span data-i18n="video_lang_tiktok">Arabic audio • TikTok</span>
+                  <span data-i18n="tiktok_embed_badge">Embedded</span>
                 </div>
               </div>
             </article>
@@ -3025,6 +3474,11 @@
       const RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases';
       const LEDGER_URL = 'downloads-ledger.json';
       const DOWNLOAD_BASELINE = 135;
+      const TV_FALLBACK_VERSION = 'V1.0.0';
+      const TV_FALLBACK_SIZE_MB = '67.3';
+      const TV_FALLBACK_DATE = '2026-12-01T07:49:42Z';
+      const TV_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.0/EZTube-TV.apk';
+      const TV_RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-tv-releases/releases';
 
       const translations = {
         ar: {
@@ -3082,6 +3536,11 @@
           ep4_desc: 'انسخ رابط أي فيديو وافتح شاشة التحميل واختر صيغة الفيديو أو الصوت والدقة المناسبة لحفظه على جهازك.',
           video_lang_mp4: 'صوت عربي، ترجمة إنجليزية مدمجة',
           mp4_direct_badge: 'فيديو مباشر',
+          ep5_badge: 'الحلقة 5',
+          ep5_title: 'التحميل السريع',
+          ep5_desc: 'نزّل أي فيديو بدون ما تفتح EZTube: اضغط مشاركة واختار «تنزيل سريع من EZTube» وسيتم التحميل في الخلفية.',
+          video_lang_tiktok: 'صوت عربي • تيك توك',
+          tiktok_embed_badge: 'مشغّل مضمّن',
           feat_eyebrow: 'أهم المميزات',
           feat_heading: 'كل ما تحتاجه للمشاهدة والتحميل في تطبيق واحد',
           feat_sub: 'مشاهدة بدون مقاطعة، صوت في الخلفية، وحفظ الفيديوهات والمقاطع الصوتية للاستخدام دون إنترنت.',
@@ -3173,15 +3632,20 @@
           dev_tv_url_lbl: 'الرابط المختصر:',
           dev_copy_url: 'نسخ',
           dev_tv_s1: 'افتح تطبيق <strong>"Downloader"</strong> على جهاز <bdi dir="ltr">Android TV</bdi> أو <bdi dir="ltr">Fire TV</bdi>.',
-          dev_tv_s2: 'أدخل الكود <bdi dir="ltr"><strong>2055286</strong></bdi> في خانة الرابط/الكود واضغط <strong>Go</strong>.',
+          dev_tv_s2: 'أدخل الكود <bdi dir="ltr"><strong>3049720</strong></bdi> في خانة الرابط/الكود واضغط <strong>Go</strong>.',
           dev_tv_s3: 'سيتم تحميل EZTube تلقائيًا وتظهر لك نافذة التثبيت مباشرة.',
           tab_mobile: 'موبايل أندرويد',
           tab_tv: 'التلفزيون / <bdi dir="ltr">Fire TV</bdi>',
-          single_apk_note: 'نفس ملف APK الرسمي (<bdi dir="ltr">EZTube.apk</bdi>) يعمل على الموبايل والتلفزيون',
+          single_apk_note: 'نسختان رسميتان منفصلتان للموبايل والتلفزيون',
+          mob_dlr_hint: 'افتح تطبيق <bdi dir="ltr">Downloader</bdi> وأدخل الكود',
+          tap_to_copy: 'اضغط للنسخ',
+          tv_edition_badge: '(نسخة <bdi dir="ltr">EZTube TV</bdi>)',
+          tv_official_source_note: 'نسخة التلفزيون الرسمية • مجاني بالكامل',
           apkpure_title: 'متوفر على APKPure',
           apkpure_ver_note: 'إصدار <bdi dir="ltr">v1.0.7</bdi> حاليًا',
+          apkpure_short_note: 'حاليًا <bdi dir="ltr">v1.0.7</bdi>',
           tv_usb_hint: 'تثبّت عبر متصفح التلفزيون أو فلاشة USB؟',
-          tv_direct_dl: 'تحميل EZTube.apk مباشرة'
+          tv_direct_dl: 'تحميل التطبيق APK'
         },
 
         en: {
@@ -3239,6 +3703,11 @@
           ep4_desc: 'Copy any video link, open the download screen, pick your Video or Audio format and quality, and save offline.',
           video_lang_mp4: 'Arabic audio, embedded English captions',
           mp4_direct_badge: 'Direct MP4',
+          ep5_badge: 'Episode 5',
+          ep5_title: 'Quick Download',
+          ep5_desc: 'Download any video without opening EZTube: tap Share, choose Quick Download from EZTube, and it saves in the background.',
+          video_lang_tiktok: 'Arabic audio • TikTok',
+          tiktok_embed_badge: 'Embedded Player',
           feat_eyebrow: 'Core Capabilities',
           feat_heading: 'All-in-One Streaming &amp; Offline Power',
           feat_sub: 'Watch without interruptions, keep audio playing in the background, and save videos or audio offline.',
@@ -3330,15 +3799,20 @@
           dev_tv_url_lbl: 'Short URL:',
           dev_copy_url: 'Copy',
           dev_tv_s1: 'Open the <strong>"Downloader"</strong> app on your Android TV or Fire TV.',
-          dev_tv_s2: 'Enter code <bdi dir="ltr"><strong>2055286</strong></bdi> in the URL/code box and press <strong>Go</strong>.',
+          dev_tv_s2: 'Enter code <bdi dir="ltr"><strong>3049720</strong></bdi> in the URL/code box and press <strong>Go</strong>.',
           dev_tv_s3: 'EZTube will download and prompt to install automatically.',
           tab_mobile: 'Android Mobile',
           tab_tv: 'Android TV / Fire TV',
-          single_apk_note: 'Same official APK (<bdi dir="ltr">EZTube.apk</bdi>) works on Mobile &amp; TV',
+          single_apk_note: 'Official APK builds for Mobile &amp; Android TV',
+          mob_dlr_hint: 'Open <bdi dir="ltr">Downloader</bdi> app and enter the code',
+          tap_to_copy: 'Tap to copy',
+          tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
+          tv_official_source_note: 'Official EZTube TV APK • Free',
           apkpure_title: 'Available on APKPure',
           apkpure_ver_note: 'Currently <bdi dir="ltr">v1.0.7</bdi>',
+          apkpure_short_note: 'Currently <bdi dir="ltr">v1.0.7</bdi>',
           tv_usb_hint: 'Installing via TV browser or USB?',
-          tv_direct_dl: 'Download EZTube.apk'
+          tv_direct_dl: 'Direct Download'
         },
 
         fr: {
@@ -3396,6 +3870,11 @@
           ep4_desc: 'Copiez un lien, ouvrez l’écran de téléchargement, choisissez le format vidéo ou audio et enregistrez hors ligne.',
           video_lang_mp4: 'Audio arabe, sous-titres anglais intégrés',
           mp4_direct_badge: 'MP4 direct',
+          ep5_badge: 'Épisode 5',
+          ep5_title: 'Téléchargement rapide',
+          ep5_desc: 'Téléchargez une vidéo sans ouvrir EZTube : touchez Partager puis « Téléchargement rapide EZTube » en arrière-plan.',
+          video_lang_tiktok: 'Audio arabe • TikTok',
+          tiktok_embed_badge: 'Lecteur intégré',
           feat_eyebrow: 'Fonctions clés',
           feat_heading: 'Streaming sans pub et téléchargement hors ligne',
           feat_sub: 'Regardez sans interruption, écoutez en arrière-plan et enregistrez vos médias hors ligne.',
@@ -3487,15 +3966,20 @@
           dev_tv_url_lbl: 'Lien court :',
           dev_copy_url: 'Copier',
           dev_tv_s1: 'Ouvrez l’application <strong>« Downloader »</strong> sur votre Android TV ou Fire TV.',
-          dev_tv_s2: 'Saisissez le code <bdi dir="ltr"><strong>2055286</strong></bdi> dans le champ URL/code puis appuyez sur <strong>Go</strong>.',
+          dev_tv_s2: 'Saisissez le code <bdi dir="ltr"><strong>3049720</strong></bdi> dans le champ URL/code puis appuyez sur <strong>Go</strong>.',
           dev_tv_s3: 'EZTube se téléchargera et proposera l’installation automatiquement.',
           tab_mobile: 'Mobile Android',
           tab_tv: 'Android TV / Fire TV',
-          single_apk_note: 'Un seul APK officiel (<bdi dir="ltr">EZTube.apk</bdi>) pour Mobile et TV',
+          single_apk_note: 'APK officiels dédiés pour Mobile et Android TV',
+          mob_dlr_hint: 'Ouvrez l’app <bdi dir="ltr">Downloader</bdi> et entrez le code',
+          tap_to_copy: 'Toucher pour copier',
+          tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
+          tv_official_source_note: 'APK officiel EZTube TV • Gratuit',
           apkpure_title: 'Disponible sur APKPure',
           apkpure_ver_note: 'Version <bdi dir="ltr">v1.0.7</bdi> actuelle',
+          apkpure_short_note: 'Actuel <bdi dir="ltr">v1.0.7</bdi>',
           tv_usb_hint: 'Installation via navigateur TV ou USB ?',
-          tv_direct_dl: 'Télécharger EZTube.apk'
+          tv_direct_dl: 'Télécharger APK'
         },
 
         de: {
@@ -3553,6 +4037,11 @@
           ep4_desc: 'Link kopieren, Download-Ansicht öffnen, Video- oder Audioformat samt Auflösung wählen und offline sichern.',
           video_lang_mp4: 'Arabischer Ton, eingebettete englische Untertitel',
           mp4_direct_badge: 'Direkt-MP4',
+          ep5_badge: 'Folge 5',
+          ep5_title: 'Schnell-Download',
+          ep5_desc: 'Laden Sie Videos herunter, ohne EZTube zu öffnen: Teilen wählen, „Schnell-Download mit EZTube“ tippen und fertig.',
+          video_lang_tiktok: 'Arabischer Ton • TikTok',
+          tiktok_embed_badge: 'Eingebettet',
           feat_eyebrow: 'Kernfunktionen',
           feat_heading: 'Werbefreies Streaming &amp; Offline-Downloads',
           feat_sub: 'Ohne Unterbrechungen schauen, im Hintergrund weiterhören und Medien offline speichern.',
@@ -3644,15 +4133,20 @@
           dev_tv_url_lbl: 'Kurz-URL:',
           dev_copy_url: 'Kopieren',
           dev_tv_s1: 'Öffnen Sie die <strong>„Downloader“</strong>-App auf Ihrem Android TV oder Fire TV.',
-          dev_tv_s2: 'Geben Sie den Code <bdi dir="ltr"><strong>2055286</strong></bdi> in das URL-/Code-Feld ein und drücken Sie <strong>Go</strong>.',
+          dev_tv_s2: 'Geben Sie den Code <bdi dir="ltr"><strong>3049720</strong></bdi> in das URL-/Code-Feld ein und drücken Sie <strong>Go</strong>.',
           dev_tv_s3: 'EZTube wird automatisch heruntergeladen und zur Installation geöffnet.',
           tab_mobile: 'Android-Smartphone',
           tab_tv: 'Android TV / Fire TV',
-          single_apk_note: 'Eine offizielle APK (<bdi dir="ltr">EZTube.apk</bdi>) für Smartphone &amp; TV',
+          single_apk_note: 'Offizielle APKs für Smartphone &amp; Android TV',
+          mob_dlr_hint: 'Öffnen Sie <bdi dir="ltr">Downloader</bdi> und geben Sie den Code ein',
+          tap_to_copy: 'Tippen zum Kopieren',
+          tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
+          tv_official_source_note: 'Offizielle EZTube TV APK • Kostenlos',
           apkpure_title: 'Auf APKPure verfügbar',
           apkpure_ver_note: 'Derzeit <bdi dir="ltr">v1.0.7</bdi>',
+          apkpure_short_note: 'Derzeit <bdi dir="ltr">v1.0.7</bdi>',
           tv_usb_hint: 'Installation über TV-Browser oder USB?',
-          tv_direct_dl: 'EZTube.apk laden'
+          tv_direct_dl: 'APK herunterladen'
         },
 
         es: {
@@ -3710,6 +4204,11 @@
           ep4_desc: 'Copia el enlace, abre la pantalla de descarga, elige formato de video o audio y calidad, y guárdalo sin conexión.',
           video_lang_mp4: 'Audio árabe, subtítulos en inglés integrados',
           mp4_direct_badge: 'MP4 directo',
+          ep5_badge: 'Episodio 5',
+          ep5_title: 'Descarga rápida',
+          ep5_desc: 'Descarga cualquier video sin abrir EZTube: toca Compartir, elige «Descarga rápida con EZTube» y se guarda en segundo plano.',
+          video_lang_tiktok: 'Audio árabe • TikTok',
+          tiktok_embed_badge: 'Reproductor integrado',
           feat_eyebrow: 'Funciones principales',
           feat_heading: 'Streaming sin anuncios y descargas offline',
           feat_sub: 'Mira sin interrupciones, escucha con la pantalla apagada y guarda tus videos o audios.',
@@ -3801,15 +4300,20 @@
           dev_tv_url_lbl: 'URL corta:',
           dev_copy_url: 'Copiar',
           dev_tv_s1: 'Abre la app <strong>"Downloader"</strong> en tu Android TV o Fire TV.',
-          dev_tv_s2: 'Ingresa el código <bdi dir="ltr"><strong>2055286</strong></bdi> en el cuadro de URL/código y pulsa <strong>Go</strong>.',
+          dev_tv_s2: 'Ingresa el código <bdi dir="ltr"><strong>3049720</strong></bdi> en el cuadro de URL/código y pulsa <strong>Go</strong>.',
           dev_tv_s3: 'EZTube se descargará y mostrará la pantalla de instalación automáticamente.',
           tab_mobile: 'Móvil Android',
           tab_tv: 'Android TV / Fire TV',
-          single_apk_note: 'El mismo APK oficial (<bdi dir="ltr">EZTube.apk</bdi>) funciona en Móvil y TV',
+          single_apk_note: 'APKs oficiales para Móvil y Android TV',
+          mob_dlr_hint: 'Abre la app <bdi dir="ltr">Downloader</bdi> e ingresa el código',
+          tap_to_copy: 'Toca para copiar',
+          tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
+          tv_official_source_note: 'APK oficial de EZTube TV • Gratis',
           apkpure_title: 'Disponible en APKPure',
           apkpure_ver_note: 'Versión <bdi dir="ltr">v1.0.7</bdi> actual',
+          apkpure_short_note: 'Actual <bdi dir="ltr">v1.0.7</bdi>',
           tv_usb_hint: '¿Instalas desde navegador TV o USB?',
-          tv_direct_dl: 'Descargar EZTube.apk'
+          tv_direct_dl: 'Descargar APK'
         }
       };
 
@@ -3819,8 +4323,17 @@
         apkUrl: FALLBACK_URL,
         apkSizeMb: FALLBACK_SIZE_MB,
         publishedDate: FALLBACK_DATE,
-        totalDownloads: null
+        totalDownloads: null,
+        tvLatestTag: TV_FALLBACK_VERSION,
+        tvApkUrl: TV_APK_URL,
+        tvApkSizeMb: TV_FALLBACK_SIZE_MB,
+        tvPublishedDate: TV_FALLBACK_DATE,
+        tvTotalDownloads: null
       };
+
+      function formatUpperVersion(tag) {
+        return String(tag || '').replace(/^v/i, 'V');
+      }
 
       const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -3865,7 +4378,7 @@
         if (heroDl) heroDl.href = MOBILE_APK_URL;
         if (navDl) navDl.href = MOBILE_APK_URL;
         if (stickyDl) stickyDl.href = MOBILE_APK_URL;
-        if (tvDirectDl) tvDirectDl.href = state.apkUrl;
+        if (tvDirectDl) tvDirectDl.href = state.tvApkUrl;
 
         const navDlLabel = document.getElementById('nav-dl-label');
         const navDlVer = document.getElementById('nav-dl-ver');
@@ -3879,10 +4392,18 @@
         if (heroDlVer) heroDlVer.textContent = state.latestTag;
         if (heroDlSub) heroDlSub.innerHTML = `${t.hero_dl_sub_prefix} • <bdi dir="ltr">EZTube.apk</bdi> • <bdi dir="ltr">${RELEASE_ARCH}</bdi>`;
 
+        const mobDlrVer = document.getElementById('mob-downloader-ver');
+        if (mobDlrVer) mobDlrVer.textContent = formatUpperVersion(state.latestTag);
+
+        const tvUpperVer = formatUpperVersion(state.tvLatestTag);
         const tvDlLabel = document.getElementById('tv-direct-dl-label');
         const tvDlVer = document.getElementById('tv-direct-dl-ver');
+        const tvDlSub = document.getElementById('tv-dl-sub');
+        const tvDlrVer = document.getElementById('tv-downloader-ver');
         if (tvDlLabel) tvDlLabel.textContent = t.tv_direct_dl;
-        if (tvDlVer) tvDlVer.textContent = state.latestTag;
+        if (tvDlVer) tvDlVer.textContent = tvUpperVer;
+        if (tvDlSub) tvDlSub.innerHTML = `<bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi>`;
+        if (tvDlrVer) tvDlrVer.textContent = tvUpperVer;
 
         const stickyVer = document.getElementById('sticky-ver');
         const stickyLbl = document.getElementById('sticky-dl-label');
@@ -3902,6 +4423,21 @@
             ? state.totalDownloads.toLocaleString('en-US')
             : '...';
           dlCounter.innerHTML = `${t.dl_label} <bdi dir="ltr">${countStr}</bdi>`;
+        }
+
+        const tvFactVer = document.getElementById('tv-fact-version');
+        const tvFactSize = document.getElementById('tv-fact-size');
+        const tvFactDate = document.getElementById('tv-fact-date');
+        if (tvFactVer) tvFactVer.textContent = tvUpperVer;
+        if (tvFactSize) tvFactSize.textContent = state.tvApkSizeMb ? `${state.tvApkSizeMb} MB` : '—';
+        if (tvFactDate) tvFactDate.textContent = formatEnglishDate(state.tvPublishedDate);
+
+        const tvDlCounter = document.getElementById('tv-dl-counter');
+        if (tvDlCounter) {
+          const tvCountStr = state.tvTotalDownloads !== null
+            ? state.tvTotalDownloads.toLocaleString('en-US')
+            : '...';
+          tvDlCounter.innerHTML = `${t.dl_label} <bdi dir="ltr">${tvCountStr}</bdi>`;
         }
 
         const logHeading = document.getElementById('log-heading');
@@ -3999,6 +4535,7 @@
         if (!stage) return;
         const card = btn.closest('.tutorial-card');
         const ytId = btn.getAttribute('data-yt-id');
+        const tiktokId = btn.getAttribute('data-tiktok-id');
         const mp4Src = btn.getAttribute('data-mp4-src');
         const title = btn.getAttribute('aria-label') || btn.getAttribute('data-video-title') || 'EZTube Video';
 
@@ -4009,6 +4546,16 @@
           iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
           iframe.title = title;
           iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allowFullscreen = true;
+          stage.innerHTML = '';
+          stage.appendChild(iframe);
+          activeVideo = { stage, facadeBtn: btn, videoEl: null, card };
+        } else if (tiktokId) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.tiktok.com/player/v1/${encodeURIComponent(tiktokId)}?embed_from=oembed&music_info=1&description=1&autoplay=1&muted=1`;
+          iframe.title = title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share';
           iframe.referrerPolicy = 'strict-origin-when-cross-origin';
           iframe.allowFullscreen = true;
           stage.innerHTML = '';
@@ -4115,6 +4662,38 @@
         });
       }
 
+      function fetchTvReleaseData() {
+        fetch(TV_RELEASES_API)
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null)
+          .then((tvReleases) => {
+            if (!Array.isArray(tvReleases) || !tvReleases.length) return;
+
+            let tvApkSum = 0;
+            tvReleases.forEach((rel) => {
+              (rel.assets || []).forEach((asset) => {
+                if (/\.apk$/i.test((asset && asset.name) || '')) {
+                  tvApkSum += Number((asset && asset.download_count) || 0);
+                }
+              });
+            });
+            state.tvTotalDownloads = tvApkSum;
+
+            const latestTv = tvReleases.find((r) => !r.draft && (r.assets || []).some((a) => /\.apk$/i.test(a.name || ''))) || tvReleases[0];
+            if (latestTv) {
+              if (latestTv.tag_name) state.tvLatestTag = formatUpperVersion(latestTv.tag_name);
+              if (latestTv.published_at) state.tvPublishedDate = latestTv.published_at;
+              const tvApkAsset = (latestTv.assets || []).find((a) => /\.apk$/i.test(a.name || '')) || (latestTv.assets || [])[0];
+              if (tvApkAsset) {
+                if (tvApkAsset.browser_download_url) state.tvApkUrl = tvApkAsset.browser_download_url;
+                if (tvApkAsset.size) state.tvApkSizeMb = (tvApkAsset.size / (1024 * 1024)).toFixed(1);
+              }
+            }
+
+            updateDynamicReleaseUI();
+          });
+      }
+
       document.addEventListener('DOMContentLoaded', () => {
         syncThemeIcons();
         applyLanguage(detectInitialLang(), false);
@@ -4211,7 +4790,7 @@
                 btn.classList.remove('is-copied');
                 const cur = translations[state.lang] || translations.en;
                 if (lbl && defaultKey && cur[defaultKey]) {
-                  lbl.textContent = cur[defaultKey];
+                  lbl.innerHTML = cur[defaultKey];
                 }
               }, 2000);
             });
@@ -4260,6 +4839,7 @@
         }
 
         fetchReleaseData();
+        fetchTvReleaseData();
       });
     })();
   </script>

@@ -1233,6 +1233,85 @@
       pointer-events: none;
     }
 
+    .hero-visual-item[hidden] {
+      display: none !important;
+    }
+
+    @keyframes heroVisualFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-visual-item.is-entering {
+      animation: heroVisualFadeIn 0.28s ease both;
+    }
+
+    .tv-mockup {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tv-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 9px;
+      border-radius: 18px;
+      background: #090a0d;
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tv-trigger:hover {
+      transform: translateY(-3px);
+      border-color: var(--muted);
+    }
+
+    .tv-trigger img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #101218;
+    }
+
+    .tv-trigger .zoom-hint {
+      bottom: 16px;
+    }
+
+    .tv-stand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .tv-stand-neck {
+      width: 44px;
+      height: 14px;
+      background: #090a0d;
+      border-inline: 2px solid var(--border-strong);
+    }
+
+    .tv-stand-base {
+      width: 144px;
+      height: 8px;
+      border-radius: 999px;
+      background: #090a0d;
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
     /* Intro 16:9 Video + Vertical Tutorials */
     .intro-video-card {
       max-width: 800px;
@@ -2548,6 +2627,17 @@
         width: min(270px, 82vw);
       }
 
+      .tv-mockup {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .tv-trigger .zoom-hint {
+        bottom: 12px;
+        font-size: 0.74rem;
+        padding: 4px 10px;
+      }
+
       .tutorials-grid,
       .features-grid,
       .screens-grid,
@@ -2922,6 +3012,13 @@
                     </span>
                     <span class="facts-downloads" id="tv-dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
+                  <div class="facts-verify">
+                    <a id="tv-vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/1dd43ee23269f5ae6ba1eca956214ac62f0ae3ac843f7663ca90377aa08ecd5d" target="_blank" rel="noopener noreferrer">
+                      <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      <span class="vt-badge-text" data-i18n="tv_vt_badge_label">Verified Clean <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span></span>
+                      <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2943,7 +3040,7 @@
           </div>
 
           <div class="hero-visual">
-            <button type="button" class="phone-trigger" data-lightbox="assets/optimized/apkpure_screen_1-720w.webp" aria-label="Enlarge EZTube home interface preview">
+            <button id="hero-mobile-preview" type="button" class="phone-trigger hero-visual-item" data-lightbox="assets/optimized/apkpure_screen_1-720w.webp" aria-label="Enlarge EZTube home interface preview">
               <img
                 src="assets/optimized/apkpure_screen_1-720w.webp"
                 srcset="assets/optimized/apkpure_screen_1-480w.webp 480w, assets/optimized/apkpure_screen_1-720w.webp 720w"
@@ -2954,6 +3051,23 @@
               />
               <span class="zoom-hint" data-i18n="tap_enlarge">Tap to enlarge</span>
             </button>
+
+            <div id="hero-tv-preview" class="tv-mockup hero-visual-item" hidden>
+              <button type="button" class="tv-trigger" data-lightbox="assets/optimized/tv_home_screen.webp" aria-label="Enlarge EZTube TV home screen preview">
+                <img
+                  src="assets/optimized/tv_home_screen.webp"
+                  width="1024" height="576"
+                  loading="lazy" decoding="async"
+                  alt="الشاشة الرئيسية لتطبيق EZTube على التلفزيون"
+                  data-i18n-alt="tv_preview_alt"
+                />
+                <span class="zoom-hint" data-i18n="tap_enlarge">Tap to enlarge</span>
+              </button>
+              <div class="tv-stand" aria-hidden="true">
+                <span class="tv-stand-neck"></span>
+                <span class="tv-stand-base"></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3523,12 +3637,14 @@
           fact_date_lbl: 'آخر تحديث',
           official_source_note: 'تحميل مباشر من الموقع الرسمي • مجاني بالكامل',
           vt_badge_label: 'مفحوص وآمن <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">عرض تقرير <bdi dir="ltr">VirusTotal</bdi></span>',
+          tv_vt_badge_label: 'مفحوص وآمن <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta">عرض تقرير <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'إجمالي التحميلات:',
           qr_t: 'امسح الكود للتحميل',
           qr_d: 'افتح الصفحة مباشرة على هاتفك الأندرويد',
           share_btn: 'مشاركة التطبيق',
           share_copied: 'تم نسخ الرابط',
           tap_enlarge: 'اضغط لتكبير الصورة',
+          tv_preview_alt: 'الشاشة الرئيسية لتطبيق EZTube على التلفزيون',
           overview_eyebrow: 'فيديو تعريفي',
           demo_title: 'تعرّف على EZTube أثناء العمل',
           demo_desc: 'نظرة سريعة على واجهة التطبيق ومزايا المشاهدة والتشغيل في الخلفية وإدارة التحميلات.',
@@ -3690,12 +3806,14 @@
           fact_date_lbl: 'Updated',
           official_source_note: 'Direct download from the official website • Free',
           vt_badge_label: 'Verified Clean <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span>',
+          tv_vt_badge_label: 'Verified Clean <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta">View VirusTotal Report</span>',
           dl_label: 'Total Downloads:',
           qr_t: 'Scan to Download',
           qr_d: 'Open directly on your Android phone',
           share_btn: 'Share App',
           share_copied: 'Link copied',
           tap_enlarge: 'Tap to enlarge',
+          tv_preview_alt: 'EZTube Home Screen on TV',
           overview_eyebrow: 'Video Overview',
           demo_title: 'See EZTube in Action',
           demo_desc: 'A quick walkthrough of the interface, ad-free playback, background mode, and download tools.',
@@ -3857,12 +3975,14 @@
           fact_date_lbl: 'Mis à jour',
           official_source_note: 'Téléchargement direct depuis le site officiel • Gratuit',
           vt_badge_label: 'Vérifié sain <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">Voir le rapport <bdi dir="ltr">VirusTotal</bdi></span>',
+          tv_vt_badge_label: 'Vérifié sain <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta">Voir le rapport <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'Téléchargements totaux :',
           qr_t: 'Scanner pour télécharger',
           qr_d: 'Ouvrir directement sur votre téléphone Android',
           share_btn: 'Partager',
           share_copied: 'Lien copié',
           tap_enlarge: 'Toucher pour agrandir',
+          tv_preview_alt: 'Écran d’accueil d’EZTube sur TV',
           overview_eyebrow: 'Présentation vidéo',
           demo_title: 'Découvrez EZTube en action',
           demo_desc: 'Aperçu rapide de l’interface, de la lecture sans pub, de l’arrière-plan et du téléchargeur.',
@@ -4024,12 +4144,14 @@
           fact_date_lbl: 'Aktualisiert',
           official_source_note: 'Direkter Download von der offiziellen Website • Kostenlos',
           vt_badge_label: 'Sauber geprüft <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta"><bdi dir="ltr">VirusTotal</bdi>-Bericht ansehen</span>',
+          tv_vt_badge_label: 'Sauber geprüft <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta"><bdi dir="ltr">VirusTotal</bdi>-Bericht ansehen</span>',
           dl_label: 'Downloads gesamt:',
           qr_t: 'Scannen zum Download',
           qr_d: 'Direkt auf Ihrem Android-Gerät öffnen',
           share_btn: 'App teilen',
           share_copied: 'Link kopiert',
           tap_enlarge: 'Zum Vergrößern tippen',
+          tv_preview_alt: 'EZTube-Startbildschirm auf dem Fernseher',
           overview_eyebrow: 'Video-Übersicht',
           demo_title: 'EZTube in Aktion erleben',
           demo_desc: 'Kurzer Überblick über Oberfläche, werbefreie Wiedergabe, Hintergrundmodus und Downloads.',
@@ -4191,12 +4313,14 @@
           fact_date_lbl: 'Actualizado',
           official_source_note: 'Descarga directa desde el sitio oficial • Gratis',
           vt_badge_label: 'Verificado limpio <bdi dir="ltr">(0/64)</bdi> — <span class="vt-badge-cta">Ver informe de <bdi dir="ltr">VirusTotal</bdi></span>',
+          tv_vt_badge_label: 'Verificado limpio <bdi dir="ltr">(0/61)</bdi> — <span class="vt-badge-cta">Ver informe de <bdi dir="ltr">VirusTotal</bdi></span>',
           dl_label: 'Descargas totales:',
           qr_t: 'Escanea para descargar',
           qr_d: 'Abre directamente en tu teléfono Android',
           share_btn: 'Compartir',
           share_copied: 'Enlace copiado',
           tap_enlarge: 'Toca para ampliar',
+          tv_preview_alt: 'Pantalla de inicio de EZTube en TV',
           overview_eyebrow: 'Video de presentación',
           demo_title: 'Descubre EZTube en acción',
           demo_desc: 'Recorrido breve por la interfaz, la reproducción sin anuncios, el segundo plano y las descargas.',
@@ -4484,6 +4608,11 @@
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (t[key] !== undefined) el.innerHTML = t[key];
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-alt');
+          if (t[key] !== undefined) el.setAttribute('alt', t[key]);
         });
 
         const themeBtn = document.getElementById('theme-toggle');
@@ -4817,7 +4946,30 @@
 
         const deviceTabs = Array.from(document.querySelectorAll('[data-device-tab]'));
         const devicePanels = Array.from(document.querySelectorAll('[data-device-panel]'));
+        const heroMobilePreview = document.getElementById('hero-mobile-preview');
+        const heroTvPreview = document.getElementById('hero-tv-preview');
+        let activeDeviceTab = 'mobile';
+
+        function syncHeroPreview(targetName, animate) {
+          if (!heroMobilePreview || !heroTvPreview) return;
+          const showTv = targetName === 'tv' && Boolean(window.EZTUBE_SHOW_TV);
+          const nextEl = showTv ? heroTvPreview : heroMobilePreview;
+          const prevEl = showTv ? heroMobilePreview : heroTvPreview;
+
+          prevEl.hidden = true;
+          prevEl.classList.remove('is-entering');
+
+          nextEl.hidden = false;
+          if (animate) {
+            nextEl.classList.remove('is-entering');
+            void nextEl.offsetWidth;
+            nextEl.classList.add('is-entering');
+          }
+        }
+
         function selectDeviceTab(targetName, moveFocus) {
+          const changed = activeDeviceTab !== targetName;
+          activeDeviceTab = targetName;
           deviceTabs.forEach((tab) => {
             const active = tab.getAttribute('data-device-tab') === targetName;
             tab.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -4827,6 +4979,7 @@
           devicePanels.forEach((panel) => {
             panel.hidden = panel.getAttribute('data-device-panel') !== targetName;
           });
+          syncHeroPreview(targetName, changed);
         }
         deviceTabs.forEach((tab, idx) => {
           tab.addEventListener('click', () => {

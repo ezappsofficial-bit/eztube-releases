@@ -1053,6 +1053,15 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-start;
+      gap: 8px 12px;
+    }
+
+    .vt-verify-note {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+      flex: 1 1 240px;
     }
 
     .vt-badge {
@@ -2448,6 +2457,11 @@
         justify-content: center;
       }
 
+      .vt-verify-note {
+        flex-basis: 100%;
+        text-align: center;
+      }
+
       .hero-tv-card {
         text-align: start;
       }
@@ -2907,11 +2921,12 @@
                     <span class="facts-downloads" id="dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
                   <div class="facts-verify">
-                    <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/5e750d69e97d96f1b7b04a0fa49a5d6e72b76ae454b4a59f6ccea016ae2c2c88" target="_blank" rel="noopener noreferrer">
+                    <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/508f5afb698f71355cd6c7506892aa020538f957fdbec2ca9eacfe607de23791" target="_blank" rel="noopener noreferrer">
                       <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                       <span class="vt-badge-text" data-i18n="vt_badge_label">VirusTotal: 0/59 detections</span>
                       <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
                     </a>
+                    <p id="vt-verify-note" class="vt-verify-note" data-i18n="vt_verify_note">Open the report link to verify for yourself that the APK file is clean and free of viruses.</p>
                   </div>
                 </div>
               </div>
@@ -3642,6 +3657,7 @@
           official_source_note: 'تحميل مباشر من الموقع الرسمي • مجاني بالكامل',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/59</bdi> كشف',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> كشف',
+          vt_verify_note: 'يمكنك فتح رابط التقرير للتأكد بنفسك من أن ملف APK سليم وخالٍ من الفيروسات.',
           dl_label: 'إجمالي التحميلات:',
           qr_t: 'امسح الكود للتحميل',
           qr_d: 'افتح الصفحة مباشرة على هاتفك الأندرويد',
@@ -3811,6 +3827,7 @@
           official_source_note: 'Direct download from the official website • Free',
           vt_badge_label: 'VirusTotal: 0/59 detections',
           tv_vt_badge_label: 'VirusTotal: 0/61 detections',
+          vt_verify_note: 'Open the report link to verify for yourself that the APK file is clean and free of viruses.',
           dl_label: 'Total Downloads:',
           qr_t: 'Scan to Download',
           qr_d: 'Open directly on your Android phone',
@@ -3980,6 +3997,7 @@
           official_source_note: 'Téléchargement direct depuis le site officiel • Gratuit',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/59</bdi> détections',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> détections',
+          vt_verify_note: 'Ouvrez le lien du rapport pour vérifier par vous-même que le fichier APK est sain et sans virus.',
           dl_label: 'Téléchargements totaux :',
           qr_t: 'Scanner pour télécharger',
           qr_d: 'Ouvrir directement sur votre téléphone Android',
@@ -4149,6 +4167,7 @@
           official_source_note: 'Direkter Download von der offiziellen Website • Kostenlos',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/59</bdi> Erkennungen',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> Erkennungen',
+          vt_verify_note: 'Öffnen Sie den Berichtslink, um selbst zu prüfen, ob die APK-Datei sauber und virenfrei ist.',
           dl_label: 'Downloads gesamt:',
           qr_t: 'Scannen zum Download',
           qr_d: 'Direkt auf Ihrem Android-Gerät öffnen',
@@ -4318,6 +4337,7 @@
           official_source_note: 'Descarga directa desde el sitio oficial • Gratis',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/59</bdi> detecciones',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> detecciones',
+          vt_verify_note: 'Abre el enlace del informe para comprobar por ti mismo que el archivo APK está limpio y libre de virus.',
           dl_label: 'Descargas totales:',
           qr_t: 'Escanea para descargar',
           qr_d: 'Abre directamente en tu teléfono Android',

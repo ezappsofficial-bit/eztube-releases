@@ -34,7 +34,7 @@
   <script>
     (function () {
       // Single setting to show/hide Android TV & Fire TV UI (set true to restore)
-      window.EZTUBE_SHOW_TV = true;
+      window.EZTUBE_SHOW_TV = false;
       if (!window.EZTUBE_SHOW_TV) document.documentElement.classList.add('hide-tv-feature');
       try {
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
@@ -3054,7 +3054,7 @@
               <span class="zoom-hint" data-i18n="tap_enlarge">Tap to enlarge</span>
             </button>
 
-            <div id="hero-tv-preview" class="tv-mockup hero-visual-item" hidden>
+            <div id="hero-tv-preview" class="tv-mockup hero-visual-item" data-tv-feature hidden>
               <button type="button" class="tv-trigger" data-lightbox="assets/optimized/tv_home_screen.webp" aria-label="Enlarge EZTube TV home screen preview">
                 <img
                   src="assets/optimized/tv_home_screen.webp"
@@ -5015,7 +5015,7 @@
         }
 
         fetchReleaseData();
-        fetchTvReleaseData();
+        if (showTvFeature) fetchTvReleaseData();
       });
     })();
   </script>

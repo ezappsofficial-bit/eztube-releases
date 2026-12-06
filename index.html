@@ -40,6 +40,11 @@
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
         if (savedTheme === 'light') document.documentElement.classList.add('light-mode');
       } catch (e) {}
+      try {
+        if (sessionStorage.getItem('eztube_ann_dismissed') === '2026-12-06-engine-refresh-v1') {
+          document.documentElement.classList.add('ann-dismissed');
+        }
+      } catch (e) {}
     })();
   </script>
   <style>
@@ -2187,10 +2192,98 @@
       max-width: 640px;
     }
 
+    .announcement-overlay {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      width: min(920px, calc(100% - 24px));
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+      pointer-events: auto;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .announcement-overlay.is-dismissing {
+      opacity: 0;
+      transform: translate(-50%, -14px);
+      pointer-events: none;
+    }
+
+    .announcement-overlay[hidden],
+    html.ann-dismissed .announcement-overlay {
+      display: none !important;
+    }
+
     .announcement-card {
+      position: relative;
+      padding: 16px 20px;
+      padding-inline-end: 58px;
       border-color: var(--border-strong);
       border-inline-start: 4px solid var(--accent);
-      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 58%);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 58%), var(--card);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.56);
+    }
+
+    html.light-mode .announcement-card {
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    .announcement-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 4px;
+    }
+
+    .announcement-card p {
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+      line-height: 1.5;
+      max-width: 660px;
+    }
+
+    .announcement-close {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.35rem;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+
+    .announcement-close:hover {
+      background: var(--card-elevated);
+      border-color: var(--text-secondary);
+      transform: scale(1.05);
+    }
+
+    .announcement-close:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    html.light-mode .announcement-close {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.22);
+      color: #111318;
+    }
+
+    html.light-mode .announcement-close:hover {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.4);
     }
 
     .announcement-copy {
@@ -2203,12 +2296,12 @@
       align-items: center;
       gap: 7px;
       padding: 4px 11px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid rgba(229, 25, 35, 0.32);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -2795,6 +2888,36 @@
         padding: 20px 16px;
       }
 
+      .announcement-overlay {
+        top: 68px;
+        width: calc(100% - 16px);
+        max-height: calc(100vh - 80px);
+      }
+
+      .announcement-card {
+        padding: 14px;
+        padding-inline-end: 50px;
+        gap: 10px;
+      }
+
+      .announcement-card h3 {
+        font-size: 0.98rem;
+      }
+
+      .announcement-card p {
+        font-size: 0.84rem;
+      }
+
+      .announcement-close {
+        top: 8px;
+        inset-inline-end: 8px;
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        min-height: 34px;
+        font-size: 1.2rem;
+      }
+
       .info-banner .btn-secondary,
       .info-banner .fb-follow-btn,
       .channels-grid {
@@ -2900,6 +3023,25 @@
       </div>
     </div>
   </header>
+
+  <!-- Floating Dismissible Top Announcements Banner -->
+  <aside id="announcements" class="announcement-overlay" role="region" aria-labelledby="announcement-heading">
+    <div class="info-banner announcement-card">
+      <button type="button" id="announcement-close" class="announcement-close" aria-label="Dismiss announcement">&times;</button>
+      <div class="announcement-copy">
+        <span class="announcement-badge">
+          <span class="announcement-badge-dot" aria-hidden="true"></span>
+          <span data-i18n="ann_badge">Announcements &amp; Quick Tip</span>
+        </span>
+        <h3 id="announcement-heading" data-i18n="ann_title">Quick Downloader Refresh &amp; Official Updates</h3>
+        <p data-i18n="ann_desc">Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.</p>
+      </div>
+      <a href="https://www.facebook.com/ezapps.eztube" target="_blank" rel="noopener noreferrer" class="fb-follow-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        <span data-i18n="ann_fb_btn">Follow on Facebook</span>
+      </a>
+    </div>
+  </aside>
 
   <main id="main-content">
     <!-- 1. Hero -->
@@ -3601,21 +3743,6 @@
     <section class="section section--surface">
       <div class="container">
         <div class="bottom-stack">
-          <div class="info-banner announcement-card" id="announcements">
-            <div class="announcement-copy">
-              <span class="announcement-badge">
-                <span class="announcement-badge-dot" aria-hidden="true"></span>
-                <span data-i18n="ann_badge">Announcements &amp; Quick Tip</span>
-              </span>
-              <h3 data-i18n="ann_title">Quick Downloader Refresh &amp; Official Updates</h3>
-              <p data-i18n="ann_desc">Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.</p>
-            </div>
-            <a href="https://www.facebook.com/ezapps.eztube" target="_blank" rel="noopener noreferrer" class="fb-follow-btn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-              <span data-i18n="ann_fb_btn">Follow on Facebook</span>
-            </a>
-          </div>
-
           <div class="info-banner">
             <div>
               <h3 data-i18n="apps_title">More by EZApps</h3>
@@ -3718,6 +3845,8 @@
 
       const STORAGE_LANG_KEY = 'eztube_saved_lang';
       const STORAGE_THEME_KEY = 'ez_ui_theme';
+      const ANNOUNCEMENT_VERSION = '2026-12-06-engine-refresh-v1';
+      const STORAGE_ANN_DISMISSED_KEY = 'eztube_ann_dismissed';
       const RELEASE_ARCH = 'arm64-v8a';
       const FALLBACK_VERSION = 'v1.0.10';
       const FALLBACK_SIZE_MB = '78.2';
@@ -3860,6 +3989,7 @@
           ann_title: 'تحديث سريع لمحرك التحميل وأحدث الإعلانات',
           ann_desc: 'إذا واجهت خطأً في التحميل، حدّث محرك التنزيل خلال ثوانٍ من <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — هذا الإجراء سريع جدًا ولا يستغرق سوى بضع ثوانٍ، وليس تحديثًا كبيرًا للتطبيق كاملًا. تابع صفحتنا الرسمية على فيسبوك لتصلك التنبيهات السريعة وتحديثات الإصدارات.',
           ann_fb_btn: 'تابعنا على فيسبوك',
+          ann_close_aria: 'إغلاق الإشعار',
           apps_title: 'المزيد من تطبيقات EZApps',
           apps_desc: 'اكتشف مجموعتنا المتنامية من تطبيقات الأندرويد الذكية، بما في ذلك تطبيق <strong>MotorCare</strong> لإدارة وصيانة السيارات وتطبيقاتنا القادمة.',
           apps_badge: 'مجموعة تطبيقات EZApps',
@@ -4037,6 +4167,7 @@
           ann_title: 'Quick Downloader Refresh &amp; Official Updates',
           ann_desc: 'Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.',
           ann_fb_btn: 'Follow on Facebook',
+          ann_close_aria: 'Dismiss announcement',
           apps_title: 'More by EZApps',
           apps_desc: 'Discover our growing ecosystem of smart Android utilities, including <strong>MotorCare</strong> vehicle maintenance manager and upcoming apps.',
           apps_badge: 'EZApps Official Portfolio',
@@ -4214,6 +4345,7 @@
           ann_title: 'Actualisation rapide du moteur de téléchargement',
           ann_desc: 'Un échec de téléchargement ? Mettez à jour le moteur intégré via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — cela ne prend que quelques secondes et ne constitue pas une mise à jour complète et lourde de l’application. Suivez notre page Facebook officielle pour nos avis rapides.',
           ann_fb_btn: 'Suivre sur Facebook',
+          ann_close_aria: 'Fermer l’annonce',
           apps_title: 'Plus par EZApps',
           apps_desc: 'Découvrez nos applications Android intelligentes, dont <strong>MotorCare</strong> pour l’entretien automobile et nos prochains outils.',
           apps_badge: 'Catalogue officiel EZApps',
@@ -4391,6 +4523,7 @@
           ann_title: 'Download-Engine schnell aktualisieren &amp; Neuigkeiten',
           ann_desc: 'Tritt ein Download-Fehler auf? Aktualisieren Sie die integrierte Engine über <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> – das dauert nur wenige Sekunden und ist kein großes App-Komplettupdate. Folgen Sie unserer offiziellen Facebook-Seite für schnelle Hinweise.',
           ann_fb_btn: 'Auf Facebook folgen',
+          ann_close_aria: 'Hinweis schließen',
           apps_title: 'Mehr von EZApps',
           apps_desc: 'Entdecken Sie unsere smarten Android-Apps, darunter <strong>MotorCare</strong> für Fahrzeugwartung und kommende Tools.',
           apps_badge: 'EZApps Portfolio',
@@ -4568,6 +4701,7 @@
           ann_title: 'Actualización rápida del motor y avisos oficiales',
           ann_desc: '¿Falló una descarga? Actualiza el motor integrado en <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — solo toma unos segundos y no es una actualización grande de toda la app. Sigue nuestra página oficial de Facebook para enterarte de avisos y novedades al instante.',
           ann_fb_btn: 'Seguir en Facebook',
+          ann_close_aria: 'Cerrar aviso',
           apps_title: 'Más de EZApps',
           apps_desc: 'Descubre nuestras utilidades inteligentes para Android, incluido <strong>MotorCare</strong> para el mantenimiento de vehículos y próximas apps.',
           apps_badge: 'Portafolio oficial EZApps',
@@ -4784,6 +4918,9 @@
 
         const lbClose = document.getElementById('lightbox-close');
         if (lbClose) lbClose.setAttribute('aria-label', t.close_preview);
+
+        const annCloseBtn = document.getElementById('announcement-close');
+        if (annCloseBtn && t.ann_close_aria) annCloseBtn.setAttribute('aria-label', t.ann_close_aria);
 
         function syncFacadeLabel(btn, card) {
           btn.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -5041,6 +5178,49 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeLightbox();
         });
+
+        const annOverlay = document.getElementById('announcements');
+        const annClose = document.getElementById('announcement-close');
+        let annAlreadyDismissed = false;
+        try {
+          annAlreadyDismissed = sessionStorage.getItem(STORAGE_ANN_DISMISSED_KEY) === ANNOUNCEMENT_VERSION;
+        } catch (e) {}
+
+        function dismissAnnouncement(immediate) {
+          if (!annOverlay || annOverlay.hidden) return;
+          try {
+            sessionStorage.setItem(STORAGE_ANN_DISMISSED_KEY, ANNOUNCEMENT_VERSION);
+          } catch (e) {}
+          const finishHide = () => {
+            annOverlay.hidden = true;
+            annOverlay.classList.remove('is-dismissing');
+            document.documentElement.classList.add('ann-dismissed');
+          };
+          const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (immediate || reducedMotion) {
+            finishHide();
+            return;
+          }
+          annOverlay.classList.add('is-dismissing');
+          let finished = false;
+          const onTransitionEnd = () => {
+            if (finished) return;
+            finished = true;
+            annOverlay.removeEventListener('transitionend', onTransitionEnd);
+            finishHide();
+          };
+          annOverlay.addEventListener('transitionend', onTransitionEnd);
+          setTimeout(onTransitionEnd, 280);
+        }
+
+        if (annOverlay) {
+          if (annAlreadyDismissed) {
+            annOverlay.hidden = true;
+            document.documentElement.classList.add('ann-dismissed');
+          } else if (annClose) {
+            annClose.addEventListener('click', () => dismissAnnouncement(false));
+          }
+        }
 
         const shareBtn = document.getElementById('share-btn');
         if (shareBtn) {

@@ -2187,6 +2187,87 @@
       max-width: 640px;
     }
 
+    .announcement-card {
+      border-color: var(--border-strong);
+      border-inline-start: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 58%);
+    }
+
+    .announcement-copy {
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
+    .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 25, 35, 0.32);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    html.light-mode .announcement-badge {
+      border-color: rgba(217, 22, 32, 0.28);
+      color: #991b1b;
+    }
+
+    .announcement-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .announcement-path {
+      display: inline-block;
+      margin: 2px 0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.86em;
+      font-weight: 600;
+    }
+
+    .fb-follow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: #1877f2;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.28);
+      transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .fb-follow-btn:hover {
+      background: #166fe5;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(24, 119, 242, 0.38);
+    }
+
+    .fb-follow-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
     .portfolio-pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -2715,6 +2796,7 @@
       }
 
       .info-banner .btn-secondary,
+      .info-banner .fb-follow-btn,
       .channels-grid {
         width: 100%;
       }
@@ -3519,6 +3601,21 @@
     <section class="section section--surface">
       <div class="container">
         <div class="bottom-stack">
+          <div class="info-banner announcement-card" id="announcements">
+            <div class="announcement-copy">
+              <span class="announcement-badge">
+                <span class="announcement-badge-dot" aria-hidden="true"></span>
+                <span data-i18n="ann_badge">Announcements &amp; Quick Tip</span>
+              </span>
+              <h3 data-i18n="ann_title">Quick Downloader Refresh &amp; Official Updates</h3>
+              <p data-i18n="ann_desc">Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.</p>
+            </div>
+            <a href="https://www.facebook.com/ezapps.eztube" target="_blank" rel="noopener noreferrer" class="fb-follow-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              <span data-i18n="ann_fb_btn">Follow on Facebook</span>
+            </a>
+          </div>
+
           <div class="info-banner">
             <div>
               <h3 data-i18n="apps_title">More by EZApps</h3>
@@ -3759,6 +3856,10 @@
           log2: 'تحسين منظومة التحميل في مسار موحّد مع فتح قائمة التنزيلات مباشرة عند الضغط.',
           log3: 'دعم اختصارات المشغّل السريعة (Launcher Shortcuts) من الشاشة الرئيسية.',
           log4: 'تعزيزات أمنية وتحسينات عامة في الاستقرار والأداء.',
+          ann_badge: 'إشعارات وتنبيه سريع',
+          ann_title: 'تحديث سريع لمحرك التحميل وأحدث الإعلانات',
+          ann_desc: 'إذا واجهت خطأً في التحميل، حدّث محرك التنزيل خلال ثوانٍ من <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — هذا الإجراء سريع جدًا ولا يستغرق سوى بضع ثوانٍ، وليس تحديثًا كبيرًا للتطبيق كاملًا. تابع صفحتنا الرسمية على فيسبوك لتصلك التنبيهات السريعة وتحديثات الإصدارات.',
+          ann_fb_btn: 'تابعنا على فيسبوك',
           apps_title: 'المزيد من تطبيقات EZApps',
           apps_desc: 'اكتشف مجموعتنا المتنامية من تطبيقات الأندرويد الذكية، بما في ذلك تطبيق <strong>MotorCare</strong> لإدارة وصيانة السيارات وتطبيقاتنا القادمة.',
           apps_badge: 'مجموعة تطبيقات EZApps',
@@ -3932,6 +4033,10 @@
           log2: 'Unified single-pipeline downloads with tap-to-open download queue.',
           log3: 'Quick launcher shortcuts directly from your home screen icon.',
           log4: 'Security hardening and overall stability improvements.',
+          ann_badge: 'Announcements &amp; Quick Tip',
+          ann_title: 'Quick Downloader Refresh &amp; Official Updates',
+          ann_desc: 'Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.',
+          ann_fb_btn: 'Follow on Facebook',
           apps_title: 'More by EZApps',
           apps_desc: 'Discover our growing ecosystem of smart Android utilities, including <strong>MotorCare</strong> vehicle maintenance manager and upcoming apps.',
           apps_badge: 'EZApps Official Portfolio',
@@ -4105,6 +4210,10 @@
           log2: 'Téléchargements unifiés en pipeline unique avec ouverture directe de la file d’attente au toucher.',
           log3: 'Raccourcis rapides du lanceur accessibles depuis l’icône d’accueil.',
           log4: 'Renforcement de la sécurité et améliorations générales de la stabilité.',
+          ann_badge: 'Annonces et astuce rapide',
+          ann_title: 'Actualisation rapide du moteur de téléchargement',
+          ann_desc: 'Un échec de téléchargement ? Mettez à jour le moteur intégré via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — cela ne prend que quelques secondes et ne constitue pas une mise à jour complète et lourde de l’application. Suivez notre page Facebook officielle pour nos avis rapides.',
+          ann_fb_btn: 'Suivre sur Facebook',
           apps_title: 'Plus par EZApps',
           apps_desc: 'Découvrez nos applications Android intelligentes, dont <strong>MotorCare</strong> pour l’entretien automobile et nos prochains outils.',
           apps_badge: 'Catalogue officiel EZApps',
@@ -4278,6 +4387,10 @@
           log2: 'Einheitliche Download-Pipeline mit direktem Öffnen der Warteschlange per Tipp.',
           log3: 'Schnelle Launcher-Verknüpfungen direkt über das App-Symbol.',
           log4: 'Sicherheits-Hardening sowie allgemeine Stabilitäts- und Leistungsverbesserungen.',
+          ann_badge: 'Hinweise &amp; Kurztipp',
+          ann_title: 'Download-Engine schnell aktualisieren &amp; Neuigkeiten',
+          ann_desc: 'Tritt ein Download-Fehler auf? Aktualisieren Sie die integrierte Engine über <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> – das dauert nur wenige Sekunden und ist kein großes App-Komplettupdate. Folgen Sie unserer offiziellen Facebook-Seite für schnelle Hinweise.',
+          ann_fb_btn: 'Auf Facebook folgen',
           apps_title: 'Mehr von EZApps',
           apps_desc: 'Entdecken Sie unsere smarten Android-Apps, darunter <strong>MotorCare</strong> für Fahrzeugwartung und kommende Tools.',
           apps_badge: 'EZApps Portfolio',
@@ -4451,6 +4564,10 @@
           log2: 'Descargas unificadas en un solo flujo con acceso directo a la cola al tocar.',
           log3: 'Atajos rápidos del lanzador directamente desde el icono de inicio.',
           log4: 'Refuerzo de seguridad y mejoras generales de estabilidad y rendimiento.',
+          ann_badge: 'Avisos y consejo rápido',
+          ann_title: 'Actualización rápida del motor y avisos oficiales',
+          ann_desc: '¿Falló una descarga? Actualiza el motor integrado en <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — solo toma unos segundos y no es una actualización grande de toda la app. Sigue nuestra página oficial de Facebook para enterarte de avisos y novedades al instante.',
+          ann_fb_btn: 'Seguir en Facebook',
           apps_title: 'Más de EZApps',
           apps_desc: 'Descubre nuestras utilidades inteligentes para Android, incluido <strong>MotorCare</strong> para el mantenimiento de vehículos y próximas apps.',
           apps_badge: 'Portafolio oficial EZApps',

@@ -34,7 +34,7 @@
   <script>
     (function () {
       // Single setting to show/hide Android TV & Fire TV UI (set true to restore)
-      window.EZTUBE_SHOW_TV = false;
+      window.EZTUBE_SHOW_TV = true;
       if (!window.EZTUBE_SHOW_TV) document.documentElement.classList.add('hide-tv-feature');
       try {
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
@@ -3167,21 +3167,21 @@
                   </div>
 
                   <div class="hero-cta-row hero-cta-row--tv">
-                    <a id="tv-direct-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/latest/download/EZTube-TV.apk">
+                    <a id="tv-direct-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV.apk">
                       <span class="btn-primary-main">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                         <span id="tv-direct-dl-label">Direct Download</span>
-                        <bdi dir="ltr" id="tv-direct-dl-ver">V1.0.1</bdi>
+                        <bdi dir="ltr" id="tv-direct-dl-ver">V1.0.2</bdi>
                       </span>
-                      <span class="btn-primary-sub" id="tv-dl-sub">EZTube TV • <bdi dir="ltr">EZTube-TV.apk</bdi></span>
+                      <span class="btn-primary-sub" id="tv-dl-sub"><bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi> (<bdi dir="ltr">32-bit</bdi>)</span>
                     </a>
 
-                    <button type="button" id="tv-downloader-btn" class="downloader-pill" data-copy-text="5852583" data-copy-default-key="mob_dlr_hint" aria-label="TV Downloader code 5852583">
+                    <button type="button" id="tv-downloader-btn" class="downloader-pill" data-copy-text="8064189" data-copy-default-key="mob_dlr_hint" aria-label="TV Downloader code 8064189">
                       <img src="assets/optimized/downloader-logo.webp" class="downloader-pill-logo" width="56" height="32" alt="Downloader" />
                       <span class="downloader-pill-text">
                         <span class="downloader-pill-top">
-                          <strong dir="ltr">Downloader: 5852583</strong>
-                          <span class="downloader-ver-tag"><bdi dir="ltr" id="tv-downloader-ver">V1.0.1</bdi></span>
+                          <strong dir="ltr">Downloader: 8064189</strong>
+                          <span class="downloader-ver-tag"><bdi dir="ltr" id="tv-downloader-ver">V1.0.2</bdi></span>
                           <span class="downloader-edition-tag" data-i18n="tv_edition_badge">(EZTube TV)</span>
                         </span>
                         <small class="copy-btn-text" data-i18n="mob_dlr_hint">Open Downloader app and enter the code</small>
@@ -3189,11 +3189,19 @@
                     </button>
                   </div>
 
+                  <div class="hero-tv-direct-row">
+                    <span data-i18n="tv_arm64_hint">Using a newer 64-bit TV device?</span>
+                    <a id="tv-arm64-dl" class="hero-tv-direct-link" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV-v1.0.2-arm64-v8a.apk">
+                      <span data-i18n="tv_arm64_btn">64-bit APK (arm64-v8a)</span>
+                      <span aria-hidden="true">&#8599;</span>
+                    </a>
+                  </div>
+
                   <div class="device-action-box">
                     <span class="downloader-code-label" data-i18n="dev_tv_code_lbl">Downloader Code</span>
                     <div class="downloader-code-row">
-                      <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">5852583</bdi>
-                      <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="5852583" data-copy-default-key="dev_copy_code">
+                      <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">8064189</bdi>
+                      <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="8064189" data-copy-default-key="dev_copy_code">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span class="copy-btn-text" data-i18n="dev_copy_code">Copy Code</span>
                       </button>
@@ -3202,9 +3210,9 @@
                     <div class="downloader-url-row">
                       <div class="downloader-url-meta">
                         <span data-i18n="dev_tv_url_lbl">Short URL:</span>
-                        <a href="http://aftv.news/5852583" target="_blank" rel="noopener noreferrer" class="downloader-short-link"><bdi dir="ltr">aftv.news/5852583</bdi> &#8599;</a>
+                        <a href="http://aftv.news/8064189" target="_blank" rel="noopener noreferrer" class="downloader-short-link"><bdi dir="ltr">aftv.news/8064189</bdi> &#8599;</a>
                       </div>
-                      <button type="button" id="copy-tv-url" class="btn-copy-mini" data-copy-text="aftv.news/5852583" data-copy-default-key="dev_copy_url">
+                      <button type="button" id="copy-tv-url" class="btn-copy-mini" data-copy-text="aftv.news/8064189" data-copy-default-key="dev_copy_url">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
                       </button>
@@ -3218,7 +3226,7 @@
                     </li>
                     <li>
                       <span class="device-step-badge" aria-hidden="true">2</span>
-                      <span data-i18n="dev_tv_s2">Enter code <bdi dir="ltr"><strong>5852583</strong></bdi> in the URL/code box and press <strong>Go</strong>.</span>
+                      <span data-i18n="dev_tv_s2">Enter code <bdi dir="ltr"><strong>8064189</strong></bdi> in the URL/code box and press <strong>Go</strong>.</span>
                     </li>
                     <li>
                       <span class="device-step-badge" aria-hidden="true">3</span>
@@ -3235,15 +3243,15 @@
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_ver_lbl">Version</span>
-                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-version">V1.0.1</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-version">V1.0.2 (Build 1001)</bdi></span>
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_size_lbl">APK Size</span>
-                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-size">67.09 MB</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-size">67.19 MB</bdi></span>
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_date_lbl">Updated</span>
-                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-date">4 Dec 2026</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="tv-fact-date">7 Dec 2026</bdi></span>
                     </div>
                   </div>
                   <div class="facts-footer">
@@ -3254,9 +3262,9 @@
                     <span class="facts-downloads" id="tv-dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
                   <div class="facts-verify">
-                    <a id="tv-vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/1dd43ee23269f5ae6ba1eca956214ac62f0ae3ac843f7663ca90377aa08ecd5d" target="_blank" rel="noopener noreferrer">
+                    <a id="tv-vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/url/8c2a69fe62ae2b4661c20a5d1f863c79a93ecdb296c047f6af6a60d072f3b10f?nocache=1" target="_blank" rel="noopener noreferrer">
                       <svg class="vt-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                      <span class="vt-badge-text" data-i18n="tv_vt_badge_label">VirusTotal: 0/61 detections</span>
+                      <span class="vt-badge-text" data-i18n="tv_vt_badge_label">VirusTotal: 0/93 detections</span>
                       <span class="vt-badge-arrow" aria-hidden="true">&#8599;</span>
                     </a>
                   </div>
@@ -3856,10 +3864,11 @@
       const RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases';
       const LEDGER_URL = 'downloads-ledger.json';
       const DOWNLOAD_BASELINE = 135;
-      const TV_FALLBACK_VERSION = 'V1.0.1';
-      const TV_FALLBACK_SIZE_MB = '67.09';
-      const TV_FALLBACK_DATE = '2026-12-04T21:18:44Z';
-      const TV_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/latest/download/EZTube-TV.apk';
+      const TV_FALLBACK_VERSION = 'V1.0.2';
+      const TV_BUILD_NUMBER = '1001';
+      const TV_FALLBACK_SIZE_MB = '67.19';
+      const TV_FALLBACK_DATE = '2026-12-07T19:28:41Z';
+      const TV_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV.apk';
       const TV_RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-tv-releases/releases';
 
       const translations = {
@@ -3887,7 +3896,7 @@
           fact_date_lbl: 'آخر تحديث',
           official_source_note: 'تحميل مباشر من الموقع الرسمي • مجاني بالكامل',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> كشف',
-          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> كشف',
+          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> كشف',
           vt_verify_note: 'يمكنك فتح رابط التقرير للتأكد بنفسك من أن ملف APK سليم وخالٍ من الفيروسات.',
           dl_label: 'إجمالي التحميلات:',
           qr_t: 'امسح الكود للتحميل',
@@ -4025,7 +4034,7 @@
           dev_tv_url_lbl: 'الرابط المختصر:',
           dev_copy_url: 'نسخ',
           dev_tv_s1: 'افتح تطبيق <strong>"Downloader"</strong> على جهاز <bdi dir="ltr">Android TV</bdi> أو <bdi dir="ltr">Fire TV</bdi>.',
-          dev_tv_s2: 'أدخل الكود <bdi dir="ltr"><strong>5852583</strong></bdi> في خانة الرابط/الكود واضغط <strong>Go</strong>.',
+          dev_tv_s2: 'أدخل الكود <bdi dir="ltr"><strong>8064189</strong></bdi> في خانة الرابط/الكود واضغط <strong>Go</strong>.',
           dev_tv_s3: 'سيتم تحميل EZTube تلقائيًا وتظهر لك نافذة التثبيت مباشرة.',
           tab_mobile: 'موبايل أندرويد',
           tab_tv: 'التلفزيون / <bdi dir="ltr">Fire TV</bdi>',
@@ -4038,7 +4047,9 @@
           apkpure_ver_note: 'إصدار <bdi dir="ltr">v1.0.8</bdi> حاليًا',
           apkpure_short_note: 'حاليًا <bdi dir="ltr">v1.0.8</bdi>',
           tv_usb_hint: 'تثبّت عبر متصفح التلفزيون أو فلاشة USB؟',
-          tv_direct_dl: 'تحميل التطبيق APK'
+          tv_direct_dl: 'تحميل التطبيق APK',
+          tv_arm64_hint: 'هل تستخدم جهاز تلفزيون أحدث <bdi dir="ltr">(64-bit)</bdi>؟',
+          tv_arm64_btn: 'تحميل نسخة <bdi dir="ltr">64-bit (arm64-v8a)</bdi>'
         },
 
         en: {
@@ -4065,7 +4076,7 @@
           fact_date_lbl: 'Updated',
           official_source_note: 'Direct download from the official website • Free',
           vt_badge_label: 'VirusTotal: 0/52 detections',
-          tv_vt_badge_label: 'VirusTotal: 0/61 detections',
+          tv_vt_badge_label: 'VirusTotal: 0/93 detections',
           vt_verify_note: 'Open the report link to verify for yourself that the APK file is clean and free of viruses.',
           dl_label: 'Total Downloads:',
           qr_t: 'Scan to Download',
@@ -4203,7 +4214,7 @@
           dev_tv_url_lbl: 'Short URL:',
           dev_copy_url: 'Copy',
           dev_tv_s1: 'Open the <strong>"Downloader"</strong> app on your Android TV or Fire TV.',
-          dev_tv_s2: 'Enter code <bdi dir="ltr"><strong>5852583</strong></bdi> in the URL/code box and press <strong>Go</strong>.',
+          dev_tv_s2: 'Enter code <bdi dir="ltr"><strong>8064189</strong></bdi> in the URL/code box and press <strong>Go</strong>.',
           dev_tv_s3: 'EZTube will download and prompt to install automatically.',
           tab_mobile: 'Android Mobile',
           tab_tv: 'Android TV / Fire TV',
@@ -4216,7 +4227,9 @@
           apkpure_ver_note: 'Currently <bdi dir="ltr">v1.0.8</bdi>',
           apkpure_short_note: 'Currently <bdi dir="ltr">v1.0.8</bdi>',
           tv_usb_hint: 'Installing via TV browser or USB?',
-          tv_direct_dl: 'Direct Download'
+          tv_direct_dl: 'Direct Download',
+          tv_arm64_hint: 'Using a newer 64-bit TV device?',
+          tv_arm64_btn: '64-bit APK (arm64-v8a)'
         },
 
         fr: {
@@ -4243,7 +4256,7 @@
           fact_date_lbl: 'Mis à jour',
           official_source_note: 'Téléchargement direct depuis le site officiel • Gratuit',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> détections',
-          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> détections',
+          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> détections',
           vt_verify_note: 'Ouvrez le lien du rapport pour vérifier par vous-même que le fichier APK est sain et sans virus.',
           dl_label: 'Téléchargements totaux :',
           qr_t: 'Scanner pour télécharger',
@@ -4381,7 +4394,7 @@
           dev_tv_url_lbl: 'Lien court :',
           dev_copy_url: 'Copier',
           dev_tv_s1: 'Ouvrez l’application <strong>« Downloader »</strong> sur votre Android TV ou Fire TV.',
-          dev_tv_s2: 'Saisissez le code <bdi dir="ltr"><strong>5852583</strong></bdi> dans le champ URL/code puis appuyez sur <strong>Go</strong>.',
+          dev_tv_s2: 'Saisissez le code <bdi dir="ltr"><strong>8064189</strong></bdi> dans le champ URL/code puis appuyez sur <strong>Go</strong>.',
           dev_tv_s3: 'EZTube se téléchargera et proposera l’installation automatiquement.',
           tab_mobile: 'Mobile Android',
           tab_tv: 'Android TV / Fire TV',
@@ -4394,7 +4407,9 @@
           apkpure_ver_note: 'Version <bdi dir="ltr">v1.0.8</bdi> actuelle',
           apkpure_short_note: 'Actuel <bdi dir="ltr">v1.0.8</bdi>',
           tv_usb_hint: 'Installation via navigateur TV ou USB ?',
-          tv_direct_dl: 'Télécharger APK'
+          tv_direct_dl: 'Télécharger APK',
+          tv_arm64_hint: 'Appareil TV 64 bits plus récent ?',
+          tv_arm64_btn: 'APK 64 bits (arm64-v8a)'
         },
 
         de: {
@@ -4421,7 +4436,7 @@
           fact_date_lbl: 'Aktualisiert',
           official_source_note: 'Direkter Download von der offiziellen Website • Kostenlos',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> Erkennungen',
-          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> Erkennungen',
+          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> Erkennungen',
           vt_verify_note: 'Öffnen Sie den Berichtslink, um selbst zu prüfen, ob die APK-Datei sauber und virenfrei ist.',
           dl_label: 'Downloads gesamt:',
           qr_t: 'Scannen zum Download',
@@ -4559,7 +4574,7 @@
           dev_tv_url_lbl: 'Kurz-URL:',
           dev_copy_url: 'Kopieren',
           dev_tv_s1: 'Öffnen Sie die <strong>„Downloader“</strong>-App auf Ihrem Android TV oder Fire TV.',
-          dev_tv_s2: 'Geben Sie den Code <bdi dir="ltr"><strong>5852583</strong></bdi> in das URL-/Code-Feld ein und drücken Sie <strong>Go</strong>.',
+          dev_tv_s2: 'Geben Sie den Code <bdi dir="ltr"><strong>8064189</strong></bdi> in das URL-/Code-Feld ein und drücken Sie <strong>Go</strong>.',
           dev_tv_s3: 'EZTube wird automatisch heruntergeladen und zur Installation geöffnet.',
           tab_mobile: 'Android-Smartphone',
           tab_tv: 'Android TV / Fire TV',
@@ -4572,7 +4587,9 @@
           apkpure_ver_note: 'Derzeit <bdi dir="ltr">v1.0.8</bdi>',
           apkpure_short_note: 'Derzeit <bdi dir="ltr">v1.0.8</bdi>',
           tv_usb_hint: 'Installation über TV-Browser oder USB?',
-          tv_direct_dl: 'APK herunterladen'
+          tv_direct_dl: 'APK herunterladen',
+          tv_arm64_hint: 'Neueres 64-Bit-TV-Gerät?',
+          tv_arm64_btn: '64-Bit APK (arm64-v8a)'
         },
 
         es: {
@@ -4599,7 +4616,7 @@
           fact_date_lbl: 'Actualizado',
           official_source_note: 'Descarga directa desde el sitio oficial • Gratis',
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> detecciones',
-          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/61</bdi> detecciones',
+          tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> detecciones',
           vt_verify_note: 'Abre el enlace del informe para comprobar por ti mismo que el archivo APK está limpio y libre de virus.',
           dl_label: 'Descargas totales:',
           qr_t: 'Escanea para descargar',
@@ -4737,7 +4754,7 @@
           dev_tv_url_lbl: 'URL corta:',
           dev_copy_url: 'Copiar',
           dev_tv_s1: 'Abre la app <strong>"Downloader"</strong> en tu Android TV o Fire TV.',
-          dev_tv_s2: 'Ingresa el código <bdi dir="ltr"><strong>5852583</strong></bdi> en el cuadro de URL/código y pulsa <strong>Go</strong>.',
+          dev_tv_s2: 'Ingresa el código <bdi dir="ltr"><strong>8064189</strong></bdi> en el cuadro de URL/código y pulsa <strong>Go</strong>.',
           dev_tv_s3: 'EZTube se descargará y mostrará la pantalla de instalación automáticamente.',
           tab_mobile: 'Móvil Android',
           tab_tv: 'Android TV / Fire TV',
@@ -4750,7 +4767,9 @@
           apkpure_ver_note: 'Versión <bdi dir="ltr">v1.0.8</bdi> actual',
           apkpure_short_note: 'Actual <bdi dir="ltr">v1.0.8</bdi>',
           tv_usb_hint: '¿Instalas desde navegador TV o USB?',
-          tv_direct_dl: 'Descargar APK'
+          tv_direct_dl: 'Descargar APK',
+          tv_arm64_hint: '¿Usas un TV de 64 bits más reciente?',
+          tv_arm64_btn: 'APK 64-bit (arm64-v8a)'
         }
       };
 
@@ -4839,7 +4858,7 @@
         const tvDlrVer = document.getElementById('tv-downloader-ver');
         if (tvDlLabel) tvDlLabel.textContent = t.tv_direct_dl;
         if (tvDlVer) tvDlVer.textContent = tvUpperVer;
-        if (tvDlSub) tvDlSub.innerHTML = `<bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi>`;
+        if (tvDlSub) tvDlSub.innerHTML = `<bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi> (<bdi dir="ltr">32-bit</bdi>)`;
         if (tvDlrVer) tvDlrVer.textContent = tvUpperVer;
 
         const stickyVer = document.getElementById('sticky-ver');
@@ -4865,7 +4884,7 @@
         const tvFactVer = document.getElementById('tv-fact-version');
         const tvFactSize = document.getElementById('tv-fact-size');
         const tvFactDate = document.getElementById('tv-fact-date');
-        if (tvFactVer) tvFactVer.textContent = tvUpperVer;
+        if (tvFactVer) tvFactVer.textContent = `${tvUpperVer} (Build ${TV_BUILD_NUMBER})`;
         if (tvFactSize) tvFactSize.textContent = state.tvApkSizeMb ? `${state.tvApkSizeMb} MB` : '—';
         if (tvFactDate) tvFactDate.textContent = formatEnglishDate(state.tvPublishedDate);
 

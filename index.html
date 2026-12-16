@@ -40,11 +40,6 @@
         var savedTheme = localStorage.getItem('ez_ui_theme') || 'dark';
         if (savedTheme === 'light') document.documentElement.classList.add('light-mode');
       } catch (e) {}
-      try {
-        if (sessionStorage.getItem('eztube_ann_dismissed') === '2026-12-06-engine-refresh-v1') {
-          document.documentElement.classList.add('ann-dismissed');
-        }
-      } catch (e) {}
     })();
   </script>
   <style>
@@ -454,36 +449,44 @@
 
     .hero-cta-stack .btn-primary {
       width: 100%;
+      min-height: 64px;
+      padding: 13px 22px;
+      box-shadow: 0 10px 26px rgba(229, 25, 35, 0.34);
+    }
+
+    .hero-cta-stack .btn-primary-main {
+      font-size: 1.08rem;
     }
 
     .hero-secondary-split {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .hero-secondary-split .apkpure-btn,
     .hero-secondary-split .downloader-pill {
       width: 100%;
       min-width: 0;
-      min-height: 58px;
-      padding: 8px 10px;
+      min-height: 48px;
+      padding: 6px 9px;
       justify-content: center;
+      opacity: 0.94;
     }
 
     .hero-secondary-split .apkpure-btn {
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       text-align: center;
     }
 
     .hero-secondary-split .apkpure-logo-badge {
-      height: 24px;
-      padding: 3px 7px;
+      height: 22px;
+      padding: 2px 6px;
     }
 
     .hero-secondary-split .apkpure-logo-badge img {
-      height: 15px;
+      height: 14px;
     }
 
     .hero-secondary-split .apkpure-btn-text {
@@ -491,12 +494,12 @@
     }
 
     .hero-secondary-split .downloader-pill {
-      gap: 8px;
+      gap: 7px;
     }
 
     .hero-secondary-split .downloader-pill-logo {
-      width: 44px;
-      height: 25px;
+      width: 38px;
+      height: 22px;
     }
 
     .hero-secondary-split .downloader-pill-top {
@@ -504,17 +507,17 @@
     }
 
     .hero-secondary-split .downloader-pill-top strong {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
     }
 
     .hero-secondary-split .downloader-ver-tag {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       padding: 1px 5px;
     }
 
     .hero-secondary-split .downloader-pill-text small,
     .hero-secondary-split .apkpure-btn-text small {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       line-height: 1.2;
     }
 
@@ -824,21 +827,139 @@
       margin-bottom: 0;
     }
 
-    @media (min-width: 641px) {
-      .hero-cta-row--tv {
-        flex-wrap: nowrap;
-      }
+    .tv-primary-box {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14) 0%, rgba(249, 115, 22, 0.04) 65%), var(--surface);
+      border: 1.5px solid rgba(249, 115, 22, 0.55);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.16);
+    }
 
-      .hero-cta-row--tv .btn-primary {
-        padding: 10px 15px;
-        flex-shrink: 0;
-      }
+    html.light-mode .tv-primary-box {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.09) 0%, #fff7ed 75%);
+      border-color: rgba(234, 88, 12, 0.45);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.1);
+    }
 
-      .hero-cta-row--tv .downloader-pill {
-        flex: 1 1 auto;
-        min-width: 0;
-        padding: 9px 13px;
-      }
+    .tv-primary-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tv-primary-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tv-primary-box .downloader-code-val {
+      font-size: 2.15rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    .btn-copy-code--primary {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border-color: #f97316;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 0.96rem;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.34);
+    }
+
+    .btn-copy-code--primary:hover {
+      background: #c2410c;
+      border-color: #fdba74;
+      color: #ffffff;
+    }
+
+    html.light-mode .btn-copy-code--primary {
+      background: #ea580c;
+      border-color: #c2410c;
+      color: #ffffff;
+    }
+
+    html.light-mode .btn-copy-code--primary:hover {
+      background: #c2410c;
+      border-color: #9a3412;
+      color: #ffffff;
+    }
+
+    .tv-secondary-apks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tv-secondary-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tv-secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tv-secondary-link {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      min-height: 50px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .tv-secondary-link:hover {
+      background: var(--card-elevated);
+      border-color: var(--text-secondary);
+    }
+
+    .tv-secondary-link-top {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .tv-secondary-ver {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .tv-secondary-link small {
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     /* Unified Mobile / TV Download Hub in Hero */
@@ -1045,11 +1166,6 @@
       gap: 8px;
     }
 
-    .facts-downloads {
-      font-weight: 600;
-      color: var(--text);
-    }
-
     .facts-verify {
       margin-top: 12px;
       padding-top: 12px;
@@ -1163,6 +1279,50 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
+    }
+
+    .hero-social {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+
+    .hero-social-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hero-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+    }
+
+    .hero-social-link:hover {
+      background: var(--card-elevated);
+      border-color: var(--text-secondary);
+      color: var(--text);
+      transform: translateY(-1px);
     }
 
     .qr-card {
@@ -2192,175 +2352,6 @@
       max-width: 640px;
     }
 
-    .announcement-overlay {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 95;
-      width: min(920px, calc(100% - 24px));
-      max-height: calc(100vh - 88px);
-      overflow-y: auto;
-      pointer-events: auto;
-      transition: opacity 0.24s ease, transform 0.24s ease;
-    }
-
-    .announcement-overlay.is-dismissing {
-      opacity: 0;
-      transform: translate(-50%, -14px);
-      pointer-events: none;
-    }
-
-    .announcement-overlay[hidden],
-    html.ann-dismissed .announcement-overlay {
-      display: none !important;
-    }
-
-    .announcement-card {
-      position: relative;
-      padding: 16px 20px;
-      padding-inline-end: 58px;
-      border-color: var(--border-strong);
-      border-inline-start: 4px solid var(--accent);
-      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 58%), var(--card);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.56);
-    }
-
-    html.light-mode .announcement-card {
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-    }
-
-    .announcement-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 4px;
-    }
-
-    .announcement-card p {
-      color: var(--text-secondary);
-      font-size: 0.89rem;
-      line-height: 1.5;
-      max-width: 660px;
-    }
-
-    .announcement-close {
-      position: absolute;
-      top: 10px;
-      inset-inline-end: 10px;
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      min-height: 38px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1.35rem;
-      line-height: 1;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
-    }
-
-    .announcement-close:hover {
-      background: var(--card-elevated);
-      border-color: var(--text-secondary);
-      transform: scale(1.05);
-    }
-
-    .announcement-close:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    html.light-mode .announcement-close {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.22);
-      color: #111318;
-    }
-
-    html.light-mode .announcement-close:hover {
-      background: #f1f5f9;
-      border-color: rgba(15, 23, 42, 0.4);
-    }
-
-    .announcement-copy {
-      min-width: 0;
-      flex: 1 1 420px;
-    }
-
-    .announcement-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 11px;
-      margin-bottom: 6px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(229, 25, 35, 0.32);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    html.light-mode .announcement-badge {
-      border-color: rgba(217, 22, 32, 0.28);
-      color: #991b1b;
-    }
-
-    .announcement-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .announcement-path {
-      display: inline-block;
-      margin: 2px 0;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.86em;
-      font-weight: 600;
-    }
-
-    .fb-follow-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-sm);
-      background: #1877f2;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.28);
-      transition: background-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
-    }
-
-    .fb-follow-btn:hover {
-      background: #166fe5;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(24, 119, 242, 0.38);
-    }
-
-    .fb-follow-btn:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
     .portfolio-pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -2625,6 +2616,8 @@
       .hero-cta-row,
       .hero-watch-row,
       .hero-utilities,
+      .hero-social,
+      .hero-social-links,
       .facts-footer,
       .facts-verify,
       .device-switch-bar {
@@ -2770,6 +2763,22 @@
         font-size: 0.69rem;
       }
 
+      .tv-primary-box {
+        padding: 14px 12px;
+      }
+
+      .tv-primary-box .downloader-code-val {
+        font-size: 1.75rem;
+      }
+
+      .btn-copy-code--primary {
+        width: 100%;
+      }
+
+      .tv-secondary-grid {
+        grid-template-columns: 1fr;
+      }
+
       .hero-watch-row {
         justify-content: center;
       }
@@ -2888,38 +2897,7 @@
         padding: 20px 16px;
       }
 
-      .announcement-overlay {
-        top: 68px;
-        width: calc(100% - 16px);
-        max-height: calc(100vh - 80px);
-      }
-
-      .announcement-card {
-        padding: 14px;
-        padding-inline-end: 50px;
-        gap: 10px;
-      }
-
-      .announcement-card h3 {
-        font-size: 0.98rem;
-      }
-
-      .announcement-card p {
-        font-size: 0.84rem;
-      }
-
-      .announcement-close {
-        top: 8px;
-        inset-inline-end: 8px;
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        min-height: 34px;
-        font-size: 1.2rem;
-      }
-
       .info-banner .btn-secondary,
-      .info-banner .fb-follow-btn,
       .channels-grid {
         width: 100%;
       }
@@ -3024,25 +3002,6 @@
     </div>
   </header>
 
-  <!-- Floating Dismissible Top Announcements Banner -->
-  <aside id="announcements" class="announcement-overlay" role="region" aria-labelledby="announcement-heading">
-    <div class="info-banner announcement-card">
-      <button type="button" id="announcement-close" class="announcement-close" aria-label="Dismiss announcement">&times;</button>
-      <div class="announcement-copy">
-        <span class="announcement-badge">
-          <span class="announcement-badge-dot" aria-hidden="true"></span>
-          <span data-i18n="ann_badge">Announcements &amp; Quick Tip</span>
-        </span>
-        <h3 id="announcement-heading" data-i18n="ann_title">Quick Downloader Refresh &amp; Official Updates</h3>
-        <p data-i18n="ann_desc">Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.</p>
-      </div>
-      <a href="https://www.facebook.com/ezapps.eztube" target="_blank" rel="noopener noreferrer" class="fb-follow-btn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-        <span data-i18n="ann_fb_btn">Follow on Facebook</span>
-      </a>
-    </div>
-  </aside>
-
   <main id="main-content">
     <!-- 1. Hero -->
     <section class="hero">
@@ -3054,8 +3013,8 @@
               <span id="version-badge-text">Android App • <bdi dir="ltr">v1.0.10</bdi></span>
             </div>
 
-            <h1 data-i18n="hero_title">Watch Ad-Free &amp; Save Videos in Ultra HD</h1>
-            <p class="hero-lead" data-i18n="hero_desc">Enjoy ad-free playback with automatic SponsorBlock segment skipping, background audio with screen off, a floating Picture-in-Picture player, and direct 4K video &amp; MP3 downloads on Android.</p>
+            <h1 data-i18n="hero_title">Watch &amp; Download Ad-Free in 4K &amp; MP3</h1>
+            <p class="hero-lead" data-i18n="hero_desc">EZTube downloads video and audio from YouTube, TikTok, Facebook, Instagram, LinkedIn, X, and any website with video — ad-free, up to 4K and MP3, for Mobile and Android TV.</p>
 
             <!-- Unified Mobile & TV Download Hub -->
             <div class="hero-dl-hub" id="download-hub">
@@ -3082,7 +3041,7 @@
                   <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk">
                     <span class="btn-primary-main">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                      <span id="hero-dl-label">Direct Download</span>
+                      <span id="hero-dl-label">Direct Download APK</span>
                       <bdi dir="ltr" id="hero-dl-ver">v1.0.10</bdi>
                     </span>
                     <span class="btn-primary-sub" id="hero-dl-sub">Official APK • <bdi dir="ltr">EZTube.apk</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
@@ -3094,7 +3053,7 @@
                         <img src="assets/optimized/apkpure-logo.webp" width="81" height="18" alt="APKPure" />
                       </span>
                       <span class="apkpure-btn-text">
-                        <small data-i18n="apkpure_short_note">Currently <bdi dir="ltr">v1.0.8</bdi></small>
+                        <small data-i18n="apkpure_short_note">Currently <bdi dir="ltr">v1.0.10</bdi></small>
                       </span>
                     </a>
 
@@ -3142,7 +3101,6 @@
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                       <span data-i18n="official_source_note">Direct download from the official website • Free</span>
                     </span>
-                    <span class="facts-downloads" id="dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
                   <div class="facts-verify">
                     <a id="vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/file/508f5afb698f71355cd6c7506892aa020538f957fdbec2ca9eacfe607de23791" target="_blank" rel="noopener noreferrer">
@@ -3166,43 +3124,18 @@
                     </div>
                   </div>
 
-                  <div class="hero-cta-row hero-cta-row--tv">
-                    <a id="tv-direct-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV.apk">
-                      <span class="btn-primary-main">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span id="tv-direct-dl-label">Direct Download</span>
-                        <bdi dir="ltr" id="tv-direct-dl-ver">V1.0.2</bdi>
+                  <div class="tv-primary-box">
+                    <div class="tv-primary-box-head">
+                      <span class="downloader-code-label" data-i18n="dev_tv_code_lbl">Downloader Code</span>
+                      <span class="tv-primary-badges">
+                        <span class="downloader-ver-tag"><bdi dir="ltr" id="tv-downloader-ver">V1.0.2</bdi></span>
+                        <span class="downloader-edition-tag" data-i18n="tv_edition_badge">(EZTube TV)</span>
                       </span>
-                      <span class="btn-primary-sub" id="tv-dl-sub"><bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi> (<bdi dir="ltr">32-bit</bdi>)</span>
-                    </a>
-
-                    <button type="button" id="tv-downloader-btn" class="downloader-pill" data-copy-text="8064189" data-copy-default-key="mob_dlr_hint" aria-label="TV Downloader code 8064189">
-                      <img src="assets/optimized/downloader-logo.webp" class="downloader-pill-logo" width="56" height="32" alt="Downloader" />
-                      <span class="downloader-pill-text">
-                        <span class="downloader-pill-top">
-                          <strong dir="ltr">Downloader: 8064189</strong>
-                          <span class="downloader-ver-tag"><bdi dir="ltr" id="tv-downloader-ver">V1.0.2</bdi></span>
-                          <span class="downloader-edition-tag" data-i18n="tv_edition_badge">(EZTube TV)</span>
-                        </span>
-                        <small class="copy-btn-text" data-i18n="mob_dlr_hint">Open Downloader app and enter the code</small>
-                      </span>
-                    </button>
-                  </div>
-
-                  <div class="hero-tv-direct-row">
-                    <span data-i18n="tv_arm64_hint">Using a newer 64-bit TV device?</span>
-                    <a id="tv-arm64-dl" class="hero-tv-direct-link" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV-v1.0.2-arm64-v8a.apk">
-                      <span data-i18n="tv_arm64_btn">64-bit APK (arm64-v8a)</span>
-                      <span aria-hidden="true">&#8599;</span>
-                    </a>
-                  </div>
-
-                  <div class="device-action-box">
-                    <span class="downloader-code-label" data-i18n="dev_tv_code_lbl">Downloader Code</span>
+                    </div>
                     <div class="downloader-code-row">
                       <bdi dir="ltr" class="downloader-code-val" id="tv-downloader-code">8064189</bdi>
-                      <button type="button" id="copy-tv-code" class="btn-copy-code" data-copy-text="8064189" data-copy-default-key="dev_copy_code">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <button type="button" id="copy-tv-code" class="btn-copy-code btn-copy-code--primary" data-copy-text="8064189" data-copy-default-key="dev_copy_code">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         <span class="copy-btn-text" data-i18n="dev_copy_code">Copy Code</span>
                       </button>
                     </div>
@@ -3233,6 +3166,25 @@
                       <span data-i18n="dev_tv_s3">EZTube will download and prompt to install automatically.</span>
                     </li>
                   </ol>
+
+                  <div class="tv-secondary-apks">
+                    <span class="tv-secondary-label" data-i18n="tv_usb_hint">Installing via TV browser or USB?</span>
+                    <div class="tv-secondary-grid">
+                      <a id="tv-direct-dl" class="tv-secondary-link" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV.apk">
+                        <span class="tv-secondary-link-top">
+                          <span id="tv-direct-dl-label">Direct Download</span>
+                          <span class="tv-secondary-ver"><bdi dir="ltr" id="tv-direct-dl-ver">V1.0.2</bdi></span>
+                        </span>
+                        <small id="tv-dl-sub"><bdi dir="ltr">EZTube TV</bdi> • <bdi dir="ltr">EZTube-TV.apk</bdi> (<bdi dir="ltr">32-bit</bdi>)</small>
+                      </a>
+                      <a id="tv-arm64-dl" class="tv-secondary-link" href="https://github.com/ezappsofficial-bit/eztube-tv-releases/releases/download/v1.0.2/EZTube-TV-v1.0.2-arm64-v8a.apk">
+                        <span class="tv-secondary-link-top">
+                          <span data-i18n="tv_arm64_btn">64-bit APK (arm64-v8a)</span>
+                        </span>
+                        <small><bdi dir="ltr">EZTube-TV-v1.0.2-arm64-v8a.apk</bdi></small>
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="release-facts" id="tv-release-facts" aria-label="EZTube TV release details">
@@ -3259,7 +3211,6 @@
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                       <span data-i18n="tv_official_source_note">Official EZTube TV APK • Free</span>
                     </span>
-                    <span class="facts-downloads" id="tv-dl-counter">Total Downloads: <bdi dir="ltr">...</bdi></span>
                   </div>
                   <div class="facts-verify">
                     <a id="tv-vt-badge" class="vt-badge" href="https://www.virustotal.com/gui/url/8c2a69fe62ae2b4661c20a5d1f863c79a93ecdb296c047f6af6a60d072f3b10f?nocache=1" target="_blank" rel="noopener noreferrer">
@@ -3285,6 +3236,32 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                 <span id="share-btn-label" data-i18n="share_btn">Share App</span>
               </button>
+            </div>
+
+            <div class="hero-social" aria-label="Official EZTube social channels">
+              <span class="hero-social-label" data-i18n="hero_follow">Follow EZTube:</span>
+              <div class="hero-social-links">
+                <a href="https://www.youtube.com/@eztube_app" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+                  <svg class="yt-icon-red" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                  <span>YouTube</span>
+                </a>
+                <a href="https://www.tiktok.com/@eztubeapp" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  <span>TikTok</span>
+                </a>
+                <a href="https://www.facebook.com/ezapps.eztube" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#3b82f6" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/ezapps.official/" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span>Instagram</span>
+                </a>
+                <a href="https://x.com/EZTube_app" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  <span>X</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -3863,8 +3840,6 @@
 
       const STORAGE_LANG_KEY = 'eztube_saved_lang';
       const STORAGE_THEME_KEY = 'ez_ui_theme';
-      const ANNOUNCEMENT_VERSION = '2026-12-06-engine-refresh-v1';
-      const STORAGE_ANN_DISMISSED_KEY = 'eztube_ann_dismissed';
       const RELEASE_ARCH = 'arm64-v8a';
       const FALLBACK_VERSION = 'v1.0.10';
       const FALLBACK_SIZE_MB = '78.2';
@@ -3872,8 +3847,6 @@
       const MOBILE_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk';
       const FALLBACK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk';
       const RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases';
-      const LEDGER_URL = 'downloads-ledger.json';
-      const DOWNLOAD_BASELINE = 135;
       const TV_FALLBACK_VERSION = 'V1.0.2';
       const TV_BUILD_NUMBER = '1001';
       const TV_FALLBACK_SIZE_MB = '67.19';
@@ -3895,9 +3868,9 @@
           nav_dl: 'تحميل',
           theme_toggle_label: 'تبديل الوضع الداكن والفاتح',
           badge_prefix: 'تطبيق أندرويد',
-          hero_title: 'شاهد بدون إعلانات وحمّل بجودة تصل إلى 4K',
-          hero_desc: 'مشاهدة متواصلة بدون إعلانات مع تخطي تلقائي لفقرات الرعاية (SponsorBlock)، تشغيل الصوت في الخلفية والشاشة مغلقة، نافذة عائمة أثناء استخدام تطبيقاتك، وتحميل مباشر للفيديو 4K والصوت MP3.',
-          hero_dl: 'تحميل التطبيق APK',
+          hero_title: 'حمّل وشاهد بدون إعلانات بجودة <bdi dir="ltr">4K</bdi> و<bdi dir="ltr">MP3</bdi>',
+          hero_desc: 'يحفظ تطبيق <bdi dir="ltr">EZTube</bdi> الفيديو والصوت من <bdi dir="ltr">YouTube</bdi> و<bdi dir="ltr">TikTok</bdi> و<bdi dir="ltr">Facebook</bdi> و<bdi dir="ltr">Instagram</bdi> و<bdi dir="ltr">LinkedIn</bdi> و<bdi dir="ltr">X</bdi> وأي موقع يحتوي على فيديو — بدون إعلانات، حتى <bdi dir="ltr">4K</bdi> و<bdi dir="ltr">MP3</bdi>، للموبايل و<bdi dir="ltr">Android TV</bdi>.',
+          hero_dl: 'تحميل مباشر APK',
           hero_dl_sub_prefix: 'ملف APK رسمي',
           hero_watch: 'شاهد الشرح',
           fact_android_lbl: 'المتطلبات',
@@ -3908,11 +3881,11 @@
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> كشف',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> كشف',
           vt_verify_note: 'يمكنك فتح رابط التقرير للتأكد بنفسك من أن ملف APK سليم وخالٍ من الفيروسات.',
-          dl_label: 'إجمالي التحميلات:',
           qr_t: 'امسح الكود للتحميل',
           qr_d: 'افتح الصفحة مباشرة على هاتفك الأندرويد',
           share_btn: 'مشاركة التطبيق',
           share_copied: 'تم نسخ الرابط',
+          hero_follow: 'تابع EZTube:',
           tap_enlarge: 'اضغط لتكبير الصورة',
           tv_preview_alt: 'الشاشة الرئيسية لتطبيق EZTube على التلفزيون',
           overview_eyebrow: 'فيديو تعريفي',
@@ -4004,11 +3977,6 @@
           log2: 'تحسين منظومة التحميل في مسار موحّد مع فتح قائمة التنزيلات مباشرة عند الضغط.',
           log3: 'دعم اختصارات المشغّل السريعة (Launcher Shortcuts) من الشاشة الرئيسية.',
           log4: 'تعزيزات أمنية وتحسينات عامة في الاستقرار والأداء.',
-          ann_badge: 'إشعارات وتنبيه سريع',
-          ann_title: 'تحديث سريع لمحرك التحميل وأحدث الإعلانات',
-          ann_desc: 'إذا واجهت خطأً في التحميل، حدّث محرك التنزيل خلال ثوانٍ من <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — هذا الإجراء سريع جدًا ولا يستغرق سوى بضع ثوانٍ، وليس تحديثًا كبيرًا للتطبيق كاملًا. تابع صفحتنا الرسمية على فيسبوك لتصلك التنبيهات السريعة وتحديثات الإصدارات.',
-          ann_fb_btn: 'تابعنا على فيسبوك',
-          ann_close_aria: 'إغلاق الإشعار',
           apps_title: 'المزيد من تطبيقات EZApps',
           apps_desc: 'اكتشف مجموعتنا المتنامية من تطبيقات الأندرويد الذكية، بما في ذلك تطبيق <strong>MotorCare</strong> لإدارة وصيانة السيارات وتطبيقاتنا القادمة.',
           apps_badge: 'مجموعة تطبيقات EZApps',
@@ -4054,8 +4022,8 @@
           tv_edition_badge: '(نسخة <bdi dir="ltr">EZTube TV</bdi>)',
           tv_official_source_note: 'نسخة التلفزيون الرسمية • مجاني بالكامل',
           apkpure_title: 'متوفر على APKPure',
-          apkpure_ver_note: 'إصدار <bdi dir="ltr">v1.0.8</bdi> حاليًا',
-          apkpure_short_note: 'حاليًا <bdi dir="ltr">v1.0.8</bdi>',
+          apkpure_ver_note: 'إصدار <bdi dir="ltr">v1.0.10</bdi> حاليًا',
+          apkpure_short_note: 'حاليًا <bdi dir="ltr">v1.0.10</bdi>',
           tv_usb_hint: 'تثبّت عبر متصفح التلفزيون أو فلاشة USB؟',
           tv_direct_dl: 'تحميل التطبيق APK',
           tv_arm64_hint: 'هل تستخدم جهاز تلفزيون أحدث <bdi dir="ltr">(64-bit)</bdi>؟',
@@ -4075,9 +4043,9 @@
           nav_dl: 'Download',
           theme_toggle_label: 'Toggle dark and light theme',
           badge_prefix: 'Android App',
-          hero_title: 'Watch Ad-Free &amp; Save Videos in Ultra HD',
-          hero_desc: 'Enjoy ad-free playback with automatic SponsorBlock segment skipping, background audio with your screen off, a floating Picture-in-Picture player, and direct 4K video &amp; MP3 downloads on Android.',
-          hero_dl: 'Download APK',
+          hero_title: 'Watch &amp; Download Ad-Free in 4K &amp; MP3',
+          hero_desc: 'EZTube downloads video and audio from YouTube, TikTok, Facebook, Instagram, LinkedIn, X, and any website with video — ad-free, up to 4K and MP3, for Mobile and Android TV.',
+          hero_dl: 'Direct Download APK',
           hero_dl_sub_prefix: 'Official APK',
           hero_watch: 'Watch Walkthrough',
           fact_android_lbl: 'Requirements',
@@ -4088,11 +4056,11 @@
           vt_badge_label: 'VirusTotal: 0/52 detections',
           tv_vt_badge_label: 'VirusTotal: 0/93 detections',
           vt_verify_note: 'Open the report link to verify for yourself that the APK file is clean and free of viruses.',
-          dl_label: 'Total Downloads:',
           qr_t: 'Scan to Download',
           qr_d: 'Open directly on your Android phone',
           share_btn: 'Share App',
           share_copied: 'Link copied',
+          hero_follow: 'Follow EZTube:',
           tap_enlarge: 'Tap to enlarge',
           tv_preview_alt: 'EZTube Home Screen on TV',
           overview_eyebrow: 'Video Overview',
@@ -4184,11 +4152,6 @@
           log2: 'Unified single-pipeline downloads with tap-to-open download queue.',
           log3: 'Quick launcher shortcuts directly from your home screen icon.',
           log4: 'Security hardening and overall stability improvements.',
-          ann_badge: 'Announcements &amp; Quick Tip',
-          ann_title: 'Quick Downloader Refresh &amp; Official Updates',
-          ann_desc: 'Notice a download error? Refresh the built-in downloader engine in seconds via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — this quick update takes only a few seconds and is not a large full-app update. Follow our official Facebook page for quick notices and release updates.',
-          ann_fb_btn: 'Follow on Facebook',
-          ann_close_aria: 'Dismiss announcement',
           apps_title: 'More by EZApps',
           apps_desc: 'Discover our growing ecosystem of smart Android utilities, including <strong>MotorCare</strong> vehicle maintenance manager and upcoming apps.',
           apps_badge: 'EZApps Official Portfolio',
@@ -4234,8 +4197,8 @@
           tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
           tv_official_source_note: 'Official EZTube TV APK • Free',
           apkpure_title: 'Available on APKPure',
-          apkpure_ver_note: 'Currently <bdi dir="ltr">v1.0.8</bdi>',
-          apkpure_short_note: 'Currently <bdi dir="ltr">v1.0.8</bdi>',
+          apkpure_ver_note: 'Currently <bdi dir="ltr">v1.0.10</bdi>',
+          apkpure_short_note: 'Currently <bdi dir="ltr">v1.0.10</bdi>',
           tv_usb_hint: 'Installing via TV browser or USB?',
           tv_direct_dl: 'Direct Download',
           tv_arm64_hint: 'Using a newer 64-bit TV device?',
@@ -4255,9 +4218,9 @@
           nav_dl: 'Télécharger',
           theme_toggle_label: 'Basculer entre thème sombre et clair',
           badge_prefix: 'Application Android',
-          hero_title: 'Regardez sans pub et téléchargez en Ultra HD',
-          hero_desc: 'Lecture vidéo sans publicité avec saut automatique SponsorBlock, écoute en arrière-plan écran éteint, fenêtre flottante et téléchargements directs 4K et MP3 sur Android.',
-          hero_dl: 'Télécharger APK',
+          hero_title: 'Regardez et téléchargez sans pub en 4K &amp; MP3',
+          hero_desc: 'EZTube télécharge vidéos et audio depuis YouTube, TikTok, Facebook, Instagram, LinkedIn, X et tout site contenant une vidéo — sans publicité, jusqu’en 4K et MP3, pour mobile et Android TV.',
+          hero_dl: 'Téléchargement direct APK',
           hero_dl_sub_prefix: 'APK officiel',
           hero_watch: 'Voir la démo',
           fact_android_lbl: 'Requis',
@@ -4268,11 +4231,11 @@
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> détections',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> détections',
           vt_verify_note: 'Ouvrez le lien du rapport pour vérifier par vous-même que le fichier APK est sain et sans virus.',
-          dl_label: 'Téléchargements totaux :',
           qr_t: 'Scanner pour télécharger',
           qr_d: 'Ouvrir directement sur votre téléphone Android',
           share_btn: 'Partager',
           share_copied: 'Lien copié',
+          hero_follow: 'Suivez EZTube :',
           tap_enlarge: 'Toucher pour agrandir',
           tv_preview_alt: 'Écran d’accueil d’EZTube sur TV',
           overview_eyebrow: 'Présentation vidéo',
@@ -4364,11 +4327,6 @@
           log2: 'Téléchargements unifiés en pipeline unique avec ouverture directe de la file d’attente au toucher.',
           log3: 'Raccourcis rapides du lanceur accessibles depuis l’icône d’accueil.',
           log4: 'Renforcement de la sécurité et améliorations générales de la stabilité.',
-          ann_badge: 'Annonces et astuce rapide',
-          ann_title: 'Actualisation rapide du moteur de téléchargement',
-          ann_desc: 'Un échec de téléchargement ? Mettez à jour le moteur intégré via <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — cela ne prend que quelques secondes et ne constitue pas une mise à jour complète et lourde de l’application. Suivez notre page Facebook officielle pour nos avis rapides.',
-          ann_fb_btn: 'Suivre sur Facebook',
-          ann_close_aria: 'Fermer l’annonce',
           apps_title: 'Plus par EZApps',
           apps_desc: 'Découvrez nos applications Android intelligentes, dont <strong>MotorCare</strong> pour l’entretien automobile et nos prochains outils.',
           apps_badge: 'Catalogue officiel EZApps',
@@ -4414,8 +4372,8 @@
           tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
           tv_official_source_note: 'APK officiel EZTube TV • Gratuit',
           apkpure_title: 'Disponible sur APKPure',
-          apkpure_ver_note: 'Version <bdi dir="ltr">v1.0.8</bdi> actuelle',
-          apkpure_short_note: 'Actuel <bdi dir="ltr">v1.0.8</bdi>',
+          apkpure_ver_note: 'Version <bdi dir="ltr">v1.0.10</bdi> actuelle',
+          apkpure_short_note: 'Actuel <bdi dir="ltr">v1.0.10</bdi>',
           tv_usb_hint: 'Installation via navigateur TV ou USB ?',
           tv_direct_dl: 'Télécharger APK',
           tv_arm64_hint: 'Appareil TV 64 bits plus récent ?',
@@ -4435,9 +4393,9 @@
           nav_dl: 'Download',
           theme_toggle_label: 'Dunkles und helles Design umschalten',
           badge_prefix: 'Android-App',
-          hero_title: 'Werbefrei schauen &amp; Videos in Ultra HD speichern',
-          hero_desc: 'Werbefreie Wiedergabe mit automatischem SponsorBlock-Überspringen, Hintergrund-Audio bei ausgeschaltetem Display, schwebendem Mini-Player sowie direkten 4K- &amp; MP3-Downloads für Android.',
-          hero_dl: 'APK herunterladen',
+          hero_title: 'Werbefrei schauen &amp; in 4K &amp; MP3 herunterladen',
+          hero_desc: 'EZTube lädt Videos und Audio von YouTube, TikTok, Facebook, Instagram, LinkedIn, X und jeder Website mit Video herunter – werbefrei, bis zu 4K und MP3, für Smartphone und Android TV.',
+          hero_dl: 'Direkter APK-Download',
           hero_dl_sub_prefix: 'Offizielle APK',
           hero_watch: 'Einblick ansehen',
           fact_android_lbl: 'System',
@@ -4448,11 +4406,11 @@
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> Erkennungen',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> Erkennungen',
           vt_verify_note: 'Öffnen Sie den Berichtslink, um selbst zu prüfen, ob die APK-Datei sauber und virenfrei ist.',
-          dl_label: 'Downloads gesamt:',
           qr_t: 'Scannen zum Download',
           qr_d: 'Direkt auf Ihrem Android-Gerät öffnen',
           share_btn: 'App teilen',
           share_copied: 'Link kopiert',
+          hero_follow: 'Folge EZTube:',
           tap_enlarge: 'Zum Vergrößern tippen',
           tv_preview_alt: 'EZTube-Startbildschirm auf dem Fernseher',
           overview_eyebrow: 'Video-Übersicht',
@@ -4544,11 +4502,6 @@
           log2: 'Einheitliche Download-Pipeline mit direktem Öffnen der Warteschlange per Tipp.',
           log3: 'Schnelle Launcher-Verknüpfungen direkt über das App-Symbol.',
           log4: 'Sicherheits-Hardening sowie allgemeine Stabilitäts- und Leistungsverbesserungen.',
-          ann_badge: 'Hinweise &amp; Kurztipp',
-          ann_title: 'Download-Engine schnell aktualisieren &amp; Neuigkeiten',
-          ann_desc: 'Tritt ein Download-Fehler auf? Aktualisieren Sie die integrierte Engine über <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> – das dauert nur wenige Sekunden und ist kein großes App-Komplettupdate. Folgen Sie unserer offiziellen Facebook-Seite für schnelle Hinweise.',
-          ann_fb_btn: 'Auf Facebook folgen',
-          ann_close_aria: 'Hinweis schließen',
           apps_title: 'Mehr von EZApps',
           apps_desc: 'Entdecken Sie unsere smarten Android-Apps, darunter <strong>MotorCare</strong> für Fahrzeugwartung und kommende Tools.',
           apps_badge: 'EZApps Portfolio',
@@ -4594,8 +4547,8 @@
           tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
           tv_official_source_note: 'Offizielle EZTube TV APK • Kostenlos',
           apkpure_title: 'Auf APKPure verfügbar',
-          apkpure_ver_note: 'Derzeit <bdi dir="ltr">v1.0.8</bdi>',
-          apkpure_short_note: 'Derzeit <bdi dir="ltr">v1.0.8</bdi>',
+          apkpure_ver_note: 'Derzeit <bdi dir="ltr">v1.0.10</bdi>',
+          apkpure_short_note: 'Derzeit <bdi dir="ltr">v1.0.10</bdi>',
           tv_usb_hint: 'Installation über TV-Browser oder USB?',
           tv_direct_dl: 'APK herunterladen',
           tv_arm64_hint: 'Neueres 64-Bit-TV-Gerät?',
@@ -4615,9 +4568,9 @@
           nav_dl: 'Descargar',
           theme_toggle_label: 'Cambiar tema oscuro y claro',
           badge_prefix: 'App Android',
-          hero_title: 'Mira sin anuncios y guarda videos en Ultra HD',
-          hero_desc: 'Reproducción sin anuncios con salto automático de SponsorBlock, audio en segundo plano con la pantalla apagada, ventana flotante y descargas directas en 4K y MP3 para Android.',
-          hero_dl: 'Descargar APK',
+          hero_title: 'Mira y descarga sin anuncios en 4K y MP3',
+          hero_desc: 'EZTube descarga video y audio desde YouTube, TikTok, Facebook, Instagram, LinkedIn, X y cualquier sitio web con video — sin anuncios, hasta 4K y MP3, para móvil y Android TV.',
+          hero_dl: 'Descarga directa APK',
           hero_dl_sub_prefix: 'APK oficial',
           hero_watch: 'Ver recorrido',
           fact_android_lbl: 'Requisitos',
@@ -4628,11 +4581,11 @@
           vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/52</bdi> detecciones',
           tv_vt_badge_label: '<bdi dir="ltr">VirusTotal: 0/93</bdi> detecciones',
           vt_verify_note: 'Abre el enlace del informe para comprobar por ti mismo que el archivo APK está limpio y libre de virus.',
-          dl_label: 'Descargas totales:',
           qr_t: 'Escanea para descargar',
           qr_d: 'Abre directamente en tu teléfono Android',
           share_btn: 'Compartir',
           share_copied: 'Enlace copiado',
+          hero_follow: 'Sigue a EZTube:',
           tap_enlarge: 'Toca para ampliar',
           tv_preview_alt: 'Pantalla de inicio de EZTube en TV',
           overview_eyebrow: 'Video de presentación',
@@ -4724,11 +4677,6 @@
           log2: 'Descargas unificadas en un solo flujo con acceso directo a la cola al tocar.',
           log3: 'Atajos rápidos del lanzador directamente desde el icono de inicio.',
           log4: 'Refuerzo de seguridad y mejoras generales de estabilidad y rendimiento.',
-          ann_badge: 'Avisos y consejo rápido',
-          ann_title: 'Actualización rápida del motor y avisos oficiales',
-          ann_desc: '¿Falló una descarga? Actualiza el motor integrado en <span class="announcement-path" dir="ltr">Settings -&gt; Downloads &amp; storage -&gt; Downloads -&gt; Update download system</span> — solo toma unos segundos y no es una actualización grande de toda la app. Sigue nuestra página oficial de Facebook para enterarte de avisos y novedades al instante.',
-          ann_fb_btn: 'Seguir en Facebook',
-          ann_close_aria: 'Cerrar aviso',
           apps_title: 'Más de EZApps',
           apps_desc: 'Descubre nuestras utilidades inteligentes para Android, incluido <strong>MotorCare</strong> para el mantenimiento de vehículos y próximas apps.',
           apps_badge: 'Portafolio oficial EZApps',
@@ -4774,8 +4722,8 @@
           tv_edition_badge: '(<bdi dir="ltr">EZTube TV</bdi>)',
           tv_official_source_note: 'APK oficial de EZTube TV • Gratis',
           apkpure_title: 'Disponible en APKPure',
-          apkpure_ver_note: 'Versión <bdi dir="ltr">v1.0.8</bdi> actual',
-          apkpure_short_note: 'Actual <bdi dir="ltr">v1.0.8</bdi>',
+          apkpure_ver_note: 'Versión <bdi dir="ltr">v1.0.10</bdi> actual',
+          apkpure_short_note: 'Actual <bdi dir="ltr">v1.0.10</bdi>',
           tv_usb_hint: '¿Instalas desde navegador TV o USB?',
           tv_direct_dl: 'Descargar APK',
           tv_arm64_hint: '¿Usas un TV de 64 bits más reciente?',
@@ -4789,12 +4737,10 @@
         apkUrl: FALLBACK_URL,
         apkSizeMb: FALLBACK_SIZE_MB,
         publishedDate: FALLBACK_DATE,
-        totalDownloads: null,
         tvLatestTag: TV_FALLBACK_VERSION,
         tvApkUrl: TV_APK_URL,
         tvApkSizeMb: TV_FALLBACK_SIZE_MB,
-        tvPublishedDate: TV_FALLBACK_DATE,
-        tvTotalDownloads: null
+        tvPublishedDate: TV_FALLBACK_DATE
       };
 
       function formatUpperVersion(tag) {
@@ -4883,28 +4829,12 @@
         if (factSize) factSize.textContent = state.apkSizeMb ? `${state.apkSizeMb} MB` : '—';
         if (factDate) factDate.textContent = formatEnglishDate(state.publishedDate);
 
-        const dlCounter = document.getElementById('dl-counter');
-        if (dlCounter) {
-          const countStr = state.totalDownloads !== null
-            ? state.totalDownloads.toLocaleString('en-US')
-            : '...';
-          dlCounter.innerHTML = `${t.dl_label} <bdi dir="ltr">${countStr}</bdi>`;
-        }
-
         const tvFactVer = document.getElementById('tv-fact-version');
         const tvFactSize = document.getElementById('tv-fact-size');
         const tvFactDate = document.getElementById('tv-fact-date');
         if (tvFactVer) tvFactVer.textContent = `${tvUpperVer} (Build ${TV_BUILD_NUMBER})`;
         if (tvFactSize) tvFactSize.textContent = state.tvApkSizeMb ? `${state.tvApkSizeMb} MB` : '—';
         if (tvFactDate) tvFactDate.textContent = formatEnglishDate(state.tvPublishedDate);
-
-        const tvDlCounter = document.getElementById('tv-dl-counter');
-        if (tvDlCounter) {
-          const tvCountStr = state.tvTotalDownloads !== null
-            ? state.tvTotalDownloads.toLocaleString('en-US')
-            : '...';
-          tvDlCounter.innerHTML = `${t.dl_label} <bdi dir="ltr">${tvCountStr}</bdi>`;
-        }
 
         const logHeading = document.getElementById('log-heading');
         if (logHeading) {
@@ -4947,9 +4877,6 @@
 
         const lbClose = document.getElementById('lightbox-close');
         if (lbClose) lbClose.setAttribute('aria-label', t.close_preview);
-
-        const annCloseBtn = document.getElementById('announcement-close');
-        if (annCloseBtn && t.ann_close_aria) annCloseBtn.setAttribute('aria-label', t.ann_close_aria);
 
         function syncFacadeLabel(btn, card) {
           btn.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -5079,39 +5006,11 @@
       }
 
       function fetchReleaseData() {
-        const ledgerPromise = fetch(LEDGER_URL)
+        fetch(RELEASES_API)
           .then((res) => (res.ok ? res.json() : null))
-          .catch(() => null);
-
-        const releasesPromise = fetch(RELEASES_API)
-          .then((res) => (res.ok ? res.json() : null))
-          .catch(() => null);
-
-        Promise.all([ledgerPromise, releasesPromise]).then(([ledger, releases]) => {
-          const perAssetCounts = new Map();
-          let baseline = DOWNLOAD_BASELINE;
-
-          if (ledger && typeof ledger === 'object') {
-            if (typeof ledger.historicalBaseline === 'number' && !Number.isNaN(ledger.historicalBaseline)) {
-              baseline = ledger.historicalBaseline;
-            }
-            const ledgerAssets = ledger.assets || {};
-            Object.keys(ledgerAssets).forEach((assetKey) => {
-              const entry = ledgerAssets[assetKey];
-              const count = Number((entry && entry.count) || 0);
-              if (count > 0) perAssetCounts.set(String(assetKey), count);
-            });
-          }
-
-          if (Array.isArray(releases) && releases.length) {
-            releases.forEach((rel) => {
-              (rel.assets || []).forEach((asset) => {
-                const assetKey = asset && asset.id ? String(asset.id) : `${rel.tag_name || 'rel'}:${asset.name || 'asset'}`;
-                const liveCount = Number((asset && asset.download_count) || 0);
-                const prevCount = perAssetCounts.get(assetKey) || 0;
-                perAssetCounts.set(assetKey, Math.max(prevCount, liveCount));
-              });
-            });
+          .catch(() => null)
+          .then((releases) => {
+            if (!Array.isArray(releases) || !releases.length) return;
 
             const latest = releases.find((r) => !r.draft && (r.assets || []).some((a) => /\.apk$/i.test(a.name || ''))) || releases[0];
             if (latest) {
@@ -5122,18 +5021,9 @@
                 state.apkSizeMb = (apkAsset.size / (1024 * 1024)).toFixed(1);
               }
             }
-          }
 
-          if (ledger || (Array.isArray(releases) && releases.length)) {
-            let assetSum = 0;
-            perAssetCounts.forEach((val) => {
-              assetSum += val;
-            });
-            state.totalDownloads = baseline + assetSum;
-          }
-
-          updateDynamicReleaseUI();
-        });
+            updateDynamicReleaseUI();
+          });
       }
 
       function fetchTvReleaseData() {
@@ -5142,16 +5032,6 @@
           .catch(() => null)
           .then((tvReleases) => {
             if (!Array.isArray(tvReleases) || !tvReleases.length) return;
-
-            let tvApkSum = 0;
-            tvReleases.forEach((rel) => {
-              (rel.assets || []).forEach((asset) => {
-                if (/\.apk$/i.test((asset && asset.name) || '')) {
-                  tvApkSum += Number((asset && asset.download_count) || 0);
-                }
-              });
-            });
-            state.tvTotalDownloads = tvApkSum;
 
             const latestTv = tvReleases.find((r) => !r.draft && (r.assets || []).some((a) => /\.apk$/i.test(a.name || ''))) || tvReleases[0];
             if (latestTv) {
@@ -5207,49 +5087,6 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeLightbox();
         });
-
-        const annOverlay = document.getElementById('announcements');
-        const annClose = document.getElementById('announcement-close');
-        let annAlreadyDismissed = false;
-        try {
-          annAlreadyDismissed = sessionStorage.getItem(STORAGE_ANN_DISMISSED_KEY) === ANNOUNCEMENT_VERSION;
-        } catch (e) {}
-
-        function dismissAnnouncement(immediate) {
-          if (!annOverlay || annOverlay.hidden) return;
-          try {
-            sessionStorage.setItem(STORAGE_ANN_DISMISSED_KEY, ANNOUNCEMENT_VERSION);
-          } catch (e) {}
-          const finishHide = () => {
-            annOverlay.hidden = true;
-            annOverlay.classList.remove('is-dismissing');
-            document.documentElement.classList.add('ann-dismissed');
-          };
-          const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (immediate || reducedMotion) {
-            finishHide();
-            return;
-          }
-          annOverlay.classList.add('is-dismissing');
-          let finished = false;
-          const onTransitionEnd = () => {
-            if (finished) return;
-            finished = true;
-            annOverlay.removeEventListener('transitionend', onTransitionEnd);
-            finishHide();
-          };
-          annOverlay.addEventListener('transitionend', onTransitionEnd);
-          setTimeout(onTransitionEnd, 280);
-        }
-
-        if (annOverlay) {
-          if (annAlreadyDismissed) {
-            annOverlay.hidden = true;
-            document.documentElement.classList.add('ann-dismissed');
-          } else if (annClose) {
-            annClose.addEventListener('click', () => dismissAnnouncement(false));
-          }
-        }
 
         const shareBtn = document.getElementById('share-btn');
         if (shareBtn) {
@@ -5314,6 +5151,12 @@
             });
           });
         });
+
+        const tvCodeVal = document.getElementById('tv-downloader-code');
+        const copyTvCodeBtn = document.getElementById('copy-tv-code');
+        if (tvCodeVal && copyTvCodeBtn) {
+          tvCodeVal.addEventListener('click', () => copyTvCodeBtn.click());
+        }
 
         const deviceTabs = Array.from(document.querySelectorAll('[data-device-tab]'));
         const devicePanels = Array.from(document.querySelectorAll('[data-device-panel]'));

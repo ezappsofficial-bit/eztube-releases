@@ -18,12 +18,12 @@
       "name": "EZTube",
       "operatingSystem": "Android",
       "applicationCategory": "MultimediaApplication",
-      "softwareVersion": "1.0.10",
-      "fileSize": "78.2MB",
-      "dateModified": "2026-12-04",
+      "softwareVersion": "1.1.0",
+      "fileSize": "78.39MB",
+      "dateModified": "2026-12-18",
       "description": "Watch ad-free videos with automatic sponsor skipping, background audio playback, floating window mode, and 4K video or MP3 downloads with EZTube for Android.",
       "url": "https://eztube.ezappx.com/",
-      "downloadUrl": "https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk",
+      "downloadUrl": "https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube-v1.1.0.apk",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1120,6 +1120,116 @@
       border-radius: var(--radius-md);
       padding: 16px 18px;
       margin-bottom: 18px;
+    }
+
+    .prev-versions {
+      margin-top: -8px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .prev-versions summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .prev-versions summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .prev-versions summary:hover {
+      color: var(--text);
+      background: var(--card-elevated);
+    }
+
+    .prev-versions-chevron {
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .prev-versions[open] .prev-versions-chevron {
+      transform: rotate(180deg);
+    }
+
+    .prev-versions-body {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prev-version-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+
+    .prev-version-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text);
+    }
+
+    .prev-version-size {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .prev-version-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .prev-version-dl:hover {
+      background: var(--card-elevated);
+      border-color: var(--text-secondary);
+    }
+
+    .prev-versions-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .prev-versions-all:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .facts-grid {
@@ -2994,9 +3104,9 @@
           <option value="es">Español</option>
         </select>
 
-        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk" class="btn-header-dl">
+        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube-v1.1.0.apk" class="btn-header-dl">
           <span id="nav-dl-label">Download</span>
-          <bdi dir="ltr" id="nav-dl-ver">v1.0.10</bdi>
+          <bdi dir="ltr" id="nav-dl-ver">v1.1.0</bdi>
         </a>
       </div>
     </div>
@@ -3010,7 +3120,7 @@
           <div class="hero-content">
             <div class="hero-eyebrow" id="version-badge">
               <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-              <span id="version-badge-text">Android App • <bdi dir="ltr">v1.0.10</bdi></span>
+              <span id="version-badge-text">Android App • <bdi dir="ltr">v1.1.0</bdi></span>
             </div>
 
             <h1 data-i18n="hero_title">Watch &amp; Download Ad-Free in 4K &amp; MP3</h1>
@@ -3038,13 +3148,13 @@
               <!-- Mobile Panel -->
               <div id="panel-mobile" class="device-panel" role="tabpanel" aria-labelledby="tab-mobile" data-device-panel="mobile">
                 <div class="hero-cta-stack">
-                  <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk">
+                  <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube-v1.1.0.apk">
                     <span class="btn-primary-main">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                       <span id="hero-dl-label">Direct Download APK</span>
-                      <bdi dir="ltr" id="hero-dl-ver">v1.0.10</bdi>
+                      <bdi dir="ltr" id="hero-dl-ver">v1.1.0</bdi>
                     </span>
-                    <span class="btn-primary-sub" id="hero-dl-sub">Official APK • <bdi dir="ltr">EZTube.apk</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
+                    <span class="btn-primary-sub" id="hero-dl-sub">Official APK • <bdi dir="ltr">EZTube-v1.1.0.apk</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
                   </a>
 
                   <div class="hero-secondary-split">
@@ -3062,7 +3172,7 @@
                       <span class="downloader-pill-text">
                         <span class="downloader-pill-top">
                           <strong dir="ltr">2055286</strong>
-                          <span class="downloader-ver-tag"><bdi dir="ltr" id="mob-downloader-ver">V1.0.10</bdi></span>
+                          <span class="downloader-ver-tag"><bdi dir="ltr" id="mob-downloader-ver">V1.1.0</bdi></span>
                         </span>
                         <small class="copy-btn-text" data-i18n="tap_to_copy">Tap to copy</small>
                       </span>
@@ -3085,15 +3195,15 @@
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_ver_lbl">Version</span>
-                      <span class="fact-value"><bdi dir="ltr" id="fact-version">v1.0.10</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-version">v1.1.0 (Build 318)</bdi></span>
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_size_lbl">APK Size</span>
-                      <span class="fact-value"><bdi dir="ltr" id="fact-size">78.2 MB</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-size">78.39 MB</bdi></span>
                     </div>
                     <div class="fact-item">
                       <span class="fact-label" data-i18n="fact_date_lbl">Updated</span>
-                      <span class="fact-value"><bdi dir="ltr" id="fact-date">4 Dec 2026</bdi></span>
+                      <span class="fact-value"><bdi dir="ltr" id="fact-date">18 Dec 2026</bdi></span>
                     </div>
                   </div>
                   <div class="facts-footer">
@@ -3111,6 +3221,29 @@
                     <p id="vt-verify-note" class="vt-verify-note" data-i18n="vt_verify_note">Open the report link to verify for yourself that the APK file is clean and free of viruses.</p>
                   </div>
                 </div>
+
+                <details class="prev-versions" id="prev-versions">
+                  <summary>
+                    <span data-i18n="prev_versions_toggle">Previous versions</span>
+                    <svg class="prev-versions-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </summary>
+                  <div class="prev-versions-body">
+                    <div class="prev-version-item">
+                      <span class="prev-version-meta">
+                        <strong dir="ltr">v1.0.10 (Build 317)</strong>
+                        <span class="prev-version-size" dir="ltr">78.2 MB</span>
+                      </span>
+                      <a id="prev-v1010-dl" class="prev-version-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk">
+                        <span data-i18n="prev_version_dl_btn">Download APK</span>
+                        <span aria-hidden="true">&#8599;</span>
+                      </a>
+                    </div>
+                    <a id="github-releases-link" class="prev-versions-all" href="https://github.com/ezappsofficial-bit/eztube-releases/releases" target="_blank" rel="noopener noreferrer">
+                      <span data-i18n="prev_versions_all">View all releases on GitHub Releases</span>
+                      <span aria-hidden="true">&#8599;</span>
+                    </a>
+                  </div>
+                </details>
               </div>
 
               <!-- Android TV / Fire TV Panel -->
@@ -3598,7 +3731,7 @@
               <path d="M300 97v26m0 0l-10-10m10 10l10-10M285 133h30" stroke="#e51923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
               <rect x="220" y="165" width="160" height="14" rx="7" fill="#252a38"/>
               <rect x="220" y="165" width="115" height="14" rx="7" fill="#e51923"/>
-              <text id="svg-step1-file" x="300" y="205" fill="#9ca3af" font-family="sans-serif" font-size="13" text-anchor="middle">EZTube.apk • v1.0.10</text>
+              <text id="svg-step1-file" x="300" y="205" fill="#9ca3af" font-family="sans-serif" font-size="13" text-anchor="middle">EZTube-v1.1.0.apk • v1.1.0</text>
               <rect x="155" y="225" width="290" height="54" rx="12" fill="#ffffff"/>
               <text x="300" y="258" fill="#111827" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle">Download anyway</text>
             </svg>
@@ -3668,7 +3801,7 @@
               <polygon points="150,137 150,187 192,162" fill="#e51923"/>
               <text x="165" y="265" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle">EZTube</text>
               <rect x="115" y="280" width="100" height="24" rx="12" fill="#e51923"/>
-              <text id="svg-step3-ver" x="165" y="296" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">v1.0.10 • arm64</text>
+              <text id="svg-step3-ver" x="165" y="296" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">v1.1.0 • arm64</text>
               <rect x="287" y="34" width="211" height="321" rx="26" fill="#181b24" stroke="#374151" stroke-width="4"/>
               <image href="assets/optimized/step3_screen.webp" x="295" y="42" width="195" height="305" preserveAspectRatio="xMidYMin slice" clip-path="url(#phoneScreen)"/>
               <rect x="362" y="46" width="60" height="6" rx="3" fill="#0f1117" fill-opacity="0.7"/>
@@ -3712,7 +3845,7 @@
           </div>
 
           <div class="panel">
-            <h3 id="log-heading">What's New in <bdi dir="ltr">v1.0.10</bdi></h3>
+            <h3 id="log-heading">What's New in <bdi dir="ltr">v1.1.0</bdi></h3>
             <ul class="log-list">
               <li data-i18n="log1">Sub-1s cold start (~960 ms) for near-instant app launch.</li>
               <li data-i18n="log2">Unified single-pipeline downloads with tap-to-open download queue.</li>
@@ -3816,12 +3949,12 @@
         <div class="sticky-meta">
           <div class="sticky-title-row">
             <strong>EZTube</strong>
-            <span class="sticky-ver"><bdi dir="ltr" id="sticky-ver">v1.0.10</bdi></span>
+            <span class="sticky-ver"><bdi dir="ltr" id="sticky-ver">v1.1.0</bdi></span>
           </div>
           <span class="sticky-sub" id="sticky-sub"><bdi dir="ltr">Android 7.0+</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
         </div>
       </div>
-      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk" class="sticky-dl-btn">
+      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube-v1.1.0.apk" class="sticky-dl-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="sticky-dl-label">Download</span>
       </a>
@@ -3841,11 +3974,13 @@
       const STORAGE_LANG_KEY = 'eztube_saved_lang';
       const STORAGE_THEME_KEY = 'ez_ui_theme';
       const RELEASE_ARCH = 'arm64-v8a';
-      const FALLBACK_VERSION = 'v1.0.10';
-      const FALLBACK_SIZE_MB = '78.2';
-      const FALLBACK_DATE = '2026-12-04T14:55:33Z';
-      const MOBILE_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk';
-      const FALLBACK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/latest/download/EZTube.apk';
+      const FALLBACK_VERSION = 'v1.1.0';
+      const MOBILE_BUILD_NUMBER = '318';
+      const FALLBACK_SIZE_MB = '78.39';
+      const FALLBACK_DATE = '2026-12-18T18:02:04Z';
+      const MOBILE_APK_NAME = 'EZTube-v1.1.0.apk';
+      const MOBILE_APK_URL = 'https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube-v1.1.0.apk';
+      const FALLBACK_URL = MOBILE_APK_URL;
       const RELEASES_API = 'https://api.github.com/repos/ezappsofficial-bit/eztube-releases/releases';
       const TV_FALLBACK_VERSION = 'V1.0.2';
       const TV_BUILD_NUMBER = '1001';
@@ -4027,7 +4162,10 @@
           tv_usb_hint: 'تثبّت عبر متصفح التلفزيون أو فلاشة USB؟',
           tv_direct_dl: 'تحميل التطبيق APK',
           tv_arm64_hint: 'هل تستخدم جهاز تلفزيون أحدث <bdi dir="ltr">(64-bit)</bdi>؟',
-          tv_arm64_btn: 'تحميل نسخة <bdi dir="ltr">64-bit (arm64-v8a)</bdi>'
+          tv_arm64_btn: 'تحميل نسخة <bdi dir="ltr">64-bit (arm64-v8a)</bdi>',
+          prev_versions_toggle: 'الإصدارات السابقة',
+          prev_version_dl_btn: 'تحميل APK',
+          prev_versions_all: 'عرض جميع الإصدارات على <bdi dir="ltr">GitHub Releases</bdi>'
         },
 
         en: {
@@ -4202,7 +4340,10 @@
           tv_usb_hint: 'Installing via TV browser or USB?',
           tv_direct_dl: 'Direct Download',
           tv_arm64_hint: 'Using a newer 64-bit TV device?',
-          tv_arm64_btn: '64-bit APK (arm64-v8a)'
+          tv_arm64_btn: '64-bit APK (arm64-v8a)',
+          prev_versions_toggle: 'Previous versions',
+          prev_version_dl_btn: 'Download APK',
+          prev_versions_all: 'View all releases on GitHub Releases'
         },
 
         fr: {
@@ -4377,7 +4518,10 @@
           tv_usb_hint: 'Installation via navigateur TV ou USB ?',
           tv_direct_dl: 'Télécharger APK',
           tv_arm64_hint: 'Appareil TV 64 bits plus récent ?',
-          tv_arm64_btn: 'APK 64 bits (arm64-v8a)'
+          tv_arm64_btn: 'APK 64 bits (arm64-v8a)',
+          prev_versions_toggle: 'Versions précédentes',
+          prev_version_dl_btn: 'Télécharger APK',
+          prev_versions_all: 'Voir toutes les versions sur GitHub Releases'
         },
 
         de: {
@@ -4552,7 +4696,10 @@
           tv_usb_hint: 'Installation über TV-Browser oder USB?',
           tv_direct_dl: 'APK herunterladen',
           tv_arm64_hint: 'Neueres 64-Bit-TV-Gerät?',
-          tv_arm64_btn: '64-Bit APK (arm64-v8a)'
+          tv_arm64_btn: '64-Bit APK (arm64-v8a)',
+          prev_versions_toggle: 'Frühere Versionen',
+          prev_version_dl_btn: 'APK herunterladen',
+          prev_versions_all: 'Alle Versionen auf GitHub Releases ansehen'
         },
 
         es: {
@@ -4727,13 +4874,17 @@
           tv_usb_hint: '¿Instalas desde navegador TV o USB?',
           tv_direct_dl: 'Descargar APK',
           tv_arm64_hint: '¿Usas un TV de 64 bits más reciente?',
-          tv_arm64_btn: 'APK 64-bit (arm64-v8a)'
+          tv_arm64_btn: 'APK 64-bit (arm64-v8a)',
+          prev_versions_toggle: 'Versiones anteriores',
+          prev_version_dl_btn: 'Descargar APK',
+          prev_versions_all: 'Ver todas las versiones en GitHub Releases'
         }
       };
 
       const state = {
         lang: 'en',
         latestTag: FALLBACK_VERSION,
+        apkName: MOBILE_APK_NAME,
         apkUrl: FALLBACK_URL,
         apkSizeMb: FALLBACK_SIZE_MB,
         publishedDate: FALLBACK_DATE,
@@ -4787,9 +4938,9 @@
         const navDl = document.getElementById('nav-dl');
         const stickyDl = document.getElementById('sticky-dl');
         const tvDirectDl = document.getElementById('tv-direct-dl');
-        if (heroDl) heroDl.href = MOBILE_APK_URL;
-        if (navDl) navDl.href = MOBILE_APK_URL;
-        if (stickyDl) stickyDl.href = MOBILE_APK_URL;
+        if (heroDl) heroDl.href = state.apkUrl || MOBILE_APK_URL;
+        if (navDl) navDl.href = state.apkUrl || MOBILE_APK_URL;
+        if (stickyDl) stickyDl.href = state.apkUrl || MOBILE_APK_URL;
         if (tvDirectDl) tvDirectDl.href = TV_APK_URL;
 
         const navDlLabel = document.getElementById('nav-dl-label');
@@ -4802,7 +4953,7 @@
         const heroDlSub = document.getElementById('hero-dl-sub');
         if (heroDlLabel) heroDlLabel.textContent = t.hero_dl;
         if (heroDlVer) heroDlVer.textContent = state.latestTag;
-        if (heroDlSub) heroDlSub.innerHTML = `${t.hero_dl_sub_prefix} • <bdi dir="ltr">EZTube.apk</bdi> • <bdi dir="ltr">${RELEASE_ARCH}</bdi>`;
+        if (heroDlSub) heroDlSub.innerHTML = `${t.hero_dl_sub_prefix} • <bdi dir="ltr">${state.apkName || MOBILE_APK_NAME}</bdi> • <bdi dir="ltr">${RELEASE_ARCH}</bdi>`;
 
         const mobDlrVer = document.getElementById('mob-downloader-ver');
         if (mobDlrVer) mobDlrVer.textContent = formatUpperVersion(state.latestTag);
@@ -4825,7 +4976,7 @@
         const factVer = document.getElementById('fact-version');
         const factSize = document.getElementById('fact-size');
         const factDate = document.getElementById('fact-date');
-        if (factVer) factVer.textContent = state.latestTag;
+        if (factVer) factVer.textContent = state.latestTag === FALLBACK_VERSION ? `${state.latestTag} (Build ${MOBILE_BUILD_NUMBER})` : state.latestTag;
         if (factSize) factSize.textContent = state.apkSizeMb ? `${state.apkSizeMb} MB` : '—';
         if (factDate) factDate.textContent = formatEnglishDate(state.publishedDate);
 
@@ -4843,7 +4994,7 @@
 
         const svg1 = document.getElementById('svg-step1-file');
         const svg3 = document.getElementById('svg-step3-ver');
-        if (svg1) svg1.textContent = `EZTube.apk • ${state.latestTag}`;
+        if (svg1) svg1.textContent = `${state.apkName || MOBILE_APK_NAME} • ${state.latestTag}`;
         if (svg3) svg3.textContent = `${state.latestTag} • arm64`;
       }
 
@@ -5017,8 +5168,12 @@
               if (latest.tag_name) state.latestTag = latest.tag_name;
               if (latest.published_at) state.publishedDate = latest.published_at;
               const apkAsset = (latest.assets || []).find((a) => /\.apk$/i.test(a.name || '')) || (latest.assets || [])[0];
-              if (apkAsset && apkAsset.size) {
-                state.apkSizeMb = (apkAsset.size / (1024 * 1024)).toFixed(1);
+              if (apkAsset) {
+                if (apkAsset.name) state.apkName = apkAsset.name;
+                if (apkAsset.browser_download_url) state.apkUrl = apkAsset.browser_download_url;
+                if (apkAsset.size) {
+                  state.apkSizeMb = (apkAsset.size / (1024 * 1024)).toFixed(2);
+                }
               }
             }
 

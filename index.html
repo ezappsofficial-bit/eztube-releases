@@ -1232,6 +1232,23 @@
       text-underline-offset: 3px;
     }
 
+    .prev-version-warning {
+      margin: 2px 0 0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fcd34d;
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+
+    html.light-mode .prev-version-warning {
+      background: rgba(217, 119, 6, 0.08);
+      border-color: rgba(217, 119, 6, 0.3);
+      color: #92400e;
+    }
+
     .facts-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3104,7 +3121,7 @@
           <option value="es">Español</option>
         </select>
 
-        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk" class="btn-header-dl">
+        <a id="nav-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk" download="EZTube-v1.1.0.apk" class="btn-header-dl">
           <span id="nav-dl-label">Download</span>
           <bdi dir="ltr" id="nav-dl-ver">v1.1.0</bdi>
         </a>
@@ -3148,7 +3165,7 @@
               <!-- Mobile Panel -->
               <div id="panel-mobile" class="device-panel" role="tabpanel" aria-labelledby="tab-mobile" data-device-panel="mobile">
                 <div class="hero-cta-stack">
-                  <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk">
+                  <a id="hero-dl" class="btn-primary" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk" download="EZTube-v1.1.0.apk">
                     <span class="btn-primary-main">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                       <span id="hero-dl-label">Direct Download APK</span>
@@ -3224,7 +3241,7 @@
 
                 <details class="prev-versions" id="prev-versions">
                   <summary>
-                    <span data-i18n="prev_versions_toggle">Previous versions</span>
+                    <span data-i18n="prev_versions_toggle">Older versions / Rollback</span>
                     <svg class="prev-versions-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="prev-versions-body">
@@ -3233,11 +3250,12 @@
                         <strong dir="ltr">v1.0.10 (Build 317)</strong>
                         <span class="prev-version-size" dir="ltr">78.2 MB</span>
                       </span>
-                      <a id="prev-v1010-dl" class="prev-version-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk">
+                      <a id="prev-v1010-dl" class="prev-version-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.0.10/EZTube.apk" download="EZTube-v1.0.10.apk" rel="noopener noreferrer">
                         <span data-i18n="prev_version_dl_btn">Download APK</span>
                         <span aria-hidden="true">&#8599;</span>
                       </a>
                     </div>
+                    <p class="prev-version-warning" data-i18n="prev_rollback_warning">To roll back: uninstall <bdi dir="ltr">v1.1.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).</p>
                     <a id="github-releases-link" class="prev-versions-all" href="https://github.com/ezappsofficial-bit/eztube-releases/releases" target="_blank" rel="noopener noreferrer">
                       <span data-i18n="prev_versions_all">View all releases on GitHub Releases</span>
                       <span aria-hidden="true">&#8599;</span>
@@ -3845,12 +3863,14 @@
           </div>
 
           <div class="panel">
-            <h3 id="log-heading">What's New in <bdi dir="ltr">v1.1.0</bdi></h3>
+            <h3 id="log-heading">What's New in <bdi dir="ltr">v1.2.0</bdi></h3>
             <ul class="log-list">
-              <li data-i18n="log1">Sub-1s cold start (~960 ms) for near-instant app launch.</li>
-              <li data-i18n="log2">Unified single-pipeline downloads with tap-to-open download queue.</li>
-              <li data-i18n="log3">Quick launcher shortcuts directly from your home screen icon.</li>
-              <li data-i18n="log4">Security hardening and overall stability improvements.</li>
+              <li data-i18n="log1">In-app offline playback, local queue, resume bars, and double-tap play.</li>
+              <li data-i18n="log2">Redesigned Downloads cards and newest-first (Date added) default sorting.</li>
+              <li data-i18n="log3">Multi-link batch quality selector, Sleep Timer, and profile-scoped SponsorBlock.</li>
+              <li data-i18n="log4">Fixed TransactionTooLargeException crash and added SavedState size guards across activities.</li>
+              <li data-i18n="log5">Fixed ExoPlayer cleanup on Cut/Crop sheets, Downloads double-tap chip clearing, and worker cancellation safety.</li>
+              <li data-i18n="log6">Hardened exported components, shared URI handling, WebView isolation/escaping, and Keystore recovery.</li>
             </ul>
           </div>
         </div>
@@ -3954,7 +3974,7 @@
           <span class="sticky-sub" id="sticky-sub"><bdi dir="ltr">Android 7.0+</bdi> • <bdi dir="ltr">arm64-v8a</bdi></span>
         </div>
       </div>
-      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk" class="sticky-dl-btn">
+      <a id="sticky-dl" href="https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.1.0/EZTube.apk" download="EZTube-v1.1.0.apk" class="sticky-dl-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="sticky-dl-label">Download</span>
       </a>
@@ -4108,10 +4128,12 @@
           q4: 'لماذا توقف التحميل أو ظهر خطأ في استخراج الفيديو؟',
           a4: 'تقوم منصات الفيديو بتحديث مشغّلاتها باستمرار. إذا فشل التحميل أو ظهر خطأ في الاستخراج، افتح الإعدادات ثم <bdi dir="ltr">Downloads &amp; storage</bdi> ثم <bdi dir="ltr">Downloads</bdi> داخل EZTube واضغط على <bdi dir="ltr">Update download system</bdi> لتحديث محرك التحميل، وبعدها أعد المحاولة.',
           log_heading_prefix: 'الجديد في إصدار',
-          log1: 'انطلاق فائق السرعة للتطبيق في أقل من ثانية (~960 مللي ثانية) عند الفتح البارد.',
-          log2: 'تحسين منظومة التحميل في مسار موحّد مع فتح قائمة التنزيلات مباشرة عند الضغط.',
-          log3: 'دعم اختصارات المشغّل السريعة (Launcher Shortcuts) من الشاشة الرئيسية.',
-          log4: 'تعزيزات أمنية وتحسينات عامة في الاستقرار والأداء.',
+          log1: 'تشغيل الملفات المحمّلة داخل التطبيق مع قائمة تشغيل محلية، وشريط متابعة، والتشغيل بالنقر المزدوج.',
+          log2: 'إعادة تصميم بطاقات التنزيلات مع فرز افتراضي من الأحدث إلى الأقدم (تاريخ الإضافة).',
+          log3: 'محدد جودة جماعي لعدة روابط، ومؤقّت نوم، وإعدادات <bdi dir="ltr">SponsorBlock</bdi> مخصّصة لكل ملف.',
+          log4: 'إصلاح انهيار <bdi dir="ltr">TransactionTooLargeException</bdi> وإضافة حدود لحجم <bdi dir="ltr">SavedState</bdi> عبر الشاشات.',
+          log5: 'إصلاح تنظيف <bdi dir="ltr">ExoPlayer</bdi> في نوافذ القص/الاقتصاص، ومسح الفلاتر بالنقر المزدوج، وسلامة إلغاء المهام.',
+          log6: 'تعزيز أمان المكوّنات المصدّرة، ومعالجة الروابط المشتركة، وعزل <bdi dir="ltr">WebView</bdi>، واستعادة <bdi dir="ltr">Keystore</bdi>.',
           apps_title: 'المزيد من تطبيقات EZApps',
           apps_desc: 'اكتشف مجموعتنا المتنامية من تطبيقات الأندرويد الذكية، بما في ذلك تطبيق <strong>MotorCare</strong> لإدارة وصيانة السيارات وتطبيقاتنا القادمة.',
           apps_badge: 'مجموعة تطبيقات EZApps',
@@ -4163,8 +4185,9 @@
           tv_direct_dl: 'تحميل التطبيق APK',
           tv_arm64_hint: 'هل تستخدم جهاز تلفزيون أحدث <bdi dir="ltr">(64-bit)</bdi>؟',
           tv_arm64_btn: 'تحميل نسخة <bdi dir="ltr">64-bit (arm64-v8a)</bdi>',
-          prev_versions_toggle: 'الإصدارات السابقة',
+          prev_versions_toggle: 'النسخ السابقة (<bdi dir="ltr">Older versions / Rollback</bdi>)',
           prev_version_dl_btn: 'تحميل APK',
+          prev_rollback_warning: 'للرجوع لنسخة سابقة: احذف <bdi dir="ltr">v1.1.0</bdi> أولاً ثم ثبّت <bdi dir="ltr">APK</bdi> القديم (قد تتأثر البيانات المحلية).',
           prev_versions_all: 'عرض جميع الإصدارات على <bdi dir="ltr">GitHub Releases</bdi>'
         },
 
@@ -4286,10 +4309,12 @@
           q4: 'Why did a download fail or show an extraction error?',
           a4: 'Video platforms frequently update their player scripts. If a download fails or shows an extraction error, open Settings -&gt; Downloads &amp; storage -&gt; Downloads in EZTube, tap Update download system to refresh the downloader engine, and then retry.',
           log_heading_prefix: "What's New in",
-          log1: 'Sub-1s cold start (~960 ms) for near-instant app launch.',
-          log2: 'Unified single-pipeline downloads with tap-to-open download queue.',
-          log3: 'Quick launcher shortcuts directly from your home screen icon.',
-          log4: 'Security hardening and overall stability improvements.',
+          log1: 'In-app offline playback, local queue, resume bars, and double-tap play.',
+          log2: 'Redesigned Downloads cards and newest-first (Date added) default sorting.',
+          log3: 'Multi-link batch quality selector, Sleep Timer, and profile-scoped SponsorBlock.',
+          log4: 'Fixed TransactionTooLargeException crash and added SavedState size guards across activities.',
+          log5: 'Fixed ExoPlayer cleanup on Cut/Crop sheets, Downloads double-tap chip clearing, and worker cancellation safety.',
+          log6: 'Hardened exported components, shared URI handling, WebView isolation/escaping, and Keystore recovery.',
           apps_title: 'More by EZApps',
           apps_desc: 'Discover our growing ecosystem of smart Android utilities, including <strong>MotorCare</strong> vehicle maintenance manager and upcoming apps.',
           apps_badge: 'EZApps Official Portfolio',
@@ -4341,8 +4366,9 @@
           tv_direct_dl: 'Direct Download',
           tv_arm64_hint: 'Using a newer 64-bit TV device?',
           tv_arm64_btn: '64-bit APK (arm64-v8a)',
-          prev_versions_toggle: 'Previous versions',
+          prev_versions_toggle: 'Older versions / Rollback',
           prev_version_dl_btn: 'Download APK',
+          prev_rollback_warning: 'To roll back: uninstall <bdi dir="ltr">v1.1.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).',
           prev_versions_all: 'View all releases on GitHub Releases'
         },
 
@@ -4464,10 +4490,12 @@
           q4: 'Pourquoi un téléchargement a-t-il échoué ou affiché une erreur d’extraction ?',
           a4: 'Les plateformes vidéo mettent fréquemment à jour leurs lecteurs. Si un téléchargement échoue ou affiche une erreur d’extraction, ouvrez Paramètres -&gt; Downloads &amp; storage -&gt; Downloads dans EZTube, appuyez sur Update download system pour actualiser le moteur de téléchargement, puis réessayez.',
           log_heading_prefix: 'Nouveautés de',
-          log1: 'Démarrage à froid en moins d’une seconde (~960 ms) pour un lancement quasi instantané.',
-          log2: 'Téléchargements unifiés en pipeline unique avec ouverture directe de la file d’attente au toucher.',
-          log3: 'Raccourcis rapides du lanceur accessibles depuis l’icône d’accueil.',
-          log4: 'Renforcement de la sécurité et améliorations générales de la stabilité.',
+          log1: 'Lecture hors ligne intégrée, file locale, barres de reprise et lecture par double appui.',
+          log2: 'Cartes de téléchargements repensées et tri par défaut du plus récent au plus ancien (date d’ajout).',
+          log3: 'Sélecteur de qualité par lot multi-liens, minuterie de veille et SponsorBlock par profil.',
+          log4: 'Correction du plantage TransactionTooLargeException et garde-fous de taille SavedState.',
+          log5: 'Correction du nettoyage ExoPlayer sur Cut/Crop, effacement des filtres par double appui et annulation sûre des tâches.',
+          log6: 'Renforcement des composants exportés, gestion des URI partagés, isolation WebView et récupération Keystore.',
           apps_title: 'Plus par EZApps',
           apps_desc: 'Découvrez nos applications Android intelligentes, dont <strong>MotorCare</strong> pour l’entretien automobile et nos prochains outils.',
           apps_badge: 'Catalogue officiel EZApps',
@@ -4519,8 +4547,9 @@
           tv_direct_dl: 'Télécharger APK',
           tv_arm64_hint: 'Appareil TV 64 bits plus récent ?',
           tv_arm64_btn: 'APK 64 bits (arm64-v8a)',
-          prev_versions_toggle: 'Versions précédentes',
+          prev_versions_toggle: 'Anciennes versions / Rollback',
           prev_version_dl_btn: 'Télécharger APK',
+          prev_rollback_warning: 'Pour revenir en arrière : désinstallez d’abord <bdi dir="ltr">v1.1.0</bdi>, puis installez l’ancien <bdi dir="ltr">APK</bdi> (les données locales peuvent être affectées).',
           prev_versions_all: 'Voir toutes les versions sur GitHub Releases'
         },
 
@@ -4642,10 +4671,12 @@
           q4: 'Warum ist ein Download fehlgeschlagen oder zeigt einen Extraktionsfehler an?',
           a4: 'Videoplattformen aktualisieren ihre Player regelmäßig. Wenn ein Download fehlschlägt oder ein Extraktionsfehler erscheint, öffnen Sie Einstellungen -&gt; Downloads &amp; storage -&gt; Downloads in EZTube, tippen Sie auf Update download system, um die Download-Engine zu aktualisieren, und versuchen Sie es erneut.',
           log_heading_prefix: 'Neu in',
-          log1: 'Kaltstart in unter einer Sekunde (~960 ms) für nahezu sofortiges Öffnen.',
-          log2: 'Einheitliche Download-Pipeline mit direktem Öffnen der Warteschlange per Tipp.',
-          log3: 'Schnelle Launcher-Verknüpfungen direkt über das App-Symbol.',
-          log4: 'Sicherheits-Hardening sowie allgemeine Stabilitäts- und Leistungsverbesserungen.',
+          log1: 'Offline-Wiedergabe in der App, lokale Warteschlange, Fortsetzen-Balken und Doppeltipp-Wiedergabe.',
+          log2: 'Neu gestaltete Download-Karten und Standardsortierung „Neueste zuerst“ (Hinzugefügt am).',
+          log3: 'Multi-Link-Qualitätsauswahl, Sleep-Timer und profilbasiertes SponsorBlock.',
+          log4: 'Absturz TransactionTooLargeException behoben und SavedState-Größenschutz ergänzt.',
+          log5: 'ExoPlayer-Bereinigung bei Cut/Crop, Filter-Zurücksetzung per Doppeltipp und sichere Worker-Abbrüche behoben.',
+          log6: 'Exportierte Komponenten, geteilte URIs, WebView-Isolierung/Escaping und Keystore-Wiederherstellung gehärtet.',
           apps_title: 'Mehr von EZApps',
           apps_desc: 'Entdecken Sie unsere smarten Android-Apps, darunter <strong>MotorCare</strong> für Fahrzeugwartung und kommende Tools.',
           apps_badge: 'EZApps Portfolio',
@@ -4697,8 +4728,9 @@
           tv_direct_dl: 'APK herunterladen',
           tv_arm64_hint: 'Neueres 64-Bit-TV-Gerät?',
           tv_arm64_btn: '64-Bit APK (arm64-v8a)',
-          prev_versions_toggle: 'Frühere Versionen',
+          prev_versions_toggle: 'Ältere Versionen / Rollback',
           prev_version_dl_btn: 'APK herunterladen',
+          prev_rollback_warning: 'Für ein Downgrade: Deinstallieren Sie zuerst <bdi dir="ltr">v1.1.0</bdi> und installieren Sie dann die ältere <bdi dir="ltr">APK</bdi> (lokale Daten können betroffen sein).',
           prev_versions_all: 'Alle Versionen auf GitHub Releases ansehen'
         },
 
@@ -4820,10 +4852,12 @@
           q4: '¿Por qué falló una descarga o apareció un error de extracción?',
           a4: 'Las plataformas de video actualizan con frecuencia sus reproductores. Si una descarga falla o muestra un error de extracción, abre Ajustes -&gt; Downloads &amp; storage -&gt; Downloads en EZTube, pulsa Update download system para actualizar el motor de descarga y vuelve a intentarlo.',
           log_heading_prefix: 'Novedades en',
-          log1: 'Inicio en frío en menos de 1 segundo (~960 ms) para abrir la app al instante.',
-          log2: 'Descargas unificadas en un solo flujo con acceso directo a la cola al tocar.',
-          log3: 'Atajos rápidos del lanzador directamente desde el icono de inicio.',
-          log4: 'Refuerzo de seguridad y mejoras generales de estabilidad y rendimiento.',
+          log1: 'Reproducción sin conexión en la app, cola local, barras de reanudación y doble toque para reproducir.',
+          log2: 'Tarjetas de Descargas rediseñadas y orden predeterminado del más reciente al más antiguo (fecha de adición).',
+          log3: 'Selector de calidad por lotes para varios enlaces, temporizador de reposo y SponsorBlock por perfil.',
+          log4: 'Corregido el fallo TransactionTooLargeException y añadidos límites de tamaño SavedState.',
+          log5: 'Corregida la limpieza de ExoPlayer en Cut/Crop, borrado de filtros con doble toque y cancelación segura de tareas.',
+          log6: 'Reforzados componentes exportados, manejo de URI compartidos, aislamiento WebView y recuperación Keystore.',
           apps_title: 'Más de EZApps',
           apps_desc: 'Descubre nuestras utilidades inteligentes para Android, incluido <strong>MotorCare</strong> para el mantenimiento de vehículos y próximas apps.',
           apps_badge: 'Portafolio oficial EZApps',
@@ -4875,8 +4909,9 @@
           tv_direct_dl: 'Descargar APK',
           tv_arm64_hint: '¿Usas un TV de 64 bits más reciente?',
           tv_arm64_btn: 'APK 64-bit (arm64-v8a)',
-          prev_versions_toggle: 'Versiones anteriores',
+          prev_versions_toggle: 'Versiones anteriores / Rollback',
           prev_version_dl_btn: 'Descargar APK',
+          prev_rollback_warning: 'Para volver atrás: desinstala primero <bdi dir="ltr">v1.1.0</bdi> y luego instala el <bdi dir="ltr">APK</bdi> anterior (los datos locales pueden verse afectados).',
           prev_versions_all: 'Ver todas las versiones en GitHub Releases'
         }
       };

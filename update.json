@@ -1,0 +1,17 @@
+{
+  "latest_version": "1.2.0",
+  "latest_version_code": 319,
+  "min_version_code": 1,
+  "min_supported_version": "1.0.0",
+  "apk_url": "https://github.com/ezappsofficial-bit/eztube-releases/releases/download/v1.2.0/EZTube.apk",
+  "sha256": "700d7d253a185b2ed9caa55addf0364d846568949e78fe72f7d850d60e1b50e1",
+  "size": 82339013,
+  "changelog": [
+    "In-app offline playback, local queue, resume bars, and double-tap play",
+    "Redesigned Downloads cards and newest-first (Date added) default sorting",
+    "Multi-link batch quality selector, Sleep Timer, and profile-scoped SponsorBlock",
+    "Fixed TransactionTooLargeException crash and added SavedState size guards across activities",
+    "Fixed ExoPlayer cleanup on Cut/Crop sheets, Downloads double-tap chip clearing, and worker cancellation safety",
+    "Hardened exported components, shared URI handling, WebView isolation/escaping, and Keystore recovery"
+  ]
+}

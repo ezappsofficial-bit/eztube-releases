@@ -1,0 +1,46 @@
+name: Install / Download Issue
+description: Report a problem downloading or installing the EZTube APK.
+title: "[Install Report]: "
+labels: ["install-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an EZTube install or download issue. Please provide the details below so we can investigate and help.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Which EZTube platform are you downloading or installing on?
+      options:
+        - Mobile
+        - Android TV
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Which EZTube version (or APK filename) are you trying to install?
+      placeholder: "e.g., v1.2.0 (EZTube.apk) or V1.0.2 (EZTube-TV.apk)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: error-message
+    attributes:
+      label: Error message
+      description: Enter the exact error message or describe what happened during download or installation.
+      placeholder: "e.g., App not installed / Parse error / Download failed..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drag and drop or paste a screenshot of the error here (optional).
+    validations:
+      required: false

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T04:13:56Z",
+  "updatedAt": "2026-12-30T13:25:52Z",
   "historicalBaseline": 135,
   "historicalNote": "Documented cumulative downloads from legacy repository ezappsofficial-bit/EZTube prior to commit 600c482 (2026-11-27).",
   "assets": {
@@ -17,56 +17,56 @@
       "name": "EZTube.apk",
       "count": 52,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "801770842": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "801791992": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "801800994": {
       "tag": "v1.0.8",
       "name": "EZTube-v1.0.8.apk",
       "count": 0,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "814175382": {
       "tag": "v1.0.9",
       "name": "EZTube.apk",
-      "count": 236,
+      "count": 237,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "832612314": {
       "tag": "v1.0.10",
       "name": "EZTube.apk",
-      "count": 361,
+      "count": 362,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "902888006": {
       "tag": "v1.1.0",
       "name": "EZTube.apk",
-      "count": 167,
+      "count": 170,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     },
     "942771672": {
       "tag": "v1.2.0",
       "name": "EZTube.apk",
-      "count": 685,
+      "count": 693,
       "active": true,
-      "updatedAt": "2026-12-30T04:13:56Z"
+      "updatedAt": "2026-12-30T13:25:52Z"
     }
   }
 }

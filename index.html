@@ -1405,7 +1405,21 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 10px 12px;
+    }
+
+    .hero-utility-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-utility-actions .btn-secondary--compact {
+      min-height: 40px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      gap: 6px;
     }
 
     .hero-social {
@@ -2626,6 +2640,747 @@
       border-color: var(--accent);
     }
 
+    /* Support / Donate trigger & modal */
+    .hero-support-btn {
+      border-color: rgba(229, 25, 35, 0.34);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .hero-support-btn:hover {
+      border-color: rgba(229, 25, 35, 0.65);
+      background: var(--accent-soft);
+    }
+
+    .hero-support-heart {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    html.light-mode .hero-support-btn {
+      border-color: rgba(217, 22, 32, 0.32);
+    }
+
+    html.light-mode .hero-support-btn:hover {
+      border-color: rgba(217, 22, 32, 0.65);
+      background: var(--accent-soft);
+    }
+
+    .donate-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .donate-modal[hidden] {
+      display: none !important;
+    }
+
+    @keyframes donateDialogIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .donate-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: donateDialogIn 0.2s ease both;
+      overscroll-behavior: contain;
+    }
+
+    .donate-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .donate-head-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .donate-head-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 25, 35, 0.28);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donate-head-text {
+      min-width: 0;
+    }
+
+    .donate-head-text h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .donate-head-text p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .donate-close-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .donate-close-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .donate-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+
+    .donate-tab {
+      flex: 1 1 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      line-height: 1.25;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .donate-tab:hover {
+      color: var(--text);
+    }
+
+    .donate-tab[aria-selected="true"] {
+      background: var(--card-elevated);
+      border-color: var(--border-strong);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    html.light-mode .donate-tab[aria-selected="true"] {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .donate-tab-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(229, 25, 35, 0.26);
+    }
+
+    .donate-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .donate-panel[hidden] {
+      display: none !important;
+    }
+
+    .donate-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .donate-card--instapay {
+      border-color: rgba(139, 92, 246, 0.42);
+    }
+
+    .donate-card--vodafone {
+      border-color: rgba(230, 0, 0, 0.36);
+    }
+
+    .donate-card--kofi {
+      border-color: rgba(14, 165, 233, 0.38);
+    }
+
+    .donate-card--paypal {
+      border-color: rgba(0, 112, 186, 0.4);
+    }
+
+    .donate-card--binance {
+      border-color: rgba(240, 185, 11, 0.42);
+    }
+
+    .donate-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .donate-brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .donate-brand-badge--vodafone {
+      background: #e60000;
+      border-color: #c80000;
+      color: #ffffff;
+    }
+
+    .donate-brand-badge--kofi {
+      background: #ffffff;
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+
+    .donate-brand-badge--paypal {
+      background: #ffffff;
+      border-color: rgba(0, 112, 186, 0.25);
+    }
+
+    .donate-brand-badge--binance {
+      background: #181a20;
+      border-color: rgba(240, 185, 11, 0.45);
+    }
+
+    .donate-inline-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .donate-inline-meta .donate-id-val--url {
+      flex: 0 0 auto;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .donate-inline-lbl {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .donate-qr-btn--binance:hover {
+      border-color: rgba(240, 185, 11, 0.68);
+    }
+
+    .donate-net-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+
+    .donate-net-lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .donate-net-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.3;
+      background: rgba(240, 185, 11, 0.12);
+      border: 1px solid rgba(240, 185, 11, 0.36);
+      color: #fcd34d;
+    }
+
+    html.light-mode .donate-net-badge {
+      background: rgba(217, 119, 6, 0.09);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #92400e;
+    }
+
+    .donate-addr-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .donate-addr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .donate-addr-val {
+      display: block;
+      max-width: 100%;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      overflow-x: auto;
+    }
+
+    .donate-addr-box .donate-copy-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+    }
+
+    .donate-warn-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fcd34d;
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .donate-warn-note svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    html.light-mode .donate-warn-note {
+      background: rgba(217, 119, 6, 0.08);
+      border-color: rgba(217, 119, 6, 0.34);
+      color: #92400e;
+    }
+
+    .donate-card-title {
+      min-width: 0;
+    }
+
+    .donate-card-title h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .donate-card-title p {
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .donate-id-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .donate-id-meta {
+      min-width: 0;
+      flex: 1 1 170px;
+    }
+
+    .donate-id-lbl {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .donate-id-val {
+      display: block;
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .donate-id-val--phone {
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+    }
+
+    .donate-id-val--url {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .donate-copy-btn {
+      min-height: 40px;
+      padding: 0 14px;
+    }
+
+    .donate-link-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 6px 5px 12px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    html[dir="rtl"] .donate-link-row {
+      padding: 5px 12px 5px 6px;
+    }
+
+    .donate-link-row .donate-id-val--url {
+      min-width: 0;
+      flex: 1 1 auto;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donate-link-row .donate-copy-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .donate-qr-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .donate-qr-btn {
+      position: relative;
+      flex-shrink: 0;
+      width: 138px;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .donate-qr-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(91, 45, 144, 0.62);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .donate-qr-btn img {
+      width: 100%;
+      height: auto;
+      padding: 6px 6px 4px;
+      background: #ffffff;
+      display: block;
+    }
+
+    .donate-qr-cap {
+      width: 100%;
+      padding: 6px 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-top: 1px solid rgba(15, 23, 42, 0.12);
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+      transition: background-color 0.18s ease;
+    }
+
+    .donate-qr-cap svg {
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+
+    .donate-qr-btn:hover .donate-qr-cap {
+      background: #1e293b;
+    }
+
+    .donate-qr-side {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .donate-qr-hint {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .donate-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .donate-action-btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+      flex: 1 1 150px;
+    }
+
+    .donate-action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .donate-action-btn--instapay {
+      background: #5b2d90;
+    }
+
+    .donate-action-btn--instapay:hover {
+      background: #4a2376;
+    }
+
+    .donate-action-btn--kofi {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      flex: 0 0 auto;
+      align-self: flex-start;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+    }
+
+    .donate-action-btn--kofi:hover {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(125, 211, 252, 0.72);
+      color: #bae6fd;
+    }
+
+    html.light-mode .donate-action-btn--kofi {
+      background: rgba(3, 105, 161, 0.05);
+      border-color: rgba(3, 105, 161, 0.36);
+      color: #0369a1;
+    }
+
+    html.light-mode .donate-action-btn--kofi:hover {
+      background: rgba(3, 105, 161, 0.12);
+      border-color: rgba(3, 105, 161, 0.62);
+      color: #075985;
+    }
+
+    .donate-action-btn--paypal {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      flex: 0 0 auto;
+      align-self: flex-start;
+      background: rgba(0, 112, 186, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      color: #93c5fd;
+    }
+
+    .donate-action-btn--paypal:hover {
+      background: rgba(0, 112, 186, 0.2);
+      border-color: rgba(147, 197, 253, 0.72);
+      color: #bfdbfe;
+    }
+
+    html.light-mode .donate-action-btn--paypal {
+      background: rgba(0, 112, 186, 0.06);
+      border-color: rgba(0, 94, 166, 0.36);
+      color: #005ea6;
+    }
+
+    html.light-mode .donate-action-btn--paypal:hover {
+      background: rgba(0, 112, 186, 0.13);
+      border-color: rgba(0, 94, 166, 0.62);
+      color: #00457c;
+    }
+
+    .donate-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .donate-notice svg {
+      color: var(--ok);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .donate-dialog {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+
+      .donate-head-text h2 {
+        font-size: 1.12rem;
+      }
+
+      .donate-qr-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .donate-qr-btn {
+        width: 170px;
+        margin: 0 auto;
+      }
+
+      .donate-action-btn--instapay {
+        width: 100%;
+      }
+
+      .donate-action-btn--kofi,
+      .donate-action-btn--paypal {
+        min-height: 38px;
+      }
+
+      .donate-addr-val {
+        font-size: 0.67rem;
+        line-height: 1.55;
+      }
+    }
+
     /* Mobile sticky download bar */
     .mobile-sticky {
       display: none;
@@ -2949,8 +3704,21 @@
         justify-content: stretch;
       }
 
-      .hero-utilities .btn-secondary {
+      .hero-utility-actions {
         width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .hero-utilities .btn-secondary {
+        flex: 1 1 140px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 0.86rem;
+        line-height: 1.25;
+        text-align: center;
       }
 
       .phone-trigger {
@@ -3387,10 +4155,17 @@
                 </div>
               </div>
 
-              <button id="share-btn" type="button" class="btn-secondary btn-secondary--compact">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                <span id="share-btn-label" data-i18n="share_btn">Share App</span>
-              </button>
+              <div class="hero-utility-actions">
+                <button id="share-btn" type="button" class="btn-secondary btn-secondary--compact">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span id="share-btn-label" data-i18n="share_btn">Share App</span>
+                </button>
+
+                <button id="hero-support-btn" type="button" class="btn-secondary btn-secondary--compact hero-support-btn" data-open-donate aria-haspopup="dialog" aria-controls="donate-modal">
+                  <svg class="hero-support-heart" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <span data-i18n="donate_btn">Support EZTube</span>
+                </button>
+              </div>
             </div>
 
             <div class="hero-social" aria-label="Official EZTube social channels">
@@ -3972,6 +4747,7 @@
         <a href="https://www.instagram.com/ezapps.official/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://x.com/EZTube_app" target="_blank" rel="noopener noreferrer">X</a>
         <a href="mailto:support@ezappx.com"><bdi dir="ltr">support@ezappx.com</bdi></a>
+        <a href="#donate" data-open-donate data-i18n="donate_footer_link">Support EZTube</a>
         <a href="#privacy-policy" data-i18n="nav_privacy">Privacy Policy</a>
       </div>
     </div>
@@ -3994,6 +4770,224 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="sticky-dl-label">Download</span>
       </a>
+    </div>
+  </div>
+
+  <!-- Support / Donate Modal -->
+  <div class="donate-modal" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" hidden>
+    <div class="donate-dialog">
+      <div class="donate-head">
+        <div class="donate-head-main">
+          <div class="donate-head-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="donate-head-text">
+            <h2 id="donate-modal-title" data-i18n="donate_title">Support EZTube</h2>
+            <p data-i18n="donate_subtitle">Help keep EZTube fast, maintained, and ad-free with ongoing updates.</p>
+          </div>
+        </div>
+        <button id="donate-close-btn" class="donate-close-btn" type="button" aria-label="Close support dialog">&times;</button>
+      </div>
+
+      <div class="donate-tabs" id="donate-tabs" role="tablist" aria-label="Payment region">
+        <button type="button" id="donate-tab-eg" class="donate-tab" role="tab" aria-selected="true" aria-controls="donate-panel-eg" data-donate-tab="eg">
+          <span class="donate-tab-code" aria-hidden="true">EG</span>
+          <span data-i18n="donate_tab_eg">Egypt</span>
+        </button>
+        <button type="button" id="donate-tab-intl" class="donate-tab" role="tab" aria-selected="false" aria-controls="donate-panel-intl" data-donate-tab="intl">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="donate_tab_intl">International</span>
+        </button>
+      </div>
+
+      <div class="donate-panel" id="donate-panel-eg" role="tabpanel" aria-labelledby="donate-tab-eg" data-donate-panel="eg">
+        <!-- InstaPay -->
+        <div class="donate-card donate-card--instapay">
+          <div class="donate-card-head">
+            <div class="donate-brand-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 6l6 6-6 6h4.2l6-6-6-6H4z" fill="#f37021"/><path d="M11 6l6 6-6 6h4.2l6-6-6-6H11z" fill="#5b2d90"/></svg>
+            </div>
+            <div class="donate-card-title">
+              <h3><bdi dir="ltr">InstaPay</bdi></h3>
+              <p data-i18n="donate_instapay_desc">Instant bank transfer inside Egypt</p>
+            </div>
+          </div>
+
+          <div class="donate-id-box">
+            <div class="donate-id-meta">
+              <span class="donate-id-lbl" data-i18n="donate_address_lbl">Payment address</span>
+              <bdi dir="ltr" class="donate-id-val">ezzatemam@instapay</bdi>
+            </div>
+            <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="ezzatemam@instapay" data-copy-default-key="dev_copy_url">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+            </button>
+          </div>
+
+          <div class="donate-qr-row">
+            <button type="button" class="donate-qr-btn" data-lightbox="assets/optimized/instapay-qr.webp" aria-label="Enlarge InstaPay QR code">
+              <img src="assets/optimized/instapay-qr.webp" width="745" height="974" loading="lazy" decoding="async" alt="InstaPay QR code for ezzatemam@instapay" data-i18n-alt="donate_qr_alt" />
+              <span class="donate-qr-cap">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="tap_enlarge">Tap to enlarge</span>
+              </span>
+            </button>
+            <div class="donate-qr-side">
+              <p class="donate-qr-hint" data-i18n="donate_qr_hint">Scan the QR code from your InstaPay app or tap below to pay directly.</p>
+              <div class="donate-actions-row">
+                <a class="donate-action-btn donate-action-btn--instapay" href="https://ipn.eg/S/ezzatemam/instapay/3M2ceA" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="donate_instapay_btn">Pay via <bdi dir="ltr">InstaPay</bdi></span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="https://ipn.eg/S/ezzatemam/instapay/3M2ceA" data-copy-default-key="dev_copy_url" aria-label="Copy InstaPay payment link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vodafone Cash -->
+        <div class="donate-card donate-card--vodafone">
+          <div class="donate-card-head">
+            <div class="donate-brand-badge donate-brand-badge--vodafone" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity="0.16"/><path d="M13.6 4.2c-3.7.4-6.6 3.5-6.6 7.4 0 3.7 2.8 6.6 6.2 6.6 2.8 0 4.9-2 4.9-4.5 0-2.4-1.8-4.2-4.2-4.2-.8 0-1.5.2-2.1.6.1-2.5 1.8-4.3 3.9-4.8-.6-.8-1.3-1.2-2.1-1.1z" fill="#ffffff"/></svg>
+            </div>
+            <div class="donate-card-title">
+              <h3><bdi dir="ltr">Vodafone Cash</bdi></h3>
+              <p data-i18n="donate_vf_desc">Mobile wallet transfer inside Egypt</p>
+            </div>
+          </div>
+
+          <div class="donate-id-box">
+            <div class="donate-id-meta">
+              <span class="donate-id-lbl" data-i18n="donate_wallet_lbl">Wallet number</span>
+              <bdi dir="ltr" class="donate-id-val donate-id-val--phone">01093742498</bdi>
+            </div>
+            <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="01093742498" data-copy-default-key="donate_copy_number">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-btn-text" data-i18n="donate_copy_number">Copy number</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-panel" id="donate-panel-intl" role="tabpanel" aria-labelledby="donate-tab-intl" data-donate-panel="intl" hidden>
+        <!-- Ko-fi -->
+        <div class="donate-card donate-card--kofi">
+          <div class="donate-card-head">
+            <div class="donate-brand-badge donate-brand-badge--kofi" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h12.5a3.5 3.5 0 0 1 0 7H16a5 5 0 0 1-5 5H8a4 4 0 0 1-4-4V7z" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9h1a2 2 0 0 1 0 4h-1" stroke="#0369a1" stroke-width="1.8"/><path d="M10.2 14.5l-.3-.3c-1.2-1.1-2-1.8-2-2.7 0-.7.5-1.3 1.2-1.3.4 0 .8.2 1.1.6.3-.4.7-.6 1.1-.6.7 0 1.2.6 1.2 1.3 0 .9-.8 1.6-2 2.7l-.3.3z" fill="#ef4444"/></svg>
+            </div>
+            <div class="donate-card-title">
+              <h3><bdi dir="ltr">Ko-fi</bdi></h3>
+              <p data-i18n="donate_kofi_desc">Supports <bdi dir="ltr">PayPal</bdi> and bank cards worldwide</p>
+            </div>
+          </div>
+
+          <div class="donate-link-row">
+            <bdi dir="ltr" class="donate-id-val donate-id-val--url">ko-fi.com/ezzatemam</bdi>
+            <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="https://ko-fi.com/ezzatemam" data-copy-default-key="dev_copy_url">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+            </button>
+          </div>
+
+          <a class="donate-action-btn donate-action-btn--kofi" href="https://ko-fi.com/ezzatemam" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="donate_kofi_btn">Support on <bdi dir="ltr">Ko-fi</bdi></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <!-- PayPal -->
+        <div class="donate-card donate-card--paypal">
+          <div class="donate-card-head">
+            <div class="donate-brand-badge donate-brand-badge--paypal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.2 19H4.8a.5.5 0 0 1-.5-.6l2.3-13a.8.8 0 0 1 .8-.6h5.1c2.8 0 4.5 1.3 4.1 3.9-.4 2.7-2.2 4.3-5.2 4.3H9.3l-.9 5.3a.8.8 0 0 1-.8.7h-.4z" fill="#003087"/><path d="M10.4 20.5H8.5a.4.4 0 0 1-.4-.5l1.6-9.1a.6.6 0 0 1 .6-.5h3.9c2.2 0 3.6 1 3.3 3.1-.3 2.2-1.8 3.5-4.2 3.5h-1.8l-.6 3a.6.6 0 0 1-.5.5z" fill="#0070ba" fill-opacity="0.92"/></svg>
+            </div>
+            <div class="donate-card-title">
+              <h3><bdi dir="ltr">PayPal</bdi></h3>
+              <p data-i18n="donate_paypal_desc">Direct transfer via <bdi dir="ltr">PayPal.Me</bdi></p>
+            </div>
+          </div>
+
+          <div class="donate-link-row">
+            <bdi dir="ltr" class="donate-id-val donate-id-val--url">paypal.me/EZZATEMAM</bdi>
+            <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="https://paypal.me/EZZATEMAM" data-copy-default-key="dev_copy_url">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+            </button>
+          </div>
+
+          <a class="donate-action-btn donate-action-btn--paypal" href="https://paypal.me/EZZATEMAM" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="donate_paypal_btn">Support via <bdi dir="ltr">PayPal</bdi></span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <!-- Binance (UID + USDT BEP20) -->
+        <div class="donate-card donate-card--binance">
+          <div class="donate-card-head">
+            <div class="donate-brand-badge donate-brand-badge--binance" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#f0b90b"><path d="M12 2.5l3.1 3.1-1.6 1.6L12 5.7l-1.5 1.5-1.6-1.6L12 2.5zM6.4 8.1L8 9.7 5.7 12 8 14.3l-1.6 1.6L2.5 12l3.9-3.9zm11.2 0l3.9 3.9-3.9 3.9-1.6-1.6L18.3 12 16 9.7l1.6-1.6zM12 9.4L14.6 12 12 14.6 9.4 12 12 9.4zm0 8.9l1.5-1.5 1.6 1.6-3.1 3.1-3.1-3.1 1.6-1.6 1.5 1.5z"/></svg>
+            </div>
+            <div class="donate-card-title">
+              <h3><bdi dir="ltr">Binance</bdi></h3>
+              <p data-i18n="donate_binance_desc"><bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi></p>
+            </div>
+          </div>
+
+          <div class="donate-link-row">
+            <span class="donate-inline-meta">
+              <span class="donate-inline-lbl" data-i18n="donate_binance_uid_lbl"><bdi dir="ltr">Binance UID</bdi></span>
+              <bdi dir="ltr" class="donate-id-val donate-id-val--url">39537901</bdi>
+            </span>
+            <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="39537901" data-copy-default-key="dev_copy_url">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+            </button>
+          </div>
+
+          <div class="donate-qr-row">
+            <button type="button" class="donate-qr-btn donate-qr-btn--binance" data-lightbox="assets/optimized/binance-usdt-bep20-qr.webp" aria-label="Enlarge Binance USDT BEP20 QR code">
+              <img src="assets/optimized/binance-usdt-bep20-qr.webp" width="944" height="1353" loading="lazy" decoding="async" alt="Binance USDT BEP20 deposit QR code" data-i18n-alt="donate_binance_qr_alt" />
+              <span class="donate-qr-cap">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span data-i18n="tap_enlarge">Tap to enlarge</span>
+              </span>
+            </button>
+
+            <div class="donate-qr-side">
+              <div class="donate-net-row">
+                <span class="donate-net-lbl" data-i18n="donate_binance_net_lbl">Network</span>
+                <bdi dir="ltr" class="donate-net-badge">BSC — BNB Smart Chain (BEP20)</bdi>
+              </div>
+
+              <div class="donate-addr-box">
+                <div class="donate-addr-top">
+                  <span class="donate-id-lbl" data-i18n="donate_binance_addr_lbl"><bdi dir="ltr">USDT</bdi> Deposit Address</span>
+                  <button type="button" class="btn-copy-mini donate-copy-btn" data-copy-text="0x7a0117788ff1a1a05f2429d8f72a2a4ba531bfc1" data-copy-default-key="dev_copy_url">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span class="copy-btn-text" data-i18n="dev_copy_url">Copy</span>
+                  </button>
+                </div>
+                <bdi dir="ltr" class="donate-addr-val">0x7a0117788ff1a1a05f2429d8f72a2a4ba531bfc1</bdi>
+              </div>
+            </div>
+          </div>
+
+          <p class="donate-warn-note" role="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="donate_binance_warning"><bdi dir="ltr">USDT</bdi> on <bdi dir="ltr">BEP20</bdi> network only. Do not send <bdi dir="ltr">NFT</bdi> tokens to this address.</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="donate-notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="donate_notice">Support is completely optional to help cover hosting and ongoing updates. No free features are locked.</span>
+      </p>
     </div>
   </div>
 
@@ -4207,7 +5201,34 @@
           prev_versions_toggle: 'النسخ السابقة (<bdi dir="ltr">Older versions / Rollback</bdi>)',
           prev_version_dl_btn: 'تحميل APK',
           prev_rollback_warning: 'للرجوع لنسخة سابقة: احذف <bdi dir="ltr">v1.1.0</bdi> أولاً ثم ثبّت <bdi dir="ltr">APK</bdi> القديم (قد تتأثر البيانات المحلية).',
-          prev_versions_all: 'عرض جميع الإصدارات على <bdi dir="ltr">GitHub Releases</bdi>'
+          prev_versions_all: 'عرض جميع الإصدارات على <bdi dir="ltr">GitHub Releases</bdi>',
+          donate_btn: 'ادعم التطبيق',
+          donate_footer_link: 'دعم EZTube',
+          donate_title: 'ادعم تطوير <bdi dir="ltr">EZTube</bdi>',
+          donate_subtitle: 'ساهم في تغطية تكاليف الاستضافة واستمرار التحديثات المجانية للتطبيق.',
+          donate_close_aria: 'إغلاق نافذة الدعم',
+          donate_tabs_aria: 'منطقة الدفع',
+          donate_tab_eg: 'داخل مصر',
+          donate_tab_intl: 'دولي',
+          donate_instapay_desc: 'تحويل فوري داخل مصر عبر <bdi dir="ltr">InstaPay</bdi>',
+          donate_address_lbl: 'عنوان الدفع',
+          donate_instapay_btn: 'الدفع عبر <bdi dir="ltr">InstaPay</bdi>',
+          donate_qr_hint: 'امسح رمز <bdi dir="ltr">QR</bdi> من تطبيق <bdi dir="ltr">InstaPay</bdi> أو اضغط للدفع المباشر.',
+          donate_qr_alt: 'رمز QR لتحويل InstaPay إلى ezzatemam@instapay',
+          donate_vf_desc: 'تحويل محفظة إلكترونية داخل مصر',
+          donate_wallet_lbl: 'رقم المحفظة',
+          donate_copy_number: 'نسخ الرقم',
+          donate_kofi_desc: 'يدعم <bdi dir="ltr">PayPal</bdi> والبطاقات البنكية عالميًا',
+          donate_kofi_btn: 'الدعم عبر <bdi dir="ltr">Ko-fi</bdi>',
+          donate_paypal_desc: 'تحويل مباشر عبر <bdi dir="ltr">PayPal.Me</bdi>',
+          donate_paypal_btn: 'الدعم عبر <bdi dir="ltr">PayPal</bdi>',
+          donate_notice: 'الدعم اختياري تمامًا للمساعدة في الاستضافة وتطوير التحديثات، ولا يغلق أي ميزة مجانية.',
+          donate_binance_desc: '<bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_uid_lbl: 'معرّف <bdi dir="ltr">UID</bdi>',
+          donate_binance_net_lbl: 'الشبكة',
+          donate_binance_addr_lbl: 'عنوان إيداع <bdi dir="ltr">USDT</bdi>',
+          donate_binance_qr_alt: 'رمز QR لإيداع USDT على Binance بشبكة BEP20',
+          donate_binance_warning: 'أرسل <bdi dir="ltr">USDT</bdi> على شبكة <bdi dir="ltr">BEP20</bdi> فقط، ولا ترسل رموز <bdi dir="ltr">NFT</bdi> إلى هذا العنوان.'
         },
 
         en: {
@@ -4391,7 +5412,34 @@
           prev_versions_toggle: 'Older versions / Rollback',
           prev_version_dl_btn: 'Download APK',
           prev_rollback_warning: 'To roll back: uninstall <bdi dir="ltr">v1.1.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).',
-          prev_versions_all: 'View all releases on GitHub Releases'
+          prev_versions_all: 'View all releases on GitHub Releases',
+          donate_btn: 'Support EZTube',
+          donate_footer_link: 'Support EZTube',
+          donate_title: 'Support EZTube',
+          donate_subtitle: 'Help cover hosting costs and keep updates flowing for everyone.',
+          donate_close_aria: 'Close support dialog',
+          donate_tabs_aria: 'Payment region',
+          donate_tab_eg: 'Egypt',
+          donate_tab_intl: 'International',
+          donate_instapay_desc: 'Instant bank transfer inside Egypt',
+          donate_address_lbl: 'Payment address',
+          donate_instapay_btn: 'Pay via <bdi dir="ltr">InstaPay</bdi>',
+          donate_qr_hint: 'Scan the QR code from your <bdi dir="ltr">InstaPay</bdi> app or tap below to pay directly.',
+          donate_qr_alt: 'InstaPay QR code for ezzatemam@instapay',
+          donate_vf_desc: 'Mobile wallet transfer inside Egypt',
+          donate_wallet_lbl: 'Wallet number',
+          donate_copy_number: 'Copy number',
+          donate_kofi_desc: 'Supports <bdi dir="ltr">PayPal</bdi> and bank cards worldwide',
+          donate_kofi_btn: 'Support on <bdi dir="ltr">Ko-fi</bdi>',
+          donate_paypal_desc: 'Direct transfer via <bdi dir="ltr">PayPal.Me</bdi>',
+          donate_paypal_btn: 'Support via <bdi dir="ltr">PayPal</bdi>',
+          donate_notice: 'Support is completely optional to help cover hosting and ongoing updates. No free features are locked.',
+          donate_binance_desc: '<bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_uid_lbl: '<bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_net_lbl: 'Network',
+          donate_binance_addr_lbl: '<bdi dir="ltr">USDT</bdi> Deposit Address',
+          donate_binance_qr_alt: 'Binance USDT BEP20 deposit QR code',
+          donate_binance_warning: '<bdi dir="ltr">USDT</bdi> on <bdi dir="ltr">BEP20</bdi> network only. Do not send <bdi dir="ltr">NFT</bdi> tokens to this address.'
         },
 
         fr: {
@@ -4575,7 +5623,34 @@
           prev_versions_toggle: 'Anciennes versions / Rollback',
           prev_version_dl_btn: 'Télécharger APK',
           prev_rollback_warning: 'Pour revenir en arrière : désinstallez d’abord <bdi dir="ltr">v1.1.0</bdi>, puis installez l’ancien <bdi dir="ltr">APK</bdi> (les données locales peuvent être affectées).',
-          prev_versions_all: 'Voir toutes les versions sur GitHub Releases'
+          prev_versions_all: 'Voir toutes les versions sur GitHub Releases',
+          donate_btn: 'Soutenir EZTube',
+          donate_footer_link: 'Soutenir EZTube',
+          donate_title: 'Soutenir EZTube',
+          donate_subtitle: 'Aidez à couvrir l’hébergement et le développement continu des mises à jour.',
+          donate_close_aria: 'Fermer la fenêtre de soutien',
+          donate_tabs_aria: 'Zone de paiement',
+          donate_tab_eg: 'Égypte',
+          donate_tab_intl: 'International',
+          donate_instapay_desc: 'Virement bancaire instantané en Égypte',
+          donate_address_lbl: 'Adresse de paiement',
+          donate_instapay_btn: 'Payer via <bdi dir="ltr">InstaPay</bdi>',
+          donate_qr_hint: 'Scannez le code QR avec l’app <bdi dir="ltr">InstaPay</bdi> ou ouvrez le lien direct ci-dessous.',
+          donate_qr_alt: 'Code QR InstaPay pour ezzatemam@instapay',
+          donate_vf_desc: 'Transfert portefeuille mobile en Égypte',
+          donate_wallet_lbl: 'Numéro de portefeuille',
+          donate_copy_number: 'Copier le numéro',
+          donate_kofi_desc: 'Compatible <bdi dir="ltr">PayPal</bdi> et cartes bancaires à l’international',
+          donate_kofi_btn: 'Soutenir sur <bdi dir="ltr">Ko-fi</bdi>',
+          donate_paypal_desc: 'Transfert direct via <bdi dir="ltr">PayPal.Me</bdi>',
+          donate_paypal_btn: 'Soutenir via <bdi dir="ltr">PayPal</bdi>',
+          donate_notice: 'Le soutien est entièrement facultatif pour couvrir l’hébergement et les mises à jour. Aucune fonctionnalité gratuite n’est bloquée.',
+          donate_binance_desc: '<bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_uid_lbl: '<bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_net_lbl: 'Réseau',
+          donate_binance_addr_lbl: 'Adresse de dépôt <bdi dir="ltr">USDT</bdi>',
+          donate_binance_qr_alt: 'Code QR de dépôt Binance USDT BEP20',
+          donate_binance_warning: '<bdi dir="ltr">USDT</bdi> sur le réseau <bdi dir="ltr">BEP20</bdi> uniquement. N’envoyez pas de jetons <bdi dir="ltr">NFT</bdi> à cette adresse.'
         },
 
         de: {
@@ -4759,7 +5834,34 @@
           prev_versions_toggle: 'Ältere Versionen / Rollback',
           prev_version_dl_btn: 'APK herunterladen',
           prev_rollback_warning: 'Für ein Downgrade: Deinstallieren Sie zuerst <bdi dir="ltr">v1.1.0</bdi> und installieren Sie dann die ältere <bdi dir="ltr">APK</bdi> (lokale Daten können betroffen sein).',
-          prev_versions_all: 'Alle Versionen auf GitHub Releases ansehen'
+          prev_versions_all: 'Alle Versionen auf GitHub Releases ansehen',
+          donate_btn: 'EZTube unterstützen',
+          donate_footer_link: 'EZTube unterstützen',
+          donate_title: 'EZTube unterstützen',
+          donate_subtitle: 'Hilf mit, Hosting-Kosten und laufende Updates für alle zu finanzieren.',
+          donate_close_aria: 'Unterstützungsfenster schließen',
+          donate_tabs_aria: 'Zahlungsregion',
+          donate_tab_eg: 'Ägypten',
+          donate_tab_intl: 'International',
+          donate_instapay_desc: 'Sofortüberweisung innerhalb Ägyptens',
+          donate_address_lbl: 'Zahlungsadresse',
+          donate_instapay_btn: 'Mit <bdi dir="ltr">InstaPay</bdi> zahlen',
+          donate_qr_hint: 'Scanne den QR-Code in der <bdi dir="ltr">InstaPay</bdi>-App oder nutze den Direktlink unten.',
+          donate_qr_alt: 'InstaPay-QR-Code für ezzatemam@instapay',
+          donate_vf_desc: 'Mobiles Wallet innerhalb Ägyptens',
+          donate_wallet_lbl: 'Wallet-Nummer',
+          donate_copy_number: 'Nummer kopieren',
+          donate_kofi_desc: 'Unterstützt <bdi dir="ltr">PayPal</bdi> und Bankkarten weltweit',
+          donate_kofi_btn: 'Auf <bdi dir="ltr">Ko-fi</bdi> unterstützen',
+          donate_paypal_desc: 'Direktzahlung über <bdi dir="ltr">PayPal.Me</bdi>',
+          donate_paypal_btn: 'Über <bdi dir="ltr">PayPal</bdi> unterstützen',
+          donate_notice: 'Die Unterstützung ist völlig freiwillig, um Hosting und Updates zu decken. Keine kostenlose Funktion wird gesperrt.',
+          donate_binance_desc: '<bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_uid_lbl: '<bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_net_lbl: 'Netzwerk',
+          donate_binance_addr_lbl: '<bdi dir="ltr">USDT</bdi>-Einzahlungsadresse',
+          donate_binance_qr_alt: 'Binance-QR-Code für USDT (BEP20)',
+          donate_binance_warning: 'Nur <bdi dir="ltr">USDT</bdi> über das <bdi dir="ltr">BEP20</bdi>-Netzwerk senden. Keine <bdi dir="ltr">NFT</bdi>-Tokens an diese Adresse senden.'
         },
 
         es: {
@@ -4943,7 +6045,34 @@
           prev_versions_toggle: 'Versiones anteriores / Rollback',
           prev_version_dl_btn: 'Descargar APK',
           prev_rollback_warning: 'Para volver atrás: desinstala primero <bdi dir="ltr">v1.1.0</bdi> y luego instala el <bdi dir="ltr">APK</bdi> anterior (los datos locales pueden verse afectados).',
-          prev_versions_all: 'Ver todas las versiones en GitHub Releases'
+          prev_versions_all: 'Ver todas las versiones en GitHub Releases',
+          donate_btn: 'Apoyar a EZTube',
+          donate_footer_link: 'Apoyar a EZTube',
+          donate_title: 'Apoyar a EZTube',
+          donate_subtitle: 'Ayuda a cubrir el alojamiento y el desarrollo continuo de actualizaciones.',
+          donate_close_aria: 'Cerrar ventana de apoyo',
+          donate_tabs_aria: 'Región de pago',
+          donate_tab_eg: 'Egipto',
+          donate_tab_intl: 'Internacional',
+          donate_instapay_desc: 'Transferencia bancaria instantánea en Egipto',
+          donate_address_lbl: 'Dirección de pago',
+          donate_instapay_btn: 'Pagar con <bdi dir="ltr">InstaPay</bdi>',
+          donate_qr_hint: 'Escanea el código QR desde tu app <bdi dir="ltr">InstaPay</bdi> o abre el enlace directo abajo.',
+          donate_qr_alt: 'Código QR de InstaPay para ezzatemam@instapay',
+          donate_vf_desc: 'Transferencia a billetera móvil en Egipto',
+          donate_wallet_lbl: 'Número de billetera',
+          donate_copy_number: 'Copiar número',
+          donate_kofi_desc: 'Admite <bdi dir="ltr">PayPal</bdi> y tarjetas bancarias en todo el mundo',
+          donate_kofi_btn: 'Apoyar en <bdi dir="ltr">Ko-fi</bdi>',
+          donate_paypal_desc: 'Transferencia directa vía <bdi dir="ltr">PayPal.Me</bdi>',
+          donate_paypal_btn: 'Apoyar vía <bdi dir="ltr">PayPal</bdi>',
+          donate_notice: 'El apoyo es totalmente opcional para cubrir el alojamiento y las actualizaciones. No se bloquea ninguna función gratuita.',
+          donate_binance_desc: '<bdi dir="ltr">USDT (BEP20)</bdi> &bull; <bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_uid_lbl: '<bdi dir="ltr">Binance UID</bdi>',
+          donate_binance_net_lbl: 'Red',
+          donate_binance_addr_lbl: 'Dirección de depósito <bdi dir="ltr">USDT</bdi>',
+          donate_binance_qr_alt: 'Código QR de depósito Binance USDT BEP20',
+          donate_binance_warning: 'Solo <bdi dir="ltr">USDT</bdi> en la red <bdi dir="ltr">BEP20</bdi>. No envíes tokens <bdi dir="ltr">NFT</bdi> a esta dirección.'
         }
       };
 
@@ -5076,15 +6205,30 @@
         const switcher = document.getElementById('lang-switcher');
         if (switcher && switcher.value !== lang) switcher.value = lang;
 
+        function tr(key) {
+          const cur = translations[state.lang] || translations.en;
+          if (cur[key] !== undefined) return cur[key];
+          if (translations.en[key] !== undefined) return translations.en[key];
+          return '';
+        }
+
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
-          if (t[key] !== undefined) el.innerHTML = t[key];
+          const val = t[key] !== undefined ? t[key] : translations.en[key];
+          if (val !== undefined) el.innerHTML = val;
         });
 
         document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
           const key = el.getAttribute('data-i18n-alt');
-          if (t[key] !== undefined) el.setAttribute('alt', t[key]);
+          const val = t[key] !== undefined ? t[key] : translations.en[key];
+          if (val !== undefined) el.setAttribute('alt', val);
         });
+
+        const donateCloseBtn = document.getElementById('donate-close-btn');
+        if (donateCloseBtn) donateCloseBtn.setAttribute('aria-label', tr('donate_close_aria'));
+
+        const donateTabsWrap = document.getElementById('donate-tabs');
+        if (donateTabsWrap) donateTabsWrap.setAttribute('aria-label', tr('donate_tabs_aria'));
 
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
@@ -5199,6 +6343,13 @@
         }
       }
 
+      function syncBodyScrollLock() {
+        const lb = document.getElementById('lightbox');
+        const dm = document.getElementById('donate-modal');
+        const locked = Boolean((lb && lb.classList.contains('open')) || (dm && !dm.hidden));
+        document.body.style.overflow = locked ? 'hidden' : '';
+      }
+
       let lastFocusedBeforeLightbox = null;
       function openLightbox(src, triggerEl) {
         const lb = document.getElementById('lightbox');
@@ -5208,7 +6359,7 @@
         lastFocusedBeforeLightbox = triggerEl || document.activeElement;
         img.src = src;
         lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        syncBodyScrollLock();
         if (closeBtn) closeBtn.focus();
       }
 
@@ -5216,7 +6367,7 @@
         const lb = document.getElementById('lightbox');
         if (!lb || !lb.classList.contains('open')) return;
         lb.classList.remove('open');
-        document.body.style.overflow = '';
+        syncBodyScrollLock();
         if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
           lastFocusedBeforeLightbox.focus();
         }
@@ -5307,8 +6458,111 @@
         if (lb) lb.addEventListener('click', closeLightbox);
         if (lbClose) lbClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
         if (lbImg) lbImg.addEventListener('click', (e) => e.stopPropagation());
+        const donateModal = document.getElementById('donate-modal');
+        const donateClose = document.getElementById('donate-close-btn');
+        const donateTabs = Array.from(document.querySelectorAll('[data-donate-tab]'));
+        const donatePanels = Array.from(document.querySelectorAll('[data-donate-panel]'));
+        let donateTabTouched = false;
+        let lastFocusedBeforeDonate = null;
+
+        function selectDonateTab(targetName, moveFocus) {
+          donateTabs.forEach((tab) => {
+            const active = tab.getAttribute('data-donate-tab') === targetName;
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+            if (active && moveFocus) tab.focus();
+          });
+          donatePanels.forEach((panel) => {
+            panel.hidden = panel.getAttribute('data-donate-panel') !== targetName;
+          });
+        }
+
+        function openDonateModal(triggerEl) {
+          if (!donateModal) return;
+          lastFocusedBeforeDonate = triggerEl || document.activeElement;
+          if (!donateTabTouched) {
+            selectDonateTab(state.lang === 'ar' ? 'eg' : 'intl', false);
+          }
+          donateModal.hidden = false;
+          syncBodyScrollLock();
+          if (donateClose) donateClose.focus();
+        }
+
+        function closeDonateModal() {
+          if (!donateModal || donateModal.hidden) return;
+          donateModal.hidden = true;
+          syncBodyScrollLock();
+          if (window.location.hash === '#donate' || window.location.hash === '#support-eztube') {
+            try {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+            } catch (e) {}
+          }
+          if (lastFocusedBeforeDonate && typeof lastFocusedBeforeDonate.focus === 'function') {
+            lastFocusedBeforeDonate.focus();
+          }
+        }
+
+        document.querySelectorAll('[data-open-donate]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            openDonateModal(el);
+          });
+        });
+
+        if (donateClose) donateClose.addEventListener('click', closeDonateModal);
+        if (donateModal) {
+          donateModal.addEventListener('click', (e) => {
+            if (e.target === donateModal) closeDonateModal();
+          });
+        }
+
+        donateTabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => {
+            donateTabTouched = true;
+            selectDonateTab(tab.getAttribute('data-donate-tab'), false);
+          });
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              donateTabTouched = true;
+              const nextIdx = (idx + 1) % donateTabs.length;
+              selectDonateTab(donateTabs[nextIdx].getAttribute('data-donate-tab'), true);
+            }
+          });
+        });
+
+        function checkDonateHash() {
+          if (window.location.hash === '#donate' || window.location.hash === '#support-eztube') {
+            openDonateModal(document.getElementById('hero-support-btn'));
+          }
+        }
+        window.addEventListener('hashchange', checkDonateHash);
+        checkDonateHash();
+
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'Escape') {
+            if (lb && lb.classList.contains('open')) {
+              closeLightbox();
+            } else if (donateModal && !donateModal.hidden) {
+              closeDonateModal();
+            }
+            return;
+          }
+          if (e.key === 'Tab' && donateModal && !donateModal.hidden && !(lb && lb.classList.contains('open'))) {
+            const focusables = Array.from(
+              donateModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            ).filter((el) => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
         });
 
         const shareBtn = document.getElementById('share-btn');
@@ -5367,8 +6621,9 @@
               resetTimer = setTimeout(() => {
                 btn.classList.remove('is-copied');
                 const cur = translations[state.lang] || translations.en;
-                if (lbl && defaultKey && cur[defaultKey]) {
-                  lbl.innerHTML = cur[defaultKey];
+                if (lbl && defaultKey) {
+                  const fallbackLabel = cur[defaultKey] !== undefined ? cur[defaultKey] : translations.en[defaultKey];
+                  if (fallbackLabel !== undefined) lbl.innerHTML = fallbackLabel;
                 }
               }, 2000);
             });

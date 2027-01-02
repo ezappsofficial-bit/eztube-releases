@@ -4027,7 +4027,7 @@
                         <span aria-hidden="true">&#8599;</span>
                       </a>
                     </div>
-                    <p class="prev-version-warning" data-i18n="prev_rollback_warning">To roll back: uninstall <bdi dir="ltr">v1.1.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).</p>
+                    <p class="prev-version-warning" data-i18n="prev_rollback_warning">To roll back: uninstall <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).</p>
                     <a id="github-releases-link" class="prev-versions-all" href="https://github.com/ezappsofficial-bit/eztube-releases/releases" target="_blank" rel="noopener noreferrer">
                       <span data-i18n="prev_versions_all">View all releases on GitHub Releases</span>
                       <span aria-hidden="true">&#8599;</span>
@@ -5200,7 +5200,7 @@
           tv_arm64_btn: 'تحميل نسخة <bdi dir="ltr">64-bit (arm64-v8a)</bdi>',
           prev_versions_toggle: 'النسخ السابقة (<bdi dir="ltr">Older versions / Rollback</bdi>)',
           prev_version_dl_btn: 'تحميل APK',
-          prev_rollback_warning: 'للرجوع لنسخة سابقة: احذف <bdi dir="ltr">v1.1.0</bdi> أولاً ثم ثبّت <bdi dir="ltr">APK</bdi> القديم (قد تتأثر البيانات المحلية).',
+          prev_rollback_warning: 'للرجوع لنسخة سابقة: احذف <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi> أولاً ثم ثبّت <bdi dir="ltr">APK</bdi> القديم (قد تتأثر البيانات المحلية).',
           prev_versions_all: 'عرض جميع الإصدارات على <bdi dir="ltr">GitHub Releases</bdi>',
           donate_btn: 'ادعم التطبيق',
           donate_footer_link: 'دعم EZTube',
@@ -5411,7 +5411,7 @@
           tv_arm64_btn: '64-bit APK (arm64-v8a)',
           prev_versions_toggle: 'Older versions / Rollback',
           prev_version_dl_btn: 'Download APK',
-          prev_rollback_warning: 'To roll back: uninstall <bdi dir="ltr">v1.1.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).',
+          prev_rollback_warning: 'To roll back: uninstall <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi> first, then install the older <bdi dir="ltr">APK</bdi> (local data may be affected).',
           prev_versions_all: 'View all releases on GitHub Releases',
           donate_btn: 'Support EZTube',
           donate_footer_link: 'Support EZTube',
@@ -5622,7 +5622,7 @@
           tv_arm64_btn: 'APK 64 bits (arm64-v8a)',
           prev_versions_toggle: 'Anciennes versions / Rollback',
           prev_version_dl_btn: 'Télécharger APK',
-          prev_rollback_warning: 'Pour revenir en arrière : désinstallez d’abord <bdi dir="ltr">v1.1.0</bdi>, puis installez l’ancien <bdi dir="ltr">APK</bdi> (les données locales peuvent être affectées).',
+          prev_rollback_warning: 'Pour revenir en arrière : désinstallez d’abord <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi>, puis installez l’ancien <bdi dir="ltr">APK</bdi> (les données locales peuvent être affectées).',
           prev_versions_all: 'Voir toutes les versions sur GitHub Releases',
           donate_btn: 'Soutenir EZTube',
           donate_footer_link: 'Soutenir EZTube',
@@ -5833,7 +5833,7 @@
           tv_arm64_btn: '64-Bit APK (arm64-v8a)',
           prev_versions_toggle: 'Ältere Versionen / Rollback',
           prev_version_dl_btn: 'APK herunterladen',
-          prev_rollback_warning: 'Für ein Downgrade: Deinstallieren Sie zuerst <bdi dir="ltr">v1.1.0</bdi> und installieren Sie dann die ältere <bdi dir="ltr">APK</bdi> (lokale Daten können betroffen sein).',
+          prev_rollback_warning: 'Für ein Downgrade: Deinstallieren Sie zuerst <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi> und installieren Sie dann die ältere <bdi dir="ltr">APK</bdi> (lokale Daten können betroffen sein).',
           prev_versions_all: 'Alle Versionen auf GitHub Releases ansehen',
           donate_btn: 'EZTube unterstützen',
           donate_footer_link: 'EZTube unterstützen',
@@ -6044,7 +6044,7 @@
           tv_arm64_btn: 'APK 64-bit (arm64-v8a)',
           prev_versions_toggle: 'Versiones anteriores / Rollback',
           prev_version_dl_btn: 'Descargar APK',
-          prev_rollback_warning: 'Para volver atrás: desinstala primero <bdi dir="ltr">v1.1.0</bdi> y luego instala el <bdi dir="ltr">APK</bdi> anterior (los datos locales pueden verse afectados).',
+          prev_rollback_warning: 'Para volver atrás: desinstala primero <bdi dir="ltr" class="js-current-ver">v1.2.0</bdi> y luego instala el <bdi dir="ltr">APK</bdi> anterior (los datos locales pueden verse afectados).',
           prev_versions_all: 'Ver todas las versiones en GitHub Releases',
           donate_btn: 'Apoyar a EZTube',
           donate_footer_link: 'Apoyar a EZTube',
@@ -6188,6 +6188,10 @@
         if (logHeading) {
           logHeading.innerHTML = `${t.log_heading_prefix} <bdi dir="ltr">${state.latestTag}</bdi>`;
         }
+
+        document.querySelectorAll('.js-current-ver').forEach((el) => {
+          el.textContent = state.latestTag;
+        });
 
         const svg1 = document.getElementById('svg-step1-file');
         const svg3 = document.getElementById('svg-step3-ver');
